@@ -17,7 +17,7 @@ runs:
         path: |
           ~/.cargo/bin/xwin
           ~/.xwin-cache
-        key: xwin-${{ runner.os }}-0.7.0-manifest17
+        key: xwin-${{ runner.os }}-0.10.0-manifest17
 
     - name: Cache CommonLibSSE install
       uses: actions/cache@v4
@@ -32,7 +32,7 @@ runs:
         sudo apt-get install --yes --no-install-recommends clang-19 lld-19 llvm-19 ninja-build
 
         if [[ ! -x "$HOME/.cargo/bin/xwin" ]]; then
-          cargo install xwin --version 0.7.0 --locked
+          cargo install xwin --version 0.10.0 --locked
         fi
         echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
 
@@ -52,14 +52,15 @@ runs:
           --use-winsysroot-style \
           --output "$RUNNER_TEMP/caff-xwin"
 
-        # CommonLib requests Windows' mixed-case Version.lib. xwin 0.7 emits
-        # Version.Lib plus lowercase aliases, so add the missing Linux alias.
+        # CommonLib requests Windows' mixed-case Version.lib. xwin emits
+        # Version.Lib and/or a lowercase name depending on its version, so
+        # match case-insensitively and add the missing Linux alias.
         version_lib="$(find "$RUNNER_TEMP/caff-xwin/Windows Kits/10/Lib" \
-          -path '*/um/x86_64/Version.Lib' -print -quit)"
+          -ipath '*/um/x86_64/version.lib' -print -quit)"
         test -n "$version_lib"
         version_lib_dir="$(dirname "$version_lib")"
         if [[ ! -e "$version_lib_dir/Version.lib" ]]; then
-          ln -s version.lib "$version_lib_dir/Version.lib"
+          ln -s "$(basename "$version_lib")" "$version_lib_dir/Version.lib"
         fi
 
         ln -s "$RUNNER_TEMP/caff-xwin" skse/CalamityAffixes/.xwin
