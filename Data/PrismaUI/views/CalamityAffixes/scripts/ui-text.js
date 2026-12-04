@@ -147,7 +147,10 @@ function initUiText() {
     recipeSearchInput.placeholder = t("Search recipe...", "레시피 검색...");
   }
   updateRecipeFilterControls();
-  runewordBaseListTitle.textContent = t("Equipped Items", "착용 중인 장비");
+  runewordBaseListTitle.textContent = t("Carried Items", "소지 장비");
+  if (inventoryBaseList) {
+    inventoryBaseList.setAttribute("aria-label", t("Carried items", "소지 장비"));
+  }
   runewordBaseListHint.textContent = t(
     "Asterisks after a name show its affix count: * one, ** two, *** three or more.",
     "이름 뒤 별표는 어픽스 수입니다: * 1개 · ** 2개 · *** 3개 이상."

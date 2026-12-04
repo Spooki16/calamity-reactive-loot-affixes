@@ -63,7 +63,10 @@
 					{ "baseName", entry.baseName },
 					{ "runewordNameEn", entry.runewordNameEn },
 					{ "runewordNameKo", entry.runewordNameKo },
-					{ "selected", entry.selected }
+					{ "selected", entry.selected },
+					{ "equipped", entry.equipped },
+					{ "stack", entry.stack },
+					{ "count", entry.count }
 				});
 			}
 

@@ -96,19 +96,63 @@ def build_module(source: dict) -> list[dict]:
     return out
 
 
+def shared_mgef_id(key: str) -> str:
+    return f"CAFF_MGEF_IMPLICIT_SHARED_{key}"
+
+
 def build_appended(source: dict) -> list[dict]:
-    """KYWD, MGEF and SPEL for each implicit entry, in a stable order."""
+    """KYWD, MGEF and SPEL for each implicit entry, in a stable order.
+
+    Order is a FormID contract: implicits are emitted in source order, and a
+    shared magic effect is emitted just before the first implicit that uses it,
+    so appending an implicit to the source never moves an earlier record.
+    """
     rungs = source["materialRungs"]
     quality_steps = source["qualitySteps"]
+    shared = {effect["key"]: effect for effect in source.get("sharedMagicEffects", [])}
+    emitted_shared: set[str] = set()
     out: list[dict] = []
     for entry in source["implicits"]:
         upper = entry["key"].upper()
+        shared_keys = entry.get("sharedEffects")
+        if shared_keys:
+            for shared_key in shared_keys:
+                if shared_key in emitted_shared:
+                    continue
+                effect = shared[shared_key]
+                magic_effect = {
+                    "editorId": shared_mgef_id(shared_key),
+                    "name": f"Calamity Implicit: {effect['nameEn']} / {effect['nameKo']}",
+                    "actorValue": effect["actorValue"],
+                    "hostile": False,
+                    "recover": True,
+                }
+                if "archetype" in effect:
+                    magic_effect["archetype"] = effect["archetype"]
+                out.append({"type": "MagicEffect", "magicEffect": magic_effect})
+                emitted_shared.add(shared_key)
         for value in implicit_values(entry, rungs, quality_steps):
             text_en = entry["textEn"].replace("{v}", str(value))
             text_ko = entry["textKo"].replace("{v}", str(value))
             mgef_id = f"CAFF_MGEF_IMPLICIT_{upper}_{value}"
             spell_id = f"CAFF_SPEL_IMPLICIT_{upper}_{value}"
             out.append({"type": "Keyword", "keyword": {"editorId": f"CAFF_INTERNAL_IMPLICIT_{upper}_{value}"}})
+            if shared_keys:
+                out.append({
+                    "type": "Spell",
+                    "spell": {
+                        "editorId": spell_id,
+                        "name": f"Calamity Implicit: {text_en} / {text_ko}",
+                        "delivery": "Self",
+                        "spellType": "Ability",
+                        "castType": "ConstantEffect",
+                        "effects": [
+                            {"magicEffectEditorId": shared_mgef_id(key), "magnitude": value, "duration": 0, "area": 0}
+                            for key in shared_keys
+                        ],
+                    },
+                })
+                continue
             out.append({
                 "type": "MagicEffect",
                 "magicEffect": {

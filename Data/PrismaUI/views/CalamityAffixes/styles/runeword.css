@@ -1237,6 +1237,40 @@
   opacity: 1;
 }
 
+/* Phase 3b: carried-item list. Worn gear gets a gold edge and tag; plain
+   stacks are dimmed and cannot be picked. */
+.wbBaseList .wbBaseItemName {
+  display: block;
+}
+
+.wbBaseList .wbBaseItemTag {
+  display: block;
+  margin-top: calc(3px * var(--panel-ui-scale));
+  color: rgba(var(--text-rgb), 0.62);
+  font-size: calc(11px * var(--panel-ui-scale));
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wbBaseList .cpListItem.wbBaseEquipped {
+  border-left: calc(3px * var(--panel-ui-scale)) solid rgba(var(--accent-rgb), 0.85);
+}
+
+.wbBaseList .cpListItem.wbBaseEquipped .wbBaseItemTag {
+  color: rgba(var(--accent-rgb), 0.95);
+}
+
+.wbBaseList .cpListItem.wbBaseStack {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.wbBaseList .cpListItem.wbBaseStack:hover {
+  border-color: rgba(var(--text-rgb), 0.2);
+  background: rgba(var(--text-rgb), 0.05);
+}
+
 .wbChooserOverlay #runewordBaseListHint {
   display: block;
   margin-top: calc(7px * var(--panel-ui-scale));

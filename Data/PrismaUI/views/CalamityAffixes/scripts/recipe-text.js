@@ -42,8 +42,8 @@ function renderSelectedItemContext() {
   }
   if (selectedItemSource) {
     selectedItemSource.textContent = baseName
-      ? t("Equipped item selection", "착용 아이템 선택")
-      : t("Equipped items only", "착용 장비만 대상");
+      ? t("Carried item selection", "소지 아이템 선택")
+      : t("Carried items", "소지 장비");
   }
   if (affixSelectedItemName) {
     affixSelectedItemName.textContent = viewModel.hasSelection
@@ -63,18 +63,49 @@ function resolveInventoryListViewModel() {
     items,
     emptyState: items.length === 0
       ? {
-          title: t("No equipped item to use", "쓸 수 있는 착용 장비가 없습니다"),
+          title: t("No gear to work on", "작업할 장비가 없습니다"),
           body: t(
-            "Equip a weapon, armor, helm, or shield first.",
-            "무기, 갑옷, 투구, 방패 중 하나를 먼저 착용하세요."
+            "Carry a weapon, armor piece, or piece of jewelry.",
+            "무기, 방어구, 장신구 중 하나를 가지고 있어야 합니다."
           ),
-          hint: t(
-            "Only currently equipped gear can be selected here.",
-            "여기에서는 현재 착용 중인 장비만 선택할 수 있습니다."
-          )
+          hint: ""
         }
       : null
   };
+}
+
+// Phase 3b: the list holds everything carried. Worn gear carries an
+// "Equipped" tag; a stack of plain copies shows its count and cannot be
+// picked until one copy has its own data (equipping one does that).
+function resolveBaseListItemView(item, name) {
+  const equipped = Boolean(item?.equipped);
+  const stack = Boolean(item?.stack);
+  const count = Number.isFinite(Number(item?.count)) ? Math.max(1, Math.floor(Number(item.count))) : 1;
+  if (stack) {
+    const reason = t(
+      "Identical plain copies. Equip one to work on it.",
+      "똑같은 일반 사본입니다. 하나를 착용하면 작업할 수 있습니다."
+    );
+    const tag = `\u00d7${count}`;
+    return {
+      selectable: false,
+      stateClass: "wbBaseStack",
+      tag,
+      label: `${name} ${tag}`,
+      title: `${name} ${tag}\n${reason}`
+    };
+  }
+  if (equipped) {
+    const tag = tCompact("Equipped", "착용 중");
+    return {
+      selectable: true,
+      stateClass: "wbBaseEquipped",
+      tag,
+      label: `${name}, ${tag}`,
+      title: `${name} \u00b7 ${tag}`
+    };
+  }
+  return { selectable: true, stateClass: "", tag: "", label: name, title: name };
 }
 
 function renderInventoryItems() {
@@ -104,18 +135,34 @@ function renderInventoryItems() {
     if (!key || !name) {
       continue;
     }
+    const view = resolveBaseListItemView(item, name);
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = selected ? "cpListItem rwRecipeListItem selected" : "cpListItem rwRecipeListItem";
+    button.className = ["cpListItem", "rwRecipeListItem", selected ? "selected" : "", view.stateClass]
+      .filter(Boolean)
+      .join(" ");
     button.dataset.baseKey = key;
-    button.textContent = name;
-    button.title = name;
+    const nameNode = document.createElement("span");
+    nameNode.className = "wbBaseItemName";
+    nameNode.textContent = name;
+    button.appendChild(nameNode);
+    if (view.tag) {
+      const tagNode = document.createElement("span");
+      tagNode.className = "wbBaseItemTag";
+      tagNode.textContent = view.tag;
+      button.appendChild(tagNode);
+    }
+    button.title = view.title;
     button.setAttribute("role", "option");
-    button.setAttribute("aria-label", name);
+    button.setAttribute("aria-label", view.label);
     button.setAttribute("aria-selected", selected ? "true" : "false");
     button.tabIndex = -1;
-    button.setAttribute(panelCommandAttribute, `runeword.base.select:${key}`);
+    if (view.selectable) {
+      button.setAttribute(panelCommandAttribute, `runeword.base.select:${key}`);
+    } else {
+      button.setAttribute("aria-disabled", "true");
+    }
     inventoryBaseList.appendChild(button);
     renderedOptions.push({ button, key, selected });
   }

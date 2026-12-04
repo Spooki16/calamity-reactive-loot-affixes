@@ -67,7 +67,12 @@ static_assert([] {
 	"Legendary daedric dagger: 15% * 1.2 = 18% crit");
 
 static_assert(!ResolveImplicit(ClassifyItem({ .isWeapon = true, .weaponType = 1u }), 1u, 1.0f),
-	"Swords get their implicit in phase 3b");
+	"Swords get their implicit in phase 3c");
+static_assert(ImplicitKeyFor(ClassifyItem({ .isWeapon = true, .weaponType = 8u }), 1u) == ImplicitKey::k_staff_spell_cost);
+static_assert(ImplicitKeyFor(ClassifyItem({ .isWeapon = true, .weaponType = 7u }), 1u) == ImplicitKey::k_bow_draw_speed);
+static_assert(ImplicitKeyFor(ClassifyItem({ .isWeapon = true, .weaponType = 9u }), 1u) == ImplicitKey::kNone, "Crossbows get theirs in phase 3c");
+static_assert(ValueFor(ImplicitKey::k_bow_draw_speed, 7u, 20u) == 18);
+static_assert(ValueFor(ImplicitKey::k_circlet_spell_cost, 0u, 0u) == 3);
 
 static_assert([] {
 	const auto c = ClassifyItem({ .isArmor = true, .armorType = kArmorTypeLight, .bipedSlots = kBipedHead, .keywords = kGlassArmor });
@@ -85,5 +90,4 @@ static_assert(ImplicitKeyFor(ClassifyItem({ .isArmor = true, .armorType = kArmor
 static_assert(ImplicitKeyFor(ClassifyItem({ .isArmor = true, .armorType = kArmorTypeClothing, .bipedSlots = kBipedRing }), 3u) == ImplicitKey::k_ring_fire);
 static_assert(ImplicitKeyFor(ClassifyItem({ .isArmor = true, .armorType = kArmorTypeClothing, .bipedSlots = kBipedRing }), 4u) == ImplicitKey::k_ring_frost);
 static_assert(ImplicitKeyFor(ClassifyItem({ .isArmor = true, .armorType = kArmorTypeClothing, .bipedSlots = kBipedAmulet }), 5u) == ImplicitKey::k_amulet_magicka);
-static_assert(ImplicitKeyFor(ClassifyItem({ .isArmor = true, .armorType = kArmorTypeClothing, .bipedSlots = kBipedCirclet }), 5u) == ImplicitKey::kNone,
-	"Circlets get theirs in phase 3b");
+static_assert(ImplicitKeyFor(ClassifyItem({ .isArmor = true, .armorType = kArmorTypeClothing, .bipedSlots = kBipedCirclet }), 5u) == ImplicitKey::k_circlet_spell_cost);

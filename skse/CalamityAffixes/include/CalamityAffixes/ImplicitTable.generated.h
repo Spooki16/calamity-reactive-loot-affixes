@@ -27,6 +27,9 @@ namespace CalamityAffixes
 		k_amulet_health,
 		k_amulet_stamina,
 		k_amulet_magicka,
+		k_staff_spell_cost,
+		k_circlet_spell_cost,
+		k_bow_draw_speed,
 	};
 
 	struct ImplicitDefinition
@@ -42,7 +45,7 @@ namespace CalamityAffixes
 	inline constexpr std::uint8_t kImplicitMaterialRungs = 8u;
 	inline constexpr std::array<std::uint8_t, 7> kImplicitQualitySteps{ 0u, 4u, 8u, 12u, 16u, 18u, 20u };
 
-	inline constexpr std::array<ImplicitDefinition, 15> kImplicitDefinitions{
+	inline constexpr std::array<ImplicitDefinition, 18> kImplicitDefinitions{
 		ImplicitDefinition{ ImplicitKey::k_dagger_crit, "dagger_crit", 5, 15, "+{v}% Critical Chance", "치명타 확률 +{v}%" },
 		ImplicitDefinition{ ImplicitKey::k_heavy_body, "heavy_body", 10, 60, "+{v} Armor Rating", "방어도 +{v}" },
 		ImplicitDefinition{ ImplicitKey::k_light_body, "light_body", 10, 30, "+{v}% Stamina Regeneration", "스태미나 재생 +{v}%" },
@@ -58,5 +61,8 @@ namespace CalamityAffixes
 		ImplicitDefinition{ ImplicitKey::k_amulet_health, "amulet_health", 10, 40, "+{v} Health", "체력 +{v}" },
 		ImplicitDefinition{ ImplicitKey::k_amulet_stamina, "amulet_stamina", 10, 40, "+{v} Stamina", "스태미나 +{v}" },
 		ImplicitDefinition{ ImplicitKey::k_amulet_magicka, "amulet_magicka", 10, 40, "+{v} Magicka", "매지카 +{v}" },
+		ImplicitDefinition{ ImplicitKey::k_staff_spell_cost, "staff_spell_cost", 5, 15, "-{v}% Spell Cost", "주문 비용 -{v}%" },
+		ImplicitDefinition{ ImplicitKey::k_circlet_spell_cost, "circlet_spell_cost", 3, 8, "-{v}% Spell Cost", "주문 비용 -{v}%" },
+		ImplicitDefinition{ ImplicitKey::k_bow_draw_speed, "bow_draw_speed", 5, 15, "+{v}% Draw Speed", "활 당기기 속도 +{v}%" },
 	};
 }

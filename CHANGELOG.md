@@ -7,6 +7,14 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3b: carried-item list and passive weapon implicits
+
+- The panel's item chooser lists every weapon, armour piece and piece of jewellery you carry, not only worn gear. Worn items come first with a gold edge and an "Equipped" tag. Stacks of identical plain copies show their count and cannot be picked yet; equipping one copy makes it selectable.
+- New implicits: staves reduce spell cost for all five schools (5–15%), circlets reduce spell cost (3–8%), bows draw faster (5–15%). They scale with material and quality like the phase 3a implicits.
+- `gen_implicits.py` supports shared magic effects (one effect used by several implicits) and multi-effect spells. New records go after the phase 3a block, so no existing FormID moves.
+- Implicits show on unidentified items too.
+- The on-hit weapon implicits (swords, axes, maces, greatswords, warhammers, crossbows) move to phase 3c.
+
 ### Itemization rework, phase 3a: implicits
 
 - Every worn item now grants an implicit set by its base: daggers critical chance; heavy, light, clothes and robe body pieces armour rating, stamina regeneration, magicka and magicka regeneration; helmets magic resistance; gauntlets one-handed damage; boots movement speed; shields block; rings a fire, frost or shock resistance and amulets health, stamina or magicka (fixed per base). Strength scales with the material (iron to daedric) and quality (tempering, +4% Fine to +20% Legendary).
@@ -14,7 +22,6 @@
 - Item tooltips show the implicit for any weapon, armour piece or jewellery, with quality.
 - New workflow `regenerate-data.yml` regenerates `Data/` and docs on a branch (no local .NET needed).
 - Classification: when an item carries two material keywords, the strongest wins (vampire armour is vampire, not leather).
-- Other weapon implicits (power attack damage, bleed, armour penetration, stagger, draw speed, spell cost) need the on-hit engine and come in phase 3b.
 
 ### Itemization rework, phase 2: item classification
 

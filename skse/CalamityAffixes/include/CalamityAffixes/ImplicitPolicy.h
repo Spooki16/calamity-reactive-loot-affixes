@@ -111,14 +111,24 @@ namespace CalamityAffixes
 		return nullptr;
 	}
 
-	// Which implicit an item gets. Weapons other than daggers, and circlets,
-	// get theirs in phase 3b (they need the on-hit engine, not an actor value).
+	// Which implicit an item gets. Swords, axes, maces, greatswords,
+	// warhammers and crossbows get theirs in phase 3c (they need the on-hit
+	// engine, not an actor value).
 	// Rings and amulets pick one of three by FormID so a given base is stable.
 	[[nodiscard]] constexpr ImplicitKey ImplicitKeyFor(const ItemClassification& a_class, std::uint32_t a_formId) noexcept
 	{
 		switch (a_class.itemClass) {
 		case ItemClass::kWeapon:
-			return a_class.weapon == WeaponKind::kDagger ? ImplicitKey::k_dagger_crit : ImplicitKey::kNone;
+			switch (a_class.weapon) {
+			case WeaponKind::kDagger:
+				return ImplicitKey::k_dagger_crit;
+			case WeaponKind::kStaff:
+				return ImplicitKey::k_staff_spell_cost;
+			case WeaponKind::kBow:
+				return ImplicitKey::k_bow_draw_speed;
+			default:
+				return ImplicitKey::kNone;
+			}
 		case ItemClass::kArmor:
 			switch (a_class.armorSlot) {
 			case ArmorSlot::kBody:
@@ -168,6 +178,7 @@ namespace CalamityAffixes
 					return ImplicitKey::k_amulet_magicka;
 				}
 			case JewelleryKind::kCirclet:
+				return ImplicitKey::k_circlet_spell_cost;
 			case JewelleryKind::kNone:
 			default:
 				return ImplicitKey::kNone;

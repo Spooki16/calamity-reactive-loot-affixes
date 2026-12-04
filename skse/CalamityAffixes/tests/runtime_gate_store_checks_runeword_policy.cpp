@@ -1737,8 +1737,8 @@ namespace RuntimeGateStoreChecks
 				uiText->find("rwRecipeListItem") == std::string::npos ||
 				!selectedBody.has_value() ||
 				selectedBody->find("affixSelectedItemName.textContent = viewModel.hasSelection") == std::string::npos ||
-				uiText->find("button.title = name;") == std::string::npos ||
-				uiText->find("button.setAttribute(\"aria-label\", name);") == std::string::npos ||
+				uiText->find("button.title = view.title;") == std::string::npos ||
+				uiText->find("button.setAttribute(\"aria-label\", view.label);") == std::string::npos ||
 				!runewordBody.has_value() ||
 				runewordBody->find("recipeLine.className = \"rwStatusRecipe\"") == std::string::npos ||
 				runewordBody->find("renderRunewordFlowProgress(actionState, state);") == std::string::npos ||

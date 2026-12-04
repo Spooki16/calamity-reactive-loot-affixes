@@ -147,6 +147,17 @@
 		[[nodiscard]] std::optional<std::uint64_t> ResolvePrimaryEquippedInstanceKey(std::uint64_t a_affixToken) const;
 		[[nodiscard]] std::vector<std::uint64_t> CollectEquippedInstanceKeysForAffixToken(std::uint64_t a_affixToken) const;
 		[[nodiscard]] std::vector<std::uint64_t> CollectEquippedRunewordBaseCandidates(bool a_ensureUniqueId);
+		struct CarriedBaseCandidate
+		{
+			std::uint64_t key{ 0 };
+			bool equipped{ false };
+			bool stack{ false };
+			std::uint32_t count{ 1 };
+		};
+		// Every eligible item the player carries. Single copies get a unique ID
+		// so they can be worked on; plain copies with no extra data are one
+		// read-only stack row keyed MakeInstanceKey(objectFormID, 0).
+		[[nodiscard]] std::vector<CarriedBaseCandidate> CollectCarriedRunewordBaseCandidates(bool a_ensureUniqueId);
 		[[nodiscard]] bool ResolveSelectedRunewordBaseInstance(
 			std::uint64_t& a_outInstanceKey,
 			RE::InventoryEntryData*& a_outEntry,

@@ -1,22 +1,212 @@
 {
-  "$comment": "Itemization rework, phase 3a: implicits backed by an actor value. One entry per implicit. 'low' is the value on the lowest material rung (iron), 'high' on the top rung (daedric / dragon); rungs in between are interpolated, then quality (tempering) multiplies the result. tools/gen_implicits.py expands this into affixes/modules/keywords.affixes.implicits.json and skse/CalamityAffixes/include/CalamityAffixes/ImplicitTable.generated.h. Edit this file, never the generated ones.",
+  "$comment": "Itemization rework, phase 3a: implicits backed by an actor value. One entry per implicit. 'low' is the value on the lowest material rung (iron), 'high' on the top rung (daedric / dragon); rungs in between are interpolated, then quality (tempering) multiplies the result. tools/gen_implicits.py expands this into affixes/modules/keywords.affixes.implicits.json and skse/CalamityAffixes/include/CalamityAffixes/ImplicitTable.generated.h. Edit this file, never the generated ones. Implicits listed with 'sharedEffects' use magic effects declared once in 'sharedMagicEffects' (one per actor value, shared by every value); the per-value spell then sets the magnitude. New implicits are only ever appended to the end of 'implicits' so earlier records keep their FormIDs.",
   "materialRungs": 8,
-  "qualitySteps": [0, 4, 8, 12, 16, 18, 20],
+  "qualitySteps": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    18,
+    20
+  ],
   "implicits": [
-    { "key": "dagger_crit", "actorValue": "CriticalChance", "low": 5, "high": 15, "textEn": "+{v}% Critical Chance", "textKo": "치명타 확률 +{v}%" },
-    { "key": "heavy_body", "actorValue": "DamageResist", "low": 10, "high": 60, "textEn": "+{v} Armor Rating", "textKo": "방어도 +{v}" },
-    { "key": "light_body", "actorValue": "StaminaRateMult", "low": 10, "high": 30, "textEn": "+{v}% Stamina Regeneration", "textKo": "스태미나 재생 +{v}%" },
-    { "key": "clothes_body", "actorValue": "Magicka", "low": 10, "high": 40, "textEn": "+{v} Magicka", "textKo": "매지카 +{v}" },
-    { "key": "robes_body", "actorValue": "MagickaRateMult", "low": 10, "high": 40, "textEn": "+{v}% Magicka Regeneration", "textKo": "매지카 재생 +{v}%" },
-    { "key": "helmet", "actorValue": "ResistMagic", "low": 3, "high": 10, "textEn": "+{v}% Magic Resistance", "textKo": "마법 저항 +{v}%" },
-    { "key": "gauntlets", "actorValue": "OneHandedModifier", "low": 3, "high": 10, "textEn": "+{v}% One-Handed Damage", "textKo": "한손 무기 피해 +{v}%" },
-    { "key": "boots", "actorValue": "SpeedMult", "low": 2, "high": 6, "textEn": "+{v}% Movement Speed", "textKo": "이동 속도 +{v}%" },
-    { "key": "shield", "actorValue": "BlockModifier", "low": 5, "high": 15, "textEn": "+{v}% Block Effectiveness", "textKo": "막기 효율 +{v}%" },
-    { "key": "ring_fire", "actorValue": "ResistFire", "low": 5, "high": 15, "textEn": "+{v}% Fire Resistance", "textKo": "화염 저항 +{v}%" },
-    { "key": "ring_frost", "actorValue": "ResistFrost", "low": 5, "high": 15, "textEn": "+{v}% Frost Resistance", "textKo": "냉기 저항 +{v}%" },
-    { "key": "ring_shock", "actorValue": "ResistShock", "low": 5, "high": 15, "textEn": "+{v}% Shock Resistance", "textKo": "전기 저항 +{v}%" },
-    { "key": "amulet_health", "actorValue": "Health", "low": 10, "high": 40, "textEn": "+{v} Health", "textKo": "체력 +{v}" },
-    { "key": "amulet_stamina", "actorValue": "Stamina", "low": 10, "high": 40, "textEn": "+{v} Stamina", "textKo": "스태미나 +{v}" },
-    { "key": "amulet_magicka", "actorValue": "Magicka", "low": 10, "high": 40, "textEn": "+{v} Magicka", "textKo": "매지카 +{v}" }
+    {
+      "key": "dagger_crit",
+      "actorValue": "CriticalChance",
+      "low": 5,
+      "high": 15,
+      "textEn": "+{v}% Critical Chance",
+      "textKo": "치명타 확률 +{v}%"
+    },
+    {
+      "key": "heavy_body",
+      "actorValue": "DamageResist",
+      "low": 10,
+      "high": 60,
+      "textEn": "+{v} Armor Rating",
+      "textKo": "방어도 +{v}"
+    },
+    {
+      "key": "light_body",
+      "actorValue": "StaminaRateMult",
+      "low": 10,
+      "high": 30,
+      "textEn": "+{v}% Stamina Regeneration",
+      "textKo": "스태미나 재생 +{v}%"
+    },
+    {
+      "key": "clothes_body",
+      "actorValue": "Magicka",
+      "low": 10,
+      "high": 40,
+      "textEn": "+{v} Magicka",
+      "textKo": "매지카 +{v}"
+    },
+    {
+      "key": "robes_body",
+      "actorValue": "MagickaRateMult",
+      "low": 10,
+      "high": 40,
+      "textEn": "+{v}% Magicka Regeneration",
+      "textKo": "매지카 재생 +{v}%"
+    },
+    {
+      "key": "helmet",
+      "actorValue": "ResistMagic",
+      "low": 3,
+      "high": 10,
+      "textEn": "+{v}% Magic Resistance",
+      "textKo": "마법 저항 +{v}%"
+    },
+    {
+      "key": "gauntlets",
+      "actorValue": "OneHandedModifier",
+      "low": 3,
+      "high": 10,
+      "textEn": "+{v}% One-Handed Damage",
+      "textKo": "한손 무기 피해 +{v}%"
+    },
+    {
+      "key": "boots",
+      "actorValue": "SpeedMult",
+      "low": 2,
+      "high": 6,
+      "textEn": "+{v}% Movement Speed",
+      "textKo": "이동 속도 +{v}%"
+    },
+    {
+      "key": "shield",
+      "actorValue": "BlockModifier",
+      "low": 5,
+      "high": 15,
+      "textEn": "+{v}% Block Effectiveness",
+      "textKo": "막기 효율 +{v}%"
+    },
+    {
+      "key": "ring_fire",
+      "actorValue": "ResistFire",
+      "low": 5,
+      "high": 15,
+      "textEn": "+{v}% Fire Resistance",
+      "textKo": "화염 저항 +{v}%"
+    },
+    {
+      "key": "ring_frost",
+      "actorValue": "ResistFrost",
+      "low": 5,
+      "high": 15,
+      "textEn": "+{v}% Frost Resistance",
+      "textKo": "냉기 저항 +{v}%"
+    },
+    {
+      "key": "ring_shock",
+      "actorValue": "ResistShock",
+      "low": 5,
+      "high": 15,
+      "textEn": "+{v}% Shock Resistance",
+      "textKo": "전기 저항 +{v}%"
+    },
+    {
+      "key": "amulet_health",
+      "actorValue": "Health",
+      "low": 10,
+      "high": 40,
+      "textEn": "+{v} Health",
+      "textKo": "체력 +{v}"
+    },
+    {
+      "key": "amulet_stamina",
+      "actorValue": "Stamina",
+      "low": 10,
+      "high": 40,
+      "textEn": "+{v} Stamina",
+      "textKo": "스태미나 +{v}"
+    },
+    {
+      "key": "amulet_magicka",
+      "actorValue": "Magicka",
+      "low": 10,
+      "high": 40,
+      "textEn": "+{v} Magicka",
+      "textKo": "매지카 +{v}"
+    },
+    {
+      "key": "staff_spell_cost",
+      "sharedEffects": [
+        "SPELLCOST_ALTERATION",
+        "SPELLCOST_CONJURATION",
+        "SPELLCOST_DESTRUCTION",
+        "SPELLCOST_ILLUSION",
+        "SPELLCOST_RESTORATION"
+      ],
+      "low": 5,
+      "high": 15,
+      "textEn": "-{v}% Spell Cost",
+      "textKo": "주문 비용 -{v}%"
+    },
+    {
+      "key": "circlet_spell_cost",
+      "sharedEffects": [
+        "SPELLCOST_ALTERATION",
+        "SPELLCOST_CONJURATION",
+        "SPELLCOST_DESTRUCTION",
+        "SPELLCOST_ILLUSION",
+        "SPELLCOST_RESTORATION"
+      ],
+      "low": 3,
+      "high": 8,
+      "textEn": "-{v}% Spell Cost",
+      "textKo": "주문 비용 -{v}%"
+    },
+    {
+      "key": "bow_draw_speed",
+      "sharedEffects": [
+        "BOW_DRAW_SPEED"
+      ],
+      "low": 5,
+      "high": 15,
+      "textEn": "+{v}% Draw Speed",
+      "textKo": "활 당기기 속도 +{v}%"
+    }
+  ],
+  "sharedMagicEffects": [
+    {
+      "key": "SPELLCOST_ALTERATION",
+      "actorValue": "AlterationModifier",
+      "nameEn": "Alteration Cost",
+      "nameKo": "변성 비용"
+    },
+    {
+      "key": "SPELLCOST_CONJURATION",
+      "actorValue": "ConjurationModifier",
+      "nameEn": "Conjuration Cost",
+      "nameKo": "소환 비용"
+    },
+    {
+      "key": "SPELLCOST_DESTRUCTION",
+      "actorValue": "DestructionModifier",
+      "nameEn": "Destruction Cost",
+      "nameKo": "파괴 비용"
+    },
+    {
+      "key": "SPELLCOST_ILLUSION",
+      "actorValue": "IllusionModifier",
+      "nameEn": "Illusion Cost",
+      "nameKo": "환영 비용"
+    },
+    {
+      "key": "SPELLCOST_RESTORATION",
+      "actorValue": "RestorationModifier",
+      "nameEn": "Restoration Cost",
+      "nameKo": "회복 비용"
+    },
+    {
+      "key": "BOW_DRAW_SPEED",
+      "actorValue": "None",
+      "archetype": "Script",
+      "nameEn": "Bow Draw Speed",
+      "nameKo": "활 당기기 속도"
+    }
   ]
 }

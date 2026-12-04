@@ -7611,5 +7611,833 @@
       }
     },
     "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_5",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_5",
+    "name": "INTERNAL: Implicit -5% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -5% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -5%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_5"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_6",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_6",
+    "name": "INTERNAL: Implicit -6% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -6% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -6%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_6"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_7",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_7",
+    "name": "INTERNAL: Implicit -7% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -7% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -7%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_7"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_8",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_8",
+    "name": "INTERNAL: Implicit -8% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -8% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -8%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_8"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_9",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_9",
+    "name": "INTERNAL: Implicit -9% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -9% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -9%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_9"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_10",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_10",
+    "name": "INTERNAL: Implicit -10% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -10% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -10%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_10"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_11",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_11",
+    "name": "INTERNAL: Implicit -11% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -11% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -11%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_11"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_12",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_12",
+    "name": "INTERNAL: Implicit -12% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -12% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -12%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_12"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_13",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_13",
+    "name": "INTERNAL: Implicit -13% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -13% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -13%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_13"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_14",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_14",
+    "name": "INTERNAL: Implicit -14% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -14% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -14%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_14"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_15",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_15",
+    "name": "INTERNAL: Implicit -15% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -15% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -15%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_15"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_16",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_16",
+    "name": "INTERNAL: Implicit -16% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -16% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -16%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_16"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_17",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_17",
+    "name": "INTERNAL: Implicit -17% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -17% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -17%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_17"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_staff_spell_cost_18",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_18",
+    "name": "INTERNAL: Implicit -18% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -18% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -18%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_18"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_3",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_3",
+    "name": "INTERNAL: Implicit -3% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -3% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -3%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_3"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_4",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_4",
+    "name": "INTERNAL: Implicit -4% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -4% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -4%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_4"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_5",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_5",
+    "name": "INTERNAL: Implicit -5% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -5% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -5%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_5"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_6",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_6",
+    "name": "INTERNAL: Implicit -6% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -6% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -6%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_6"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_7",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_7",
+    "name": "INTERNAL: Implicit -7% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -7% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -7%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_7"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_8",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_8",
+    "name": "INTERNAL: Implicit -8% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -8% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -8%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_8"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_9",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_9",
+    "name": "INTERNAL: Implicit -9% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -9% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -9%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_9"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_circlet_spell_cost_10",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_10",
+    "name": "INTERNAL: Implicit -10% Spell Cost",
+    "nameEn": "INTERNAL: Implicit -10% Spell Cost",
+    "nameKo": "INTERNAL: 고유 주문 비용 -10%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_10"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_5",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_5",
+    "name": "INTERNAL: Implicit +5% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +5% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +5%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_5"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_6",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_6",
+    "name": "INTERNAL: Implicit +6% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +6% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +6%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_6"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_7",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_7",
+    "name": "INTERNAL: Implicit +7% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +7% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +7%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_7"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_8",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_8",
+    "name": "INTERNAL: Implicit +8% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +8% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +8%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_8"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_9",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_9",
+    "name": "INTERNAL: Implicit +9% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +9% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +9%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_9"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_10",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_10",
+    "name": "INTERNAL: Implicit +10% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +10% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +10%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_10"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_11",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_11",
+    "name": "INTERNAL: Implicit +11% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +11% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +11%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_11"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_12",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_12",
+    "name": "INTERNAL: Implicit +12% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +12% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +12%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_12"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_13",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_13",
+    "name": "INTERNAL: Implicit +13% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +13% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +13%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_13"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_14",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_14",
+    "name": "INTERNAL: Implicit +14% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +14% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +14%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_14"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_15",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_15",
+    "name": "INTERNAL: Implicit +15% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +15% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +15%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_15"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_16",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_16",
+    "name": "INTERNAL: Implicit +16% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +16% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +16%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_16"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_17",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_17",
+    "name": "INTERNAL: Implicit +17% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +17% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +17%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_17"
+      }
+    },
+    "slot": "prefix"
+  },
+  {
+    "id": "internal_implicit_bow_draw_speed_18",
+    "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_18",
+    "name": "INTERNAL: Implicit +18% Draw Speed",
+    "nameEn": "INTERNAL: Implicit +18% Draw Speed",
+    "nameKo": "INTERNAL: 고유 활 당기기 속도 +18%",
+    "kid": {
+      "type": "None",
+      "strings": "NONE",
+      "formFilters": "NONE",
+      "traits": "-E",
+      "chance": 0.0
+    },
+    "runtime": {
+      "trigger": "Hit",
+      "procChancePercent": 0.0,
+      "action": {
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_18"
+      }
+    },
+    "slot": "prefix"
   }
 ]

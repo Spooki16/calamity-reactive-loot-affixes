@@ -10590,5 +10590,1458 @@
         "area": 0
       }
     }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+      "name": "Calamity Implicit: Alteration Cost / 변성 비용",
+      "actorValue": "AlterationModifier",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+      "name": "Calamity Implicit: Conjuration Cost / 소환 비용",
+      "actorValue": "ConjurationModifier",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+      "name": "Calamity Implicit: Destruction Cost / 파괴 비용",
+      "actorValue": "DestructionModifier",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+      "name": "Calamity Implicit: Illusion Cost / 환영 비용",
+      "actorValue": "IllusionModifier",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+      "name": "Calamity Implicit: Restoration Cost / 회복 비용",
+      "actorValue": "RestorationModifier",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_5",
+      "name": "Calamity Implicit: -5% Spell Cost / 주문 비용 -5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_6",
+      "name": "Calamity Implicit: -6% Spell Cost / 주문 비용 -6%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_7",
+      "name": "Calamity Implicit: -7% Spell Cost / 주문 비용 -7%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_8",
+      "name": "Calamity Implicit: -8% Spell Cost / 주문 비용 -8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_9",
+      "name": "Calamity Implicit: -9% Spell Cost / 주문 비용 -9%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_10",
+      "name": "Calamity Implicit: -10% Spell Cost / 주문 비용 -10%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_11"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_11",
+      "name": "Calamity Implicit: -11% Spell Cost / 주문 비용 -11%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 11,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 11,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 11,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 11,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 11,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_12"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_12",
+      "name": "Calamity Implicit: -12% Spell Cost / 주문 비용 -12%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 12,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 12,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 12,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 12,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 12,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_13"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_13",
+      "name": "Calamity Implicit: -13% Spell Cost / 주문 비용 -13%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 13,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 13,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 13,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 13,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 13,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_14"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_14",
+      "name": "Calamity Implicit: -14% Spell Cost / 주문 비용 -14%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 14,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 14,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 14,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 14,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 14,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_15"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_15",
+      "name": "Calamity Implicit: -15% Spell Cost / 주문 비용 -15%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 15,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 15,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 15,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 15,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 15,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_16"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_16",
+      "name": "Calamity Implicit: -16% Spell Cost / 주문 비용 -16%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 16,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 16,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 16,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 16,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 16,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_17"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_17",
+      "name": "Calamity Implicit: -17% Spell Cost / 주문 비용 -17%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 17,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 17,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 17,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 17,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 17,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_18"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_18",
+      "name": "Calamity Implicit: -18% Spell Cost / 주문 비용 -18%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 18,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 18,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 18,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 18,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 18,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_3",
+      "name": "Calamity Implicit: -3% Spell Cost / 주문 비용 -3%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 3,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 3,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 3,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 3,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 3,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_4",
+      "name": "Calamity Implicit: -4% Spell Cost / 주문 비용 -4%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 4,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 4,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 4,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 4,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 4,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_5",
+      "name": "Calamity Implicit: -5% Spell Cost / 주문 비용 -5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_6",
+      "name": "Calamity Implicit: -6% Spell Cost / 주문 비용 -6%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_7",
+      "name": "Calamity Implicit: -7% Spell Cost / 주문 비용 -7%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_8",
+      "name": "Calamity Implicit: -8% Spell Cost / 주문 비용 -8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_9",
+      "name": "Calamity Implicit: -9% Spell Cost / 주문 비용 -9%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_10",
+      "name": "Calamity Implicit: -10% Spell Cost / 주문 비용 -10%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        },
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+      "name": "Calamity Implicit: Bow Draw Speed / 활 당기기 속도",
+      "actorValue": "None",
+      "hostile": false,
+      "recover": true,
+      "archetype": "Script"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_5",
+      "name": "Calamity Implicit: +5% Draw Speed / 활 당기기 속도 +5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 5,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_6",
+      "name": "Calamity Implicit: +6% Draw Speed / 활 당기기 속도 +6%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 6,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_7",
+      "name": "Calamity Implicit: +7% Draw Speed / 활 당기기 속도 +7%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 7,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_8",
+      "name": "Calamity Implicit: +8% Draw Speed / 활 당기기 속도 +8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 8,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_9",
+      "name": "Calamity Implicit: +9% Draw Speed / 활 당기기 속도 +9%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 9,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_10",
+      "name": "Calamity Implicit: +10% Draw Speed / 활 당기기 속도 +10%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 10,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_11"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_11",
+      "name": "Calamity Implicit: +11% Draw Speed / 활 당기기 속도 +11%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 11,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_12"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_12",
+      "name": "Calamity Implicit: +12% Draw Speed / 활 당기기 속도 +12%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 12,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_13"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_13",
+      "name": "Calamity Implicit: +13% Draw Speed / 활 당기기 속도 +13%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 13,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_14"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_14",
+      "name": "Calamity Implicit: +14% Draw Speed / 활 당기기 속도 +14%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 14,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_15"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_15",
+      "name": "Calamity Implicit: +15% Draw Speed / 활 당기기 속도 +15%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 15,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_16"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_16",
+      "name": "Calamity Implicit: +16% Draw Speed / 활 당기기 속도 +16%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 16,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_17"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_17",
+      "name": "Calamity Implicit: +17% Draw Speed / 활 당기기 속도 +17%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 17,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_18"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_18",
+      "name": "Calamity Implicit: +18% Draw Speed / 활 당기기 속도 +18%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "magnitude": 18,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
   }
 ]

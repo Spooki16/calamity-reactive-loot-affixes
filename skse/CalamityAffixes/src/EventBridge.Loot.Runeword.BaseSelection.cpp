@@ -69,6 +69,108 @@ namespace CalamityAffixes
 		return keys;
 	}
 
+	namespace
+	{
+		[[nodiscard]] bool IsWornList(const RE::ExtraDataList* a_xList)
+		{
+			return a_xList && (a_xList->HasType<RE::ExtraWorn>() || a_xList->HasType<RE::ExtraWornLeft>());
+		}
+
+		[[nodiscard]] std::int32_t ListCount(const RE::ExtraDataList* a_xList)
+		{
+			return a_xList ? std::max<std::int32_t>(a_xList->GetCount(), 1) : 0;
+		}
+
+		RE::ExtraUniqueID* EnsureUniqueId(RE::ExtraDataList* a_xList, RE::PlayerCharacter* a_player, RE::InventoryChanges* a_changes)
+		{
+			auto* uid = a_xList->GetByType<RE::ExtraUniqueID>();
+			if (!uid) {
+				auto* created = RE::BSExtraData::Create<RE::ExtraUniqueID>();
+				created->baseID = a_player->GetFormID();
+				created->uniqueID = a_changes->GetNextUniqueID();
+				a_xList->Add(created);
+				uid = created;
+			}
+			return uid;
+		}
+	}
+
+	std::vector<EventBridge::CarriedBaseCandidate> EventBridge::CollectCarriedRunewordBaseCandidates(bool a_ensureUniqueId)
+	{
+		std::vector<CarriedBaseCandidate> out;
+
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		if (!player) {
+			return out;
+		}
+
+		auto* changes = player->GetInventoryChanges();
+		if (!changes || !changes->entryList) {
+			return out;
+		}
+
+		const auto totals = player->GetInventoryCounts();
+
+		for (auto* entry : *changes->entryList) {
+			if (!entry || !entry->object || !IsCraftingBaseEligible(entry->object)) {
+				continue;
+			}
+
+			std::int32_t total = entry->countDelta;
+			if (const auto it = totals.find(entry->object); it != totals.end()) {
+				total = it->second;
+			}
+			if (total <= 0) {
+				continue;
+			}
+
+			std::int32_t inLists = 0;
+			if (entry->extraLists) {
+				for (auto* xList : *entry->extraLists) {
+					if (!xList) {
+						continue;
+					}
+					const auto listCount = ListCount(xList);
+					inLists += listCount;
+
+					// A list shared by several copies (ExtraCount > 1) cannot
+					// take one unique ID without tying the copies together.
+					// Skip it; equipping or dropping one copy separates it.
+					const bool worn = IsWornList(xList);
+					if (listCount > 1 && !worn) {
+						continue;
+					}
+
+					auto* uid = a_ensureUniqueId ? EnsureUniqueId(xList, player, changes) : xList->GetByType<RE::ExtraUniqueID>();
+					if (!uid) {
+						continue;
+					}
+					out.push_back(CarriedBaseCandidate{
+						.key = MakeInstanceKey(uid->baseID, uid->uniqueID),
+						.equipped = worn,
+						.stack = false,
+						.count = 1u });
+				}
+			}
+
+			if (const auto loose = total - inLists; loose > 0) {
+				out.push_back(CarriedBaseCandidate{
+					.key = MakeInstanceKey(entry->object->GetFormID(), 0u),
+					.equipped = false,
+					.stack = true,
+					.count = static_cast<std::uint32_t>(loose) });
+			}
+		}
+
+		std::sort(out.begin(), out.end(), [](const CarriedBaseCandidate& a, const CarriedBaseCandidate& b) {
+			return a.key < b.key;
+		});
+		out.erase(std::unique(out.begin(), out.end(), [](const CarriedBaseCandidate& a, const CarriedBaseCandidate& b) {
+			return a.key == b.key;
+		}), out.end());
+		return out;
+	}
+
 	const EventBridge::RunewordRecipe* EventBridge::ResolveCompletedRunewordRecipe(const InstanceAffixSlots& a_slots) const
 	{
 		const auto cappedCount = std::min<std::uint8_t>(a_slots.count, static_cast<std::uint8_t>(kMaxAffixesPerItem));
@@ -112,6 +214,12 @@ namespace CalamityAffixes
 		}
 
 		SanitizeRunewordState();
+
+		// A stack row (unique ID 0) is shown but not selectable yet: plain
+		// copies have no extra data to hold an instance (see phase 4).
+		if ((a_instanceKey & 0xFFFFu) == 0u) {
+			return false;
+		}
 
 		RE::InventoryEntryData* entry = nullptr;
 		RE::ExtraDataList* xList = nullptr;
@@ -166,13 +274,30 @@ namespace CalamityAffixes
 		}
 
 		SanitizeRunewordState();
-		const auto candidates = CollectEquippedRunewordBaseCandidates(true);
+		const auto candidates = CollectCarriedRunewordBaseCandidates(true);
 		entries.reserve(candidates.size());
 
-		for (const auto key : candidates) {
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* changes = player ? player->GetInventoryChanges() : nullptr;
+
+		for (const auto& candidate : candidates) {
+			const auto key = candidate.key;
 			RE::InventoryEntryData* entry = nullptr;
 			RE::ExtraDataList* xList = nullptr;
-			if (!ResolvePlayerInventoryInstance(key, entry, xList) || !entry || !entry->object) {
+			if (candidate.stack) {
+				if (changes && changes->entryList) {
+					const auto objectId = static_cast<RE::FormID>(key >> 16);
+					for (auto* e : *changes->entryList) {
+						if (e && e->object && e->object->GetFormID() == objectId) {
+							entry = e;
+							break;
+						}
+					}
+				}
+				if (!entry) {
+					continue;
+				}
+			} else if (!ResolvePlayerInventoryInstance(key, entry, xList) || !entry || !entry->object) {
 				continue;
 			}
 
@@ -194,9 +319,24 @@ namespace CalamityAffixes
 				.baseName = std::move(baseName),
 				.runewordNameEn = std::move(runewordNameEn),
 				.runewordNameKo = std::move(runewordNameKo),
-				.selected = (_runewordState.selectedBaseKey && *_runewordState.selectedBaseKey == key)
+				.selected = (_runewordState.selectedBaseKey && *_runewordState.selectedBaseKey == key),
+				.equipped = candidate.equipped,
+				.stack = candidate.stack,
+				.count = candidate.count
 			});
 		}
+
+		// Worn gear first, plain stacks (not selectable) last, then by name;
+		// the view keeps this order.
+		std::stable_sort(entries.begin(), entries.end(), [](const RunewordBaseInventoryEntry& a, const RunewordBaseInventoryEntry& b) {
+			if (a.equipped != b.equipped) {
+				return a.equipped;
+			}
+			if (a.stack != b.stack) {
+				return b.stack;
+			}
+			return a.baseName < b.baseName;
+		});
 
 		return entries;
 	}
