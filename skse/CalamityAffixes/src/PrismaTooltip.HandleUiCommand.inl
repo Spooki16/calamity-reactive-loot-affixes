@@ -438,6 +438,10 @@
 						code = 4.0f;
 					} else if (op == "reset") {
 						code = 5.0f;
+					} else if (op == "describe") {
+						code = 6.0f;
+					} else if (op == "classifyall") {
+						code = 7.0f;
 					} else {
 						return false;
 					}

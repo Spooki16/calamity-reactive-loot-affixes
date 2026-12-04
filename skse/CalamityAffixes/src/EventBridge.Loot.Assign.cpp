@@ -1,4 +1,5 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/LootSlotSanitizer.h"
 #include "CalamityAffixes/LootUiGuards.h"
 
@@ -425,6 +426,43 @@ namespace CalamityAffixes
 			return;
 		}
 
+		// Phase 2: classify every weapon, armour piece and piece of jewellery the
+		// player carries and log it, so classification can be checked in bulk.
+		if (a_operation == 7) {
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			if (!player) {
+				return;
+			}
+			std::uint32_t logged = 0u;
+			std::uint32_t valueFallbacks = 0u;
+			for (const auto& inventoryItem : player->GetInventory()) {
+				const auto* object = inventoryItem.first;
+				if (!object || (!object->Is(RE::FormType::Weapon) && !object->Is(RE::FormType::Armor))) {
+					continue;
+				}
+				const auto classification = ClassifyItemForm(object);
+				const auto* file = object->GetFile(0);
+				const char* name = object->GetName();
+				SKSE::log::info(
+					"CalamityAffixes: classify [{:08X} {}] {} -> {}",
+					object->GetFormID(),
+					file ? file->GetFilename() : std::string_view("?"),
+					name ? name : "",
+					DescribeClassification(classification));
+				++logged;
+				if (classification.IsKnown() && classification.tiersFromGoldValue) {
+					++valueFallbacks;
+				}
+			}
+			std::string note = "Calamity: classified ";
+			note.append(std::to_string(logged));
+			note.append(" items (");
+			note.append(std::to_string(valueFallbacks));
+			note.append(" without a material), see CalamityAffixes.log");
+			EmitHudNotification(note.c_str());
+			return;
+		}
+
 		std::uint64_t instanceKey = 0u;
 		{
 			const std::scoped_lock lock(_stateMutex);
@@ -436,6 +474,20 @@ namespace CalamityAffixes
 				if (!failure.empty()) {
 					note.append(" (").append(failure).append(")");
 				}
+				EmitHudNotification(note.c_str());
+				return;
+			}
+
+			// Phase 2: describe what the selected item is.
+			if (a_operation == 6) {
+				const auto* object = entry ? entry->object : nullptr;
+				const auto classification = ClassifyItemForm(object);
+				const char* name = object ? object->GetName() : nullptr;
+				std::string note = "Calamity: ";
+				note.append(name ? name : "item");
+				note.append(": ");
+				note.append(DescribeClassification(classification));
+				SKSE::log::info("{}", note);
 				EmitHudNotification(note.c_str());
 				return;
 			}

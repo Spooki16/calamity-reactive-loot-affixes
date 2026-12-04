@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 2: item classification
+
+- New `ItemClassification.h`: every weapon type (sword, dagger, war axe, mace, greatsword, battleaxe, warhammer, bow, crossbow, staff), armour class (heavy, light, clothes, robes) and slot (helmet, body, gauntlets, boots, shield), and jewellery (ring, amulet, circlet).
+- Materials are read from vanilla and DLC material keywords and mapped to tier windows (iron T10-T8 through daedric and dragon T4-T1). Items with no material keyword fall back to a window from their gold value.
+- Two-handed weapons, bows, crossbows and body pieces get two base sockets.
+- Debug panel: describe the selected item, and classify the whole inventory into CalamityAffixes.log.
+
 ### Itemization rework, phase 1: rarity foundation
 
 - Items now carry a rarity (Normal, Magic, Rare), identified and corrupted flags and a rune socket count, saved in a new co-save record `IRAR`. Only items that differ from a plain Normal item are stored.

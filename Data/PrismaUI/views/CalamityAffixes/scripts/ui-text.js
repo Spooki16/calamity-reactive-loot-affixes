@@ -283,6 +283,13 @@ function initUiText() {
   if (debugItemResetButton) {
     debugItemResetButton.textContent = t("Reset Item State", "장비 상태 초기화");
   }
+  // Phase 2: item classification.
+  if (debugItemDescribeButton) {
+    debugItemDescribeButton.textContent = t("Describe Selected Item", "선택한 장비 분류 보기");
+  }
+  if (debugItemClassifyAllButton) {
+    debugItemClassifyAllButton.textContent = t("Classify Inventory to Log", "인벤토리 분류를 로그로");
+  }
   if (currencyRecoverButton) {
     currencyRecoverButton.textContent = t("Recover Currency", "재료 복구");
   }

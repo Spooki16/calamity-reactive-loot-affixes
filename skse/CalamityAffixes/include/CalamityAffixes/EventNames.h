@@ -21,7 +21,8 @@ namespace CalamityAffixes::EventNames
 	inline constexpr std::string_view kMcmSpawnTestItem = "CalamityAffixes_MCM_SpawnTestItem";
 	inline constexpr std::string_view kMcmGrantTrapAffix = "CalamityAffixes_MCM_GrantTrapAffix";
 	// Debug: change the selected item's rarity state. numArg: 1 cycle rarity,
-	// 2 toggle unidentified, 3 toggle corrupted, 4 cycle sockets, 5 reset.
+	// 2 toggle unidentified, 3 toggle corrupted, 4 cycle sockets, 5 reset,
+	// 6 describe the selected item, 7 classify the whole inventory into the log.
 	inline constexpr std::string_view kMcmDebugItemState = "CalamityAffixes_MCM_DebugItemState";
 	inline constexpr std::string_view kMcmTrapMarkerProbe = "CalamityAffixes_MCM_TrapMarkerProbe";
 	inline constexpr std::string_view kMcmForceRebuild = "CalamityAffixes_MCM_ForceRebuild";
