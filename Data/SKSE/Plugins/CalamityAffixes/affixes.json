@@ -21022,6 +21022,834 @@
             "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_AMULET_MAGICKA_48"
           }
         }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_5",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_5",
+        "name": "INTERNAL: Implicit -5% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -5% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -5%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_5"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_6",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_6",
+        "name": "INTERNAL: Implicit -6% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -6% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -6%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_6"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_7",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_7",
+        "name": "INTERNAL: Implicit -7% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -7% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -7%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_7"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_8",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_8",
+        "name": "INTERNAL: Implicit -8% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -8% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -8%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_8"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_9",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_9",
+        "name": "INTERNAL: Implicit -9% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -9% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -9%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_9"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_10",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_10",
+        "name": "INTERNAL: Implicit -10% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -10% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -10%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_10"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_11",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_11",
+        "name": "INTERNAL: Implicit -11% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -11% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -11%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_11"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_12",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_12",
+        "name": "INTERNAL: Implicit -12% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -12% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -12%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_12"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_13",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_13",
+        "name": "INTERNAL: Implicit -13% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -13% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -13%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_13"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_14",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_14",
+        "name": "INTERNAL: Implicit -14% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -14% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -14%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_14"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_15",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_15",
+        "name": "INTERNAL: Implicit -15% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -15% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -15%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_15"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_16",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_16",
+        "name": "INTERNAL: Implicit -16% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -16% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -16%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_16"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_17",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_17",
+        "name": "INTERNAL: Implicit -17% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -17% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -17%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_17"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_staff_spell_cost_18",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_18",
+        "name": "INTERNAL: Implicit -18% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -18% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -18%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_18"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_3",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_3",
+        "name": "INTERNAL: Implicit -3% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -3% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -3%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_3"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_4",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_4",
+        "name": "INTERNAL: Implicit -4% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -4% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -4%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_4"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_5",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_5",
+        "name": "INTERNAL: Implicit -5% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -5% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -5%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_5"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_6",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_6",
+        "name": "INTERNAL: Implicit -6% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -6% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -6%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_6"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_7",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_7",
+        "name": "INTERNAL: Implicit -7% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -7% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -7%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_7"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_8",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_8",
+        "name": "INTERNAL: Implicit -8% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -8% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -8%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_8"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_9",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_9",
+        "name": "INTERNAL: Implicit -9% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -9% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -9%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_9"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_circlet_spell_cost_10",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_10",
+        "name": "INTERNAL: Implicit -10% Spell Cost",
+        "nameEn": "INTERNAL: Implicit -10% Spell Cost",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uC8FC\uBB38 \uBE44\uC6A9 -10%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_10"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_5",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_5",
+        "name": "INTERNAL: Implicit \u002B5% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B5% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B5%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_5"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_6",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_6",
+        "name": "INTERNAL: Implicit \u002B6% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B6% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B6%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_6"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_7",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_7",
+        "name": "INTERNAL: Implicit \u002B7% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B7% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B7%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_7"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_8",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_8",
+        "name": "INTERNAL: Implicit \u002B8% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B8% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B8%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_8"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_9",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_9",
+        "name": "INTERNAL: Implicit \u002B9% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B9% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B9%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_9"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_10",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_10",
+        "name": "INTERNAL: Implicit \u002B10% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B10% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B10%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_10"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_11",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_11",
+        "name": "INTERNAL: Implicit \u002B11% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B11% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B11%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_11"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_12",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_12",
+        "name": "INTERNAL: Implicit \u002B12% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B12% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B12%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_12"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_13",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_13",
+        "name": "INTERNAL: Implicit \u002B13% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B13% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B13%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_13"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_14",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_14",
+        "name": "INTERNAL: Implicit \u002B14% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B14% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B14%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_14"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_15",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_15",
+        "name": "INTERNAL: Implicit \u002B15% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B15% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B15%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_15"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_16",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_16",
+        "name": "INTERNAL: Implicit \u002B16% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B16% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B16%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_16"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_17",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_17",
+        "name": "INTERNAL: Implicit \u002B17% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B17% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B17%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_17"
+          }
+        }
+      },
+      {
+        "id": "internal_implicit_bow_draw_speed_18",
+        "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_18",
+        "name": "INTERNAL: Implicit \u002B18% Draw Speed",
+        "nameEn": "INTERNAL: Implicit \u002B18% Draw Speed",
+        "nameKo": "INTERNAL: \uACE0\uC720 \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B18%",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_18"
+          }
+        }
       }
     ],
     "kidRules": [
@@ -33122,6 +33950,1459 @@
             "duration": 0,
             "area": 0
           }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+          "name": "Calamity Implicit: Alteration Cost / \uBCC0\uC131 \uBE44\uC6A9",
+          "actorValue": "AlterationModifier",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+          "name": "Calamity Implicit: Conjuration Cost / \uC18C\uD658 \uBE44\uC6A9",
+          "actorValue": "ConjurationModifier",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+          "name": "Calamity Implicit: Destruction Cost / \uD30C\uAD34 \uBE44\uC6A9",
+          "actorValue": "DestructionModifier",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+          "name": "Calamity Implicit: Illusion Cost / \uD658\uC601 \uBE44\uC6A9",
+          "actorValue": "IllusionModifier",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+          "name": "Calamity Implicit: Restoration Cost / \uD68C\uBCF5 \uBE44\uC6A9",
+          "actorValue": "RestorationModifier",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_5"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_5",
+          "name": "Calamity Implicit: -5% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -5%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_6"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_6",
+          "name": "Calamity Implicit: -6% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -6%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_7"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_7",
+          "name": "Calamity Implicit: -7% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -7%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_8"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_8",
+          "name": "Calamity Implicit: -8% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -8%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_9"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_9",
+          "name": "Calamity Implicit: -9% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -9%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_10"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_10",
+          "name": "Calamity Implicit: -10% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -10%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_11"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_11",
+          "name": "Calamity Implicit: -11% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -11%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 11,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 11,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 11,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 11,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 11,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_12"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_12",
+          "name": "Calamity Implicit: -12% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -12%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 12,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 12,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 12,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 12,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 12,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_13"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_13",
+          "name": "Calamity Implicit: -13% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -13%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 13,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 13,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 13,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 13,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 13,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_14"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_14",
+          "name": "Calamity Implicit: -14% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -14%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 14,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 14,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 14,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 14,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 14,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_15"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_15",
+          "name": "Calamity Implicit: -15% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -15%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 15,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 15,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 15,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 15,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 15,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_16"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_16",
+          "name": "Calamity Implicit: -16% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -16%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 16,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 16,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 16,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 16,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 16,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_17"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_17",
+          "name": "Calamity Implicit: -17% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -17%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 17,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 17,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 17,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 17,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 17,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_STAFF_SPELL_COST_18"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_STAFF_SPELL_COST_18",
+          "name": "Calamity Implicit: -18% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -18%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 18,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 18,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 18,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 18,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 18,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_3"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_3",
+          "name": "Calamity Implicit: -3% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -3%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 3,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 3,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 3,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 3,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 3,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_4"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_4",
+          "name": "Calamity Implicit: -4% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -4%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 4,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 4,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 4,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 4,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 4,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_5"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_5",
+          "name": "Calamity Implicit: -5% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -5%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_6"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_6",
+          "name": "Calamity Implicit: -6% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -6%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_7"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_7",
+          "name": "Calamity Implicit: -7% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -7%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_8"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_8",
+          "name": "Calamity Implicit: -8% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -8%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_9"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_9",
+          "name": "Calamity Implicit: -9% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -9%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_CIRCLET_SPELL_COST_10"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_CIRCLET_SPELL_COST_10",
+          "name": "Calamity Implicit: -10% Spell Cost / \uC8FC\uBB38 \uBE44\uC6A9 -10%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ALTERATION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_CONJURATION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_DESTRUCTION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_ILLUSION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            },
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_SPELLCOST_RESTORATION",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+          "name": "Calamity Implicit: Bow Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4",
+          "actorValue": "None",
+          "hostile": false,
+          "recover": true,
+          "archetype": "Script"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_5"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_5",
+          "name": "Calamity Implicit: \u002B5% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B5%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 5,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_6"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_6",
+          "name": "Calamity Implicit: \u002B6% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B6%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 6,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_7"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_7",
+          "name": "Calamity Implicit: \u002B7% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B7%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 7,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_8"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_8",
+          "name": "Calamity Implicit: \u002B8% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B8%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 8,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_9"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_9",
+          "name": "Calamity Implicit: \u002B9% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B9%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 9,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_10"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_10",
+          "name": "Calamity Implicit: \u002B10% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B10%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 10,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_11"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_11",
+          "name": "Calamity Implicit: \u002B11% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B11%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 11,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_12"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_12",
+          "name": "Calamity Implicit: \u002B12% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B12%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 12,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_13"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_13",
+          "name": "Calamity Implicit: \u002B13% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B13%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 13,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_14"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_14",
+          "name": "Calamity Implicit: \u002B14% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B14%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 14,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_15"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_15",
+          "name": "Calamity Implicit: \u002B15% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B15%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 15,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_16"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_16",
+          "name": "Calamity Implicit: \u002B16% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B16%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 16,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_17"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_17",
+          "name": "Calamity Implicit: \u002B17% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B17%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 17,
+              "duration": 0,
+              "area": 0
+            }
+          ]
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_IMPLICIT_BOW_DRAW_SPEED_18"
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_18",
+          "name": "Calamity Implicit: \u002B18% Draw Speed / \uD65C \uB2F9\uAE30\uAE30 \uC18D\uB3C4 \u002B18%",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effects": [
+            {
+              "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_SHARED_BOW_DRAW_SPEED",
+              "magnitude": 18,
+              "duration": 0,
+              "area": 0
+            }
+          ]
         }
       }
     ]
