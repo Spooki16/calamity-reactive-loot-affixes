@@ -7,8 +7,13 @@ every distinct value an implicit can take gets its own internal affix entry with
 an always-on ability spell. The plugin computes the value with the same integer
 arithmetic (ImplicitPolicy.h) and switches on the matching entry's spell.
 
+The records go in an appendedRecords module, not in the affix entries, so the
+generator allocates them after every existing record: Calamity's FormIDs are
+an append-only contract (RepoSpecRegressionTests, plugin_editor_id_tests).
+
 Outputs:
-  affixes/modules/keywords.affixes.implicits.json
+  affixes/modules/keywords.affixes.implicits.json   (the affix entries, no records)
+  affixes/modules/keywords.appended.implicits.json  (their KYWD, MGEF and SPEL, append-only)
   skse/CalamityAffixes/include/CalamityAffixes/ImplicitTable.generated.h
 
 Usage:
@@ -25,6 +30,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = REPO / "tools" / "implicits.source.json"
 MODULE = REPO / "affixes" / "modules" / "keywords.affixes.implicits.json"
+APPENDED = REPO / "affixes" / "modules" / "keywords.appended.implicits.json"
 HEADER = REPO / "skse" / "CalamityAffixes" / "include" / "CalamityAffixes" / "ImplicitTable.generated.h"
 
 
@@ -70,30 +76,6 @@ def build_module(source: dict) -> list[dict]:
                 "name": f"INTERNAL: Implicit {text_en}",
                 "nameEn": f"INTERNAL: Implicit {text_en}",
                 "nameKo": f"INTERNAL: 고유 {text_ko}",
-                "records": {
-                    "magicEffect": {
-                        "editorId": mgef_id,
-                        "name": f"Calamity Implicit: {text_en} / {text_ko}",
-                        "actorValue": entry["actorValue"],
-                        "resistValue": None,
-                        "magicSkill": None,
-                        "hostile": False,
-                        "recover": True,
-                    },
-                    "spell": {
-                        "editorId": spell_id,
-                        "name": f"Calamity Implicit: {text_en} / {text_ko}",
-                        "delivery": "Self",
-                        "spellType": "Ability",
-                        "castType": "ConstantEffect",
-                        "effect": {
-                            "magicEffectEditorId": mgef_id,
-                            "magnitude": value,
-                            "duration": 0,
-                            "area": 0,
-                        },
-                    },
-                },
                 "kid": {
                     "type": "None",
                     "strings": "NONE",
@@ -110,6 +92,48 @@ def build_module(source: dict) -> list[dict]:
                     },
                 },
                 "slot": "prefix",
+            })
+    return out
+
+
+def build_appended(source: dict) -> list[dict]:
+    """KYWD, MGEF and SPEL for each implicit entry, in a stable order."""
+    rungs = source["materialRungs"]
+    quality_steps = source["qualitySteps"]
+    out: list[dict] = []
+    for entry in source["implicits"]:
+        upper = entry["key"].upper()
+        for value in implicit_values(entry, rungs, quality_steps):
+            text_en = entry["textEn"].replace("{v}", str(value))
+            text_ko = entry["textKo"].replace("{v}", str(value))
+            mgef_id = f"CAFF_MGEF_IMPLICIT_{upper}_{value}"
+            spell_id = f"CAFF_SPEL_IMPLICIT_{upper}_{value}"
+            out.append({"type": "Keyword", "keyword": {"editorId": f"CAFF_INTERNAL_IMPLICIT_{upper}_{value}"}})
+            out.append({
+                "type": "MagicEffect",
+                "magicEffect": {
+                    "editorId": mgef_id,
+                    "name": f"Calamity Implicit: {text_en} / {text_ko}",
+                    "actorValue": entry["actorValue"],
+                    "hostile": False,
+                    "recover": True,
+                },
+            })
+            out.append({
+                "type": "Spell",
+                "spell": {
+                    "editorId": spell_id,
+                    "name": f"Calamity Implicit: {text_en} / {text_ko}",
+                    "delivery": "Self",
+                    "spellType": "Ability",
+                    "castType": "ConstantEffect",
+                    "effect": {
+                        "magicEffectEditorId": mgef_id,
+                        "magnitude": value,
+                        "duration": 0,
+                        "area": 0,
+                    },
+                },
             })
     return out
 
@@ -173,13 +197,17 @@ def module_text(source: dict) -> str:
     return json.dumps(build_module(source), ensure_ascii=False, indent=2) + "\n"
 
 
+def appended_text(source: dict) -> str:
+    return json.dumps(build_appended(source), ensure_ascii=False, indent=2) + "\n"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if the generated files are out of date")
     args = parser.parse_args()
 
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
-    wanted = {MODULE: module_text(source), HEADER: build_header(source)}
+    wanted = {MODULE: module_text(source), APPENDED: appended_text(source), HEADER: build_header(source)}
 
     if args.check:
         stale = [path for path, text in wanted.items() if not path.is_file() or path.read_text(encoding="utf-8") != text]

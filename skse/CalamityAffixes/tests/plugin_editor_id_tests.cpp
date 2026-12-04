@@ -9,6 +9,7 @@
 
 #include "CalamityAffixes/PluginEditorIdParser.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -105,7 +106,22 @@ namespace
 			Expect(formIds.insert(entry.localFormId).second, "FormIDs are unique");
 		}
 		// RepoSpecRegressionTests pins 846 records and these tail FormIDs.
-		Expect(parsed.entries.size() == 846, "all 846 records are indexed");
+		// Itemization phase 3a appends generated implicit records (editor IDs
+		// containing "_IMPLICIT_") after all of them; the 846 stay where they were.
+		std::size_t implicitRecords = 0;
+		std::uint32_t firstImplicitFormId = 0xFFFFFFFFu;
+		std::uint32_t lastStableFormId = 0u;
+		for (const auto& entry : parsed.entries) {
+			if (entry.editorId.find("_IMPLICIT_") != std::string::npos) {
+				++implicitRecords;
+				firstImplicitFormId = std::min(firstImplicitFormId, entry.localFormId);
+			} else {
+				lastStableFormId = std::max(lastStableFormId, entry.localFormId);
+			}
+		}
+		Expect(parsed.entries.size() - implicitRecords == 846, "all 846 stable records are indexed");
+		Expect(implicitRecords == 0 || firstImplicitFormId > lastStableFormId,
+			"implicit records are allocated after every stable record");
 		const std::map<std::string, std::uint32_t> pinned{
 			{ "CAFF_ARTO_VFX_SHADOW_ECHO_HIT", 0x000B17 },
 			{ "CAFF_SNDR_RW_SHADOW_PUNCH", 0x000B18 },

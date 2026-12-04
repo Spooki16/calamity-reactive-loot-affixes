@@ -108,6 +108,24 @@ def compose_spec(manifest_path: Path) -> Dict[str, Any]:
     keywords["kidRules"] = _read_array_modules(manifest_path, kid_rules_modules, label="kidRules")
     keywords["spidRules"] = _read_array_modules(manifest_path, spid_rules_modules, label="spidRules")
 
+    # Optional: extra append-only record modules. They are allocated strictly
+    # after the root's own appendedRecords tail, in manifest order, so existing
+    # FormIDs never move (the generator's allocation contract). Generated
+    # blocks such as the implicits (tools/gen_implicits.py) live here so the
+    # hand-maintained root file is never rewritten by a tool.
+    appended_modules = keywords_section.get("appendedRecords")
+    if appended_modules is not None:
+        if not isinstance(appended_modules, list) or not all(isinstance(item, str) and item.strip() for item in appended_modules):
+            raise RuntimeError(f"{manifest_path}: keywords.appendedRecords must be an array of non-empty strings.")
+        root_appended = keywords.get("appendedRecords")
+        if root_appended is None:
+            root_appended = []
+        if not isinstance(root_appended, list):
+            raise RuntimeError(f"{manifest_path}: root keywords.appendedRecords must be an array.")
+        keywords["appendedRecords"] = root_appended + _read_array_modules(
+            manifest_path, appended_modules, label="appendedRecords"
+        )
+
     return root_spec
 
 

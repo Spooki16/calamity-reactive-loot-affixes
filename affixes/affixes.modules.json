@@ -17,6 +17,9 @@
     ],
     "spidRules": [
       "modules/keywords.spidRules.json"
+    ],
+    "appendedRecords": [
+      "modules/keywords.appended.implicits.json"
     ]
   }
 }

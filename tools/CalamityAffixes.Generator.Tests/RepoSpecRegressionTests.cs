@@ -436,7 +436,8 @@ public sealed class RepoSpecRegressionTests
         var fixture = ReadV140AllocationFixture(repoRoot);
         var spec = AffixSpecLoader.Load(Path.Combine(repoRoot, "affixes", "affixes.json"));
         var mod = KeywordPluginBuilder.Build(spec);
-        var actual = AllocationSignature(mod);
+        var allocation = AllocationSignature(mod);
+        var actual = StableAllocation(allocation);
 
         Assert.Equal(846, actual.Length);
         Assert.Equal(new AllocationRecord(0x000B0Fu, "MISC", "CAFF_Misc_IdentifyScroll"), actual[^63]);
@@ -469,12 +470,12 @@ public sealed class RepoSpecRegressionTests
         Assert.Equal(
             ExpectedWorldMarkers.Select(expected => new AllocationRecord(expected.FormId, "MSTT", expected.EditorId)),
             actual.Where(record => record.FormId is >= 0x000B00u and <= 0x000B05u));
-        Assert.Equal(0x000B4Eu, ((IModGetter)mod).NextFormID);
+        Assert.Equal(0x000B4Eu + (uint)(allocation.Length - actual.Length), ((IModGetter)mod).NextFormID);
         AssertWorldMarkers(mod);
-        Assert.Equal(actual.Length, actual.Select(record => record.FormId).Distinct().Count());
+        Assert.Equal(allocation.Length, allocation.Select(record => record.FormId).Distinct().Count());
         Assert.Equal(
-            actual.Length,
-            actual.Select(record => record.EditorId).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+            allocation.Length,
+            allocation.Select(record => record.EditorId).Distinct(StringComparer.OrdinalIgnoreCase).Count());
     }
 
     [Fact]
@@ -495,12 +496,14 @@ public sealed class RepoSpecRegressionTests
             using var reimported = SkyrimMod.CreateFromBinaryOverlay(pluginPath, SkyrimRelease.SkyrimSE);
             var reimportedAllocation = AllocationSignature(reimported);
 
-            Assert.Equal(846, generatedAllocation.Length);
+            Assert.Equal(846, StableAllocation(generatedAllocation).Length);
             Assert.Equal(generatedAllocation, reimportedAllocation);
             Assert.Equal(fixture.Records, reimportedAllocation.Take(fixture.Records.Length));
             Assert.Equal(generatedAllocation.TakeLast(104), reimportedAllocation.TakeLast(104));
             Assert.True(reimported.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
-            Assert.Equal(0x000B4Eu, reimported.NextFormID);
+            Assert.Equal(
+                0x000B4Eu + (uint)(generatedAllocation.Length - StableAllocation(generatedAllocation).Length),
+                reimported.NextFormID);
             AssertWorldMarkers(reimported);
         }
         finally
@@ -516,7 +519,8 @@ public sealed class RepoSpecRegressionTests
         var fixture = ReadV140AllocationFixture(repoRoot);
         var pluginPath = Path.Combine(repoRoot, "Data", "CalamityAffixes.esp");
         using var mod = SkyrimMod.CreateFromBinaryOverlay(pluginPath, SkyrimRelease.SkyrimSE);
-        var actual = AllocationSignature(mod);
+        var allocation = AllocationSignature(mod);
+        var actual = StableAllocation(allocation);
 
         Assert.Equal(846, actual.Length);
         Assert.Equal(new AllocationRecord(0x000B0Fu, "MISC", "CAFF_Misc_IdentifyScroll"), actual[^63]);
@@ -549,12 +553,12 @@ public sealed class RepoSpecRegressionTests
         Assert.Equal(
             ExpectedWorldMarkers.Select(expected => new AllocationRecord(expected.FormId, "MSTT", expected.EditorId)),
             actual.Where(record => record.FormId is >= 0x000B00u and <= 0x000B05u));
-        Assert.Equal(0x000B4Eu, mod.NextFormID);
+        Assert.Equal(0x000B4Eu + (uint)(allocation.Length - actual.Length), mod.NextFormID);
         AssertWorldMarkers(mod);
-        Assert.Equal(actual.Length, actual.Select(record => record.FormId).Distinct().Count());
+        Assert.Equal(allocation.Length, allocation.Select(record => record.FormId).Distinct().Count());
         Assert.Equal(
-            actual.Length,
-            actual.Select(record => record.EditorId).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+            allocation.Length,
+            allocation.Select(record => record.EditorId).Distinct(StringComparer.OrdinalIgnoreCase).Count());
     }
 
     [Fact]
@@ -1718,6 +1722,25 @@ public sealed class RepoSpecRegressionTests
             offenders.Count == 0,
             "Expected special actions to use explicit runtime.procChancePercent > 0; offenders: " +
             string.Join(", ", offenders));
+    }
+
+    // Itemization phase 3a appends generated implicit records (editor IDs
+    // containing "_IMPLICIT_") after every pinned record. They must form one
+    // contiguous block at the very end, starting at the old NextFormID; the
+    // stable allocation before them is what the pins above check.
+    private static AllocationRecord[] StableAllocation(AllocationRecord[] allocation)
+    {
+        static bool IsImplicit(AllocationRecord record) =>
+            record.EditorId.Contains("_IMPLICIT_", StringComparison.Ordinal);
+
+        var tail = Enumerable.Reverse(allocation).TakeWhile(IsImplicit).Count();
+        Assert.Equal(tail, allocation.Count(IsImplicit));
+        if (tail > 0)
+        {
+            Assert.Equal(0x000B4Eu, allocation[allocation.Length - tail].FormId);
+        }
+
+        return allocation.Take(allocation.Length - tail).ToArray();
     }
 
     private static AllocationRecord[] AllocationSignature(IModGetter mod)
