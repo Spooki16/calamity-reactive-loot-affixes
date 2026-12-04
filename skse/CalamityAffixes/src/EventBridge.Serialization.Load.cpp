@@ -69,6 +69,7 @@ namespace CalamityAffixes
 
 		_instanceTrackingState.instanceAffixes.clear();
 		_instanceTrackingState.selectedReforgeCounts.clear();
+		_instanceTrackingState.itemStates.clear();
 		_instanceTrackingState.equippedInstanceKeysByToken.clear();
 		_instanceTrackingState.equippedTokenCacheReady = false;
 		_lootState.ResetForLoadOrRevert();
@@ -124,6 +125,9 @@ namespace CalamityAffixes
 				break;
 			case kSerializationRecordInstanceReforgeCounts:
 				LoadInstanceReforgeCountsRecord(a_intfc, version, length);
+				break;
+			case kSerializationRecordInstanceItemStates:
+				LoadInstanceItemStatesRecord(a_intfc, version, length);
 				break;
 			default:
 				DrainRecordBytes(a_intfc, length, "unknown-record");

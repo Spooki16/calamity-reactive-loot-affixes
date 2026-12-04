@@ -132,6 +132,9 @@ namespace RuntimeGateStoreChecks
 					0x1112131415161718ull,
 					0x2122232425262728ull,
 					0x3132333435363738ull,
+					0x4142434445464748ull,
+					0x5152535455565758ull,
+					0x6162636465666768ull,
 				},
 			});
 			fixture.instanceRuntimeStates.push_back(InstanceRuntimeStateEntry{
@@ -186,6 +189,13 @@ namespace RuntimeGateStoreChecks
 				.uniqueId = 0x4B5Au,
 				.count = 4u,
 			});
+			fixture.instanceItemStates.push_back({
+				.baseFormId = 0x0A1B2C3Du,
+				.uniqueId = 0x7E6Fu,
+				.rarity = 2u,
+				.flags = 3u,
+				.socketCount = 3u,
+			});
 			return fixture;
 		}
 
@@ -193,7 +203,7 @@ namespace RuntimeGateStoreChecks
 			std::span<const EncodedRecord> a_records,
 			CurrentSaveSnapshot& a_out)
 		{
-			if (a_records.size() != 9u) {
+			if (a_records.size() != 10u) {
 				return false;
 			}
 
@@ -370,6 +380,19 @@ namespace RuntimeGateStoreChecks
 				}
 			}
 
+			{
+				WireReader reader(a_records[9].payload);
+				auto readScalar = [&reader]<std::unsigned_integral T>(T& a_value) {
+					return reader.Read(a_value);
+				};
+				auto applyState = [&decoded](const InstanceItemStateEntry& a_entry) {
+					decoded.instanceItemStates.push_back(a_entry);
+				};
+				if (!ReadCurrentInstanceItemStatesPayload(readScalar, applyState) || !reader.AtEnd()) {
+					return false;
+				}
+			}
+
 			a_out = std::move(decoded);
 			return true;
 		}
@@ -379,8 +402,8 @@ namespace RuntimeGateStoreChecks
 	{
 		using namespace CalamityAffixes::SerializationWire;
 
-		constexpr std::array<RecordContract, 9> kGoldenContracts{
-			RecordContract{ 0x49415846u, 7u },
+		constexpr std::array<RecordContract, 10> kGoldenContracts{
+			RecordContract{ 0x49415846u, 8u },
 			RecordContract{ 0x49525354u, 1u },
 			RecordContract{ 0x52575244u, 1u },
 			RecordContract{ 0x4C524C44u, 1u },
@@ -389,9 +412,10 @@ namespace RuntimeGateStoreChecks
 			RecordContract{ 0x4C534247u, 2u },
 			RecordContract{ 0x4D464C47u, 1u },
 			RecordContract{ 0x49524643u, 1u },
+			RecordContract{ 0x49524152u, 1u },
 		};
-		constexpr std::array<std::string_view, 9> kGoldenPayloadHex{
-			"01000000443322116655020807060504030201181716151413121128272625242322213837363534333231",
+		constexpr std::array<std::string_view, 10> kGoldenPayloadHex{
+			"01000000443322116655020807060504030201181716151413121128272625242322213837363534333231484746454443424158575655545352516867666564636261",
 			"01000000d4c3b2a1f6e548474645444342414030201080706050c0b0a090",
 			"efcdab895713e0ac68240df0ad0b0100000002020202010101010303030301000000bebafecaefbe887766554433221103000000",
 			"0100000047382910b2a1",
@@ -400,6 +424,7 @@ namespace RuntimeGateStoreChecks
 			"06000100000002000000090000000400000001000000000000000002010000000100000007000000030000000000000000040000000000000000050200000003000000030000000100000008000000",
 			"03",
 			"010000003c2d1e0f5a4b04",
+			"010000003d2c1b0a6f7e020303",
 		};
 
 		if (kCurrentRecordSequence != kGoldenContracts) {
@@ -410,7 +435,7 @@ namespace RuntimeGateStoreChecks
 		const auto fixture = BuildSerializationFixture();
 		const auto encoded = EncodeCurrentRecords(fixture);
 		if (encoded.size() != kGoldenContracts.size()) {
-			std::cerr << "serialization_wire_contract: current writer did not emit all nine records\n";
+			std::cerr << "serialization_wire_contract: current writer did not emit all ten records\n";
 			return false;
 		}
 		for (std::size_t i = 0u; i < encoded.size(); ++i) {
@@ -432,13 +457,13 @@ namespace RuntimeGateStoreChecks
 		}
 
 		auto maxSlotFixture = fixture;
-		maxSlotFixture.instanceAffixes.front().affixCount = 4u;
+		maxSlotFixture.instanceAffixes.front().affixCount = 7u;
 		const auto maxSlotEncoded = EncodeCurrentRecords(maxSlotFixture);
 		CurrentSaveSnapshot maxSlotDecoded{};
 		if (!DecodeCurrentFixture(maxSlotEncoded, maxSlotDecoded) ||
 			maxSlotDecoded != maxSlotFixture ||
-			maxSlotDecoded.instanceAffixes.front().affixCount != 4u) {
-			std::cerr << "serialization_wire_contract: four-token item did not round-trip\n";
+			maxSlotDecoded.instanceAffixes.front().affixCount != 7u) {
+			std::cerr << "serialization_wire_contract: seven-token item did not round-trip\n";
 			return false;
 		}
 
@@ -504,6 +529,19 @@ namespace RuntimeGateStoreChecks
 		auto countRecovered = [&recoveredReforgeCounts](const InstanceReforgeCountEntry&) { ++recoveredReforgeCounts; };
 		if (ReadCurrentInstanceReforgeCountsPayload(readTruncatedReforge, countRecovered) || recoveredReforgeCounts != 0u) {
 			std::cerr << "serialization_wire_contract: production IRFC reader accepted a truncated entry\n";
+			return false;
+		}
+
+		auto truncatedItemStatePayload = encoded[9].payload;
+		truncatedItemStatePayload.pop_back();
+		WireReader truncatedItemStateReader(truncatedItemStatePayload);
+		auto readTruncatedItemState = [&truncatedItemStateReader]<std::unsigned_integral T>(T& a_value) {
+			return truncatedItemStateReader.Read(a_value);
+		};
+		std::size_t recoveredItemStates = 0u;
+		auto countItemState = [&recoveredItemStates](const InstanceItemStateEntry&) { ++recoveredItemStates; };
+		if (ReadCurrentInstanceItemStatesPayload(readTruncatedItemState, countItemState) || recoveredItemStates != 0u) {
+			std::cerr << "serialization_wire_contract: production IRAR reader accepted a truncated entry\n";
 			return false;
 		}
 

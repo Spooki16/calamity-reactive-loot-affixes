@@ -254,6 +254,11 @@ namespace CalamityAffixes
 			return true;
 		}
 
+		if (a_eventName == kMcmDebugItemStateEvent) {
+			DebugAdjustSelectedItemState(static_cast<int>(a_numArg + 0.5f));
+			return true;
+		}
+
 		if (a_eventName == kMcmTrapMarkerProbeEvent) {
 			SpawnTrapMarkerProbe();
 			return true;

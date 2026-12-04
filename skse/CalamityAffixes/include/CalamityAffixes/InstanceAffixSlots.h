@@ -7,11 +7,19 @@
 
 namespace CalamityAffixes
 {
+	// Crafting cap of the current (2.3.x) identify / unlock-slot rules. The
+	// itemization rework replaces those rules with rarity-based limits
+	// (ItemRarity.h); until it does, crafting keeps using this cap.
 	static constexpr std::size_t kMaxRegularAffixesPerItem = 3;
+	// Storage capacity: a Rare item holds up to 3 prefixes + 3 suffixes.
+	static constexpr std::size_t kMaxStoredRegularAffixesPerItem = 6;
 	static constexpr std::size_t kMaxRunewordAffixesPerItem = 1;
-	// Slot model: runeword(1) + regular affixes(3) = total(4).
+	static_assert(kMaxRegularAffixesPerItem <= kMaxStoredRegularAffixesPerItem);
+	// Slot model: runeword(1) + stored regular affixes(6) = total(7).
 	static constexpr std::size_t kMaxAffixesPerItem =
-		kMaxRegularAffixesPerItem + kMaxRunewordAffixesPerItem;
+		kMaxStoredRegularAffixesPerItem + kMaxRunewordAffixesPerItem;
+	// The 2.3.x save layout (IAXF v7) stored 4 tokens per item.
+	static constexpr std::size_t kLegacyV7AffixesPerItem = 4;
 
 	struct InstanceAffixSlots
 	{

@@ -28,6 +28,7 @@ namespace CalamityAffixes
 		_bowDrawSpeed.wanted.store(false, std::memory_order_relaxed);
 		_instanceTrackingState.instanceAffixes.clear();
 		_instanceTrackingState.selectedReforgeCounts.clear();
+		_instanceTrackingState.itemStates.clear();
 		_instanceTrackingState.equippedInstanceKeysByToken.clear();
 		_instanceTrackingState.equippedTokenCacheReady = false;
 		_lootState.ResetForLoadOrRevert();

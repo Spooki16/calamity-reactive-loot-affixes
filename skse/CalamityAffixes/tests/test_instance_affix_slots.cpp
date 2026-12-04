@@ -1,6 +1,7 @@
 #include "CalamityAffixes/InstanceAffixSlots.h"
 
 static constexpr auto kMaxSlots = static_cast<std::uint8_t>(CalamityAffixes::kMaxAffixesPerItem);
+static_assert(kMaxSlots == 7u, "6 stored regular affixes + 1 runeword");
 
 // --- AddToken ---
 
@@ -23,11 +24,15 @@ static_assert([] {
 	slots.AddToken(0xBBBBu);
 	slots.AddToken(0xCCCCu);
 	slots.AddToken(0xDDDDu);
+	slots.AddToken(0xD001u);
+	slots.AddToken(0xD002u);
+	slots.AddToken(0xD003u);
 	return slots.count == kMaxSlots &&
 		slots.tokens[0] == 0xAAAAu &&
 		slots.tokens[1] == 0xBBBBu &&
 		slots.tokens[2] == 0xCCCCu &&
-		slots.tokens[3] == 0xDDDDu;
+		slots.tokens[3] == 0xDDDDu &&
+		slots.tokens[6] == 0xD003u;
 }(),
 	"AddToken should fill all slots in order");
 
@@ -37,6 +42,9 @@ static_assert([] {
 	slots.AddToken(0xBBBBu);
 	slots.AddToken(0xCCCCu);
 	slots.AddToken(0xDDDDu);
+	slots.AddToken(0xD001u);
+	slots.AddToken(0xD002u);
+	slots.AddToken(0xD003u);
 	const bool added = slots.AddToken(0xEEEEu);
 	return !added && slots.count == kMaxSlots;
 }(),
@@ -165,6 +173,9 @@ static_assert([] {
 	slots.AddToken(0xBBBBu);
 	slots.AddToken(0xCCCCu);
 	slots.AddToken(0xDDDDu);
+	slots.AddToken(0xD001u);
+	slots.AddToken(0xD002u);
+	slots.AddToken(0xD003u);
 	const bool promoted = slots.PromoteTokenToPrimary(0xEEEEu);
 	return !promoted &&
 		slots.count == kMaxSlots &&

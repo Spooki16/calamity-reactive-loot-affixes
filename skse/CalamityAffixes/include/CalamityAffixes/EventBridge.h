@@ -36,6 +36,7 @@
 	#include "CalamityAffixes/CorpseCurrencyPolicy.h"
 	#include "CalamityAffixes/InstanceAffixSlots.h"
 	#include "CalamityAffixes/InstanceStateKey.h"
+	#include "CalamityAffixes/ItemRarity.h"
 	#include "CalamityAffixes/LootCurrencyLedger.h"
 	#include "CalamityAffixes/LootRuntimeState.h"
 	#include "CalamityAffixes/MagnitudeScaling.h"

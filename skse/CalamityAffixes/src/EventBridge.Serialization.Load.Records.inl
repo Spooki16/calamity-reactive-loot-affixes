@@ -46,7 +46,7 @@
 
 		[[nodiscard]] bool IsSupportedInstanceAffixSerializationVersion(std::uint32_t a_version) noexcept
 		{
-			return a_version >= 1u && a_version <= 7u;
+			return a_version >= 1u && a_version <= 8u;
 		}
 
 	void EventBridge::LoadInstanceAffixesRecord(
@@ -61,15 +61,18 @@
 
 		SerializationLoadCursor cursor{ .intfc = a_intfc, .length = a_length };
 
-		if (a_version == kSerializationVersion) {
+		// v8 stores 7 tokens per item; v7 had the same layout with 4.
+		if (a_version == kSerializationVersion || a_version == kSerializationVersionV7) {
+			const std::size_t storedTokenCount =
+				a_version == kSerializationVersion ? kMaxAffixesPerItem : kLegacyV7AffixesPerItem;
 			std::uint32_t count = 0;
 			if (!cursor.Read(count)) {
-				SKSE::log::warn("CalamityAffixes: truncated IAXF v7 record header; skipping.");
+				SKSE::log::warn("CalamityAffixes: truncated IAXF v{} record header; skipping.", a_version);
 				cursor.DrainRemaining("partial-record-recovery");
 				return;
 			}
 
-			SKSE::log::info("CalamityAffixes: IAXF v7 — co-save contains {} instance entries.", count);
+			SKSE::log::info("CalamityAffixes: IAXF v{} — co-save contains {} instance entries.", a_version, count);
 			for (std::uint32_t i = 0; i < count; ++i) {
 				RE::FormID baseID = 0;
 				std::uint16_t uniqueID = 0;
@@ -80,7 +83,7 @@
 					break;
 				}
 				bool tokensOk = true;
-				for (std::size_t s = 0; s < kMaxAffixesPerItem; ++s) {
+				for (std::size_t s = 0; s < storedTokenCount; ++s) {
 					if (!cursor.Read(tokens[s])) {
 						tokensOk = false;
 						break;
@@ -92,22 +95,22 @@
 
 				RE::FormID resolvedBaseID = 0;
 				if (!a_intfc->ResolveFormID(baseID, resolvedBaseID)) {
-					SKSE::log::warn("CalamityAffixes: IAXF v7 — ResolveFormID failed for baseID {:08X}, skipping entry.", baseID);
+					SKSE::log::warn("CalamityAffixes: IAXF v{} — ResolveFormID failed for baseID {:08X}, skipping entry.", a_version, baseID);
 					continue;
 				}
 
 				const auto key = MakeInstanceKey(resolvedBaseID, uniqueID);
 				InstanceAffixSlots slots;
-				slots.count = std::min<std::uint8_t>(affixCount, static_cast<std::uint8_t>(kMaxAffixesPerItem));
+				slots.count = std::min<std::uint8_t>(affixCount, static_cast<std::uint8_t>(storedTokenCount));
 				slots.tokens = tokens;
 				_instanceTrackingState.instanceAffixes.emplace(key, slots);
 			}
 			if (!cursor.recordOk) {
-				SKSE::log::warn("CalamityAffixes: truncated IAXF v7 record; recovered {} entries.", _instanceTrackingState.instanceAffixes.size());
+				SKSE::log::warn("CalamityAffixes: truncated IAXF v{} record; recovered {} entries.", a_version, _instanceTrackingState.instanceAffixes.size());
 				cursor.DrainRemaining("partial-record-recovery");
 			}
 
-			SKSE::log::info("CalamityAffixes: IAXF v7 — loaded {} instance entries from co-save.", _instanceTrackingState.instanceAffixes.size());
+			SKSE::log::info("CalamityAffixes: IAXF v{} — loaded {} instance entries from co-save.", a_version, _instanceTrackingState.instanceAffixes.size());
 			return;
 		}
 
@@ -630,6 +633,42 @@
 				_instanceTrackingState.selectedReforgeCounts.size());
 			cursor.DrainRemaining("partial-record-recovery");
 		}
+	}
+
+	void EventBridge::LoadInstanceItemStatesRecord(
+		SKSE::SerializationInterface* a_intfc,
+		std::uint32_t a_version,
+		std::uint32_t a_length)
+	{
+		if (a_version != kInstanceItemStateSerializationVersion) {
+			DrainRecordBytes(a_intfc, a_length, "unsupported-irar-version");
+			return;
+		}
+
+		SerializationLoadCursor cursor{ .intfc = a_intfc, .length = a_length };
+		auto readScalar = [&cursor]<std::unsigned_integral T>(T& a_value) {
+			return cursor.Read(a_value);
+		};
+		auto apply = [&](const SerializationWire::InstanceItemStateEntry& a_entry) {
+			RE::FormID resolvedBaseID = 0;
+			if (!a_intfc->ResolveFormID(a_entry.baseFormId, resolvedBaseID)) {
+				return;
+			}
+			const auto state = SanitizeItemState(a_entry.rarity, a_entry.flags, a_entry.socketCount);
+			if (state.IsDefault()) {
+				return;
+			}
+			if (const auto key = MakeInstanceKey(resolvedBaseID, a_entry.uniqueId); key != 0) {
+				_instanceTrackingState.itemStates[key] = state;
+			}
+		};
+		if (!SerializationWire::ReadCurrentInstanceItemStatesPayload(readScalar, apply)) {
+			SKSE::log::warn(
+				"CalamityAffixes: truncated IRAR record; recovered {} item states.",
+				_instanceTrackingState.itemStates.size());
+			cursor.DrainRemaining("partial-record-recovery");
+		}
+		SKSE::log::info("CalamityAffixes: IRAR — loaded {} item states.", _instanceTrackingState.itemStates.size());
 	}
 
 	void EventBridge::FinalizeLoadedSerializationState()

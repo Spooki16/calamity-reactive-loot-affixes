@@ -65,6 +65,11 @@
 			// Selected reforges done on each item since it was last identified or
 			// scoured; drives the rising reforge price (saved in IRFC).
 			std::unordered_map<std::uint64_t, std::uint8_t> selectedReforgeCounts{};
+			// Rarity, identified / corrupted flags and sockets (saved in IRAR).
+			// Only items that differ from a plain Normal item have an entry; it
+			// is independent of instanceAffixes because an unidentified Magic or
+			// Rare item has no affixes yet.
+			std::unordered_map<std::uint64_t, ItemState> itemStates{};
 			std::unordered_map<std::uint64_t, std::vector<std::uint64_t>> equippedInstanceKeysByToken{};
 			bool equippedTokenCacheReady{ false };
 		};

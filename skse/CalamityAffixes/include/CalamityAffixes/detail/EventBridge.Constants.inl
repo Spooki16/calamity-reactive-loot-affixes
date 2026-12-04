@@ -30,6 +30,7 @@
 		static constexpr std::string_view kUiSetPanelEvent = EventNames::kUiSetPanel;
 		static constexpr std::string_view kUiTogglePanelEvent = EventNames::kUiTogglePanel;
 		static constexpr std::string_view kMcmGrantTrapAffixEvent = EventNames::kMcmGrantTrapAffix;
+		static constexpr std::string_view kMcmDebugItemStateEvent = EventNames::kMcmDebugItemState;
 		static constexpr std::string_view kMcmTrapMarkerProbeEvent = EventNames::kMcmTrapMarkerProbe;
 		static constexpr std::string_view kUiStatusEvent = EventNames::kUiStatus;
 		static constexpr std::string_view kMcmSetEnabledEvent = RuntimePolicy::kMcmSetEnabledEvent;
@@ -61,7 +62,8 @@
 		static constexpr std::uint32_t kLootCurrencyLedgerTtlDays = 30u;
 
 		// Serialization constants.
-		static constexpr std::uint32_t kSerializationVersion = 7;
+		static constexpr std::uint32_t kSerializationVersion = 8;
+		static constexpr std::uint32_t kSerializationVersionV7 = 7;
 		static constexpr std::uint32_t kSerializationVersionV6 = 6;
 		static constexpr std::uint32_t kSerializationVersionV5 = 5;
 		static constexpr std::uint32_t kSerializationVersionV4 = 4;
@@ -76,12 +78,14 @@
 		static constexpr std::uint32_t kSerializationRecordLootShuffleBags = 'LSBG';
 		static constexpr std::uint32_t kSerializationRecordMigrationFlags = 'MFLG';
 		static constexpr std::uint32_t kSerializationRecordInstanceReforgeCounts = 'IRFC';
+		static constexpr std::uint32_t kSerializationRecordInstanceItemStates = 'IRAR';
 		static constexpr std::uint32_t kRunewordSerializationVersion = 1;
 		static constexpr std::uint32_t kMigrationFlagsVersion = 1;
 		static constexpr std::uint32_t kSerializationRecordCorpseCurrencyRuntime = 'CCRT';
 		static constexpr std::uint32_t kInstanceRuntimeStateSerializationVersion = 1;
 		static constexpr std::uint32_t kLootEvaluatedSerializationVersion = 1;
 		static constexpr std::uint32_t kInstanceReforgeCountSerializationVersion = 1;
+		static constexpr std::uint32_t kInstanceItemStateSerializationVersion = 1;
 		static constexpr std::uint32_t kLootCurrencyLedgerSerializationVersion = 2;
 		static constexpr std::uint32_t kLootCurrencyLedgerSerializationVersionV1 = 1;
 		static constexpr std::uint32_t kLootShuffleBagSerializationVersion = 2;

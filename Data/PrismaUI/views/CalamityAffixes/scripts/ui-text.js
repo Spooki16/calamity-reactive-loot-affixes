@@ -267,6 +267,22 @@ function initUiText() {
   if (debugSpawnTestButton) {
     debugSpawnTestButton.textContent = t("Spawn Test Item", "테스트 아이템 지급");
   }
+  // Itemization rework, phase 1: rarity state of the selected item.
+  if (debugItemRarityButton) {
+    debugItemRarityButton.textContent = t("Cycle Rarity", "등급 바꾸기");
+  }
+  if (debugItemUnidentifiedButton) {
+    debugItemUnidentifiedButton.textContent = t("Toggle Unidentified", "미확인 전환");
+  }
+  if (debugItemCorruptedButton) {
+    debugItemCorruptedButton.textContent = t("Toggle Corrupted", "타락 전환");
+  }
+  if (debugItemSocketButton) {
+    debugItemSocketButton.textContent = t("Cycle Sockets", "소켓 수 바꾸기");
+  }
+  if (debugItemResetButton) {
+    debugItemResetButton.textContent = t("Reset Item State", "장비 상태 초기화");
+  }
   if (currencyRecoverButton) {
     currencyRecoverButton.textContent = t("Recover Currency", "재료 복구");
   }

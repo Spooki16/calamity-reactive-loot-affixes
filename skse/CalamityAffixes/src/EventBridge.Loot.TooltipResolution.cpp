@@ -75,9 +75,20 @@ namespace CalamityAffixes
 			std::uint64_t primaryToken{ 0u };
 			std::string rowName{};
 			InstanceAffixSlots slots{};
+			ItemState itemState{};
+			bool hasItemState{ false };
 			bool preview{ false };
 			bool worn{ false };
 		};
+
+		// Base socket count: two for two-handed weapons, bows, crossbows and body
+		// armour, one for everything else.
+		bool largeSocketBase = false;
+		if (const auto* weapon = a_item->object ? a_item->object->As<RE::TESObjectWEAP>() : nullptr) {
+			largeSocketBase = IsLargeSocketWeaponType(static_cast<std::uint8_t>(weapon->GetWeaponType()));
+		} else if (const auto* armor = a_item->object ? a_item->object->As<RE::TESObjectARMO>() : nullptr) {
+			largeSocketBase = armor->HasPartOf(RE::BGSBipedObjectForm::BipedObjectSlot::kBody);
+		}
 
 		std::vector<TooltipCandidate> candidates;
 		for (auto* xList : *a_item->extraLists) {
@@ -116,6 +127,10 @@ namespace CalamityAffixes
 			if (const auto mappedIt = _instanceTrackingState.instanceAffixes.find(key); mappedIt != _instanceTrackingState.instanceAffixes.end()) {
 				candidate.slots = mappedIt->second;
 			}
+			if (const auto stateIt = _instanceTrackingState.itemStates.find(key); stateIt != _instanceTrackingState.itemStates.end()) {
+				candidate.itemState = stateIt->second;
+				candidate.hasItemState = true;
+			}
 
 			if (candidate.slots.count == 0 && allowPreview) {
 				if (const auto* previewSlots = FindLootPreviewSlots(key)) {
@@ -136,7 +151,8 @@ namespace CalamityAffixes
 
 			// For normal runtime candidates, skip items without mapped slots.
 			// For preview mode, keep zero-slot candidates so users can see "no affix" before pickup.
-			if (candidate.slots.count == 0 && !candidate.preview) {
+			// Items with a rarity state (e.g. an unidentified Rare) are kept too.
+			if (candidate.slots.count == 0 && !candidate.preview && !candidate.hasItemState) {
 				continue;
 			}
 
@@ -589,15 +605,30 @@ namespace CalamityAffixes
 		};
 
 		auto formatTooltip = [&](const TooltipCandidate& a_candidate) -> std::string {
+			std::string stateHeader;
+			if (a_candidate.hasItemState) {
+				stateHeader = BuildItemStateHeader(
+					a_candidate.itemState,
+					ResolveSocketCount(a_candidate.itemState, largeSocketBase),
+					a_uiLanguageMode);
+				// An unidentified item shows its rarity only; its mods stay hidden.
+				if (!a_candidate.itemState.IsIdentified()) {
+					return stateHeader;
+				}
+			}
+
 			if (a_candidate.slots.count == 0) {
 				if (a_candidate.preview) {
 					return "Preview: No affix";
 				}
-				return {};
+				return stateHeader;
 			}
 
-			std::string tooltip;
+			std::string tooltip = stateHeader;
 			if (a_candidate.preview) {
+				if (!tooltip.empty()) {
+					tooltip.push_back('\n');
+				}
 				tooltip.append("Preview\n");
 			}
 

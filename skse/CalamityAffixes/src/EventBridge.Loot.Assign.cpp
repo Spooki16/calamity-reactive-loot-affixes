@@ -133,6 +133,7 @@ namespace CalamityAffixes
 	{
 		const auto erasedAffixCount = _instanceTrackingState.instanceAffixes.erase(a_key);
 		_instanceTrackingState.selectedReforgeCounts.erase(a_key);
+		_instanceTrackingState.itemStates.erase(a_key);
 		EraseInstanceRuntimeStates(a_key);
 		ForgetLootEvaluatedInstance(a_key);
 		ForgetLootPreviewSlots(a_key);
@@ -413,6 +414,76 @@ namespace CalamityAffixes
 			return "**";
 		}
 		return "*";
+	}
+
+	void EventBridge::DebugAdjustSelectedItemState(int a_operation)
+	{
+		// QA helper for the itemization rework (phase 1): edits the rarity state of
+		// the panel's selected item so save/load and the tooltip can be tested
+		// before drops and currencies exist. Debug toggles only, like the trap grant.
+		if (!(_loot.debugHudNotifications || _loot.debugLog)) {
+			return;
+		}
+
+		std::uint64_t instanceKey = 0u;
+		{
+			const std::scoped_lock lock(_stateMutex);
+			RE::InventoryEntryData* entry = nullptr;
+			RE::ExtraDataList* xList = nullptr;
+			std::string failure;
+			if (!ResolveSelectedRunewordBaseInstance(instanceKey, entry, xList, &failure, false)) {
+				std::string note = "Calamity: select an item in the panel first";
+				if (!failure.empty()) {
+					note.append(" (").append(failure).append(")");
+				}
+				EmitHudNotification(note.c_str());
+				return;
+			}
+
+			auto state = ItemState{};
+			if (const auto it = _instanceTrackingState.itemStates.find(instanceKey);
+				it != _instanceTrackingState.itemStates.end()) {
+				state = it->second;
+			}
+
+			switch (a_operation) {
+			case 1:
+				state.rarity = static_cast<ItemRarity>((static_cast<std::uint8_t>(state.rarity) + 1u) % kItemRarityCount);
+				break;
+			case 2:
+				state.flags ^= kItemStateFlagUnidentified;
+				break;
+			case 3:
+				state.flags ^= kItemStateFlagCorrupted;
+				break;
+			case 4:
+				// 0 (base count) -> 1 -> 2 -> 3 -> 0
+				state.socketCount = static_cast<std::uint8_t>((state.socketCount + 1u) % (kMaxSocketCount + 1u));
+				break;
+			case 5:
+				state = ItemState{};
+				break;
+			default:
+				return;
+			}
+			state = SanitizeItemState(static_cast<std::uint8_t>(state.rarity), state.flags, state.socketCount);
+
+			if (state.IsDefault()) {
+				_instanceTrackingState.itemStates.erase(instanceKey);
+			} else {
+				_instanceTrackingState.itemStates[instanceKey] = state;
+			}
+
+			std::string note = "Calamity: ";
+			note.append(ItemRarityNameEn(state.rarity));
+			note.append(state.IsIdentified() ? ", identified" : ", unidentified");
+			if (state.IsCorrupted()) {
+				note.append(", corrupted");
+			}
+			note.append(", sockets ");
+			note.append(state.socketCount == 0u ? std::string("base") : std::to_string(state.socketCount));
+			EmitHudNotification(note.c_str());
+		}
 	}
 
 	void EventBridge::GrantTrapAffixToSelectedBase()

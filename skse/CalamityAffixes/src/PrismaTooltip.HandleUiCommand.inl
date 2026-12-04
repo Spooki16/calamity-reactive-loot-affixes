@@ -424,6 +424,27 @@
 					a_outFeedback = "Spawned test item request";
 					return true;
 				}
+				// Itemization rework, phase 1: debug edits of the selected item's state.
+				if (a_command.starts_with("item.debug.")) {
+					const auto op = a_command.substr(std::string_view("item.debug.").size());
+					float code = 0.0f;
+					if (op == "rarity") {
+						code = 1.0f;
+					} else if (op == "unidentified") {
+						code = 2.0f;
+					} else if (op == "corrupted") {
+						code = 3.0f;
+					} else if (op == "socket") {
+						code = 4.0f;
+					} else if (op == "reset") {
+						code = 5.0f;
+					} else {
+						return false;
+					}
+					a_outSent = EmitModEvent(EventNames::kMcmDebugItemState, {}, code);
+					a_outFeedback = "Item state change requested";
+					return true;
+				}
 				if (a_command == "spawn.trapaffix") {
 					a_outSent = EmitModEvent(EventNames::kMcmGrantTrapAffix, {}, 1.0f);
 					a_outFeedback = "Trap affix grant requested";

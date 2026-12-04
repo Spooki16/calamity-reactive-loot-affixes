@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 1: rarity foundation
+
+- Items now carry a rarity (Normal, Magic, Rare), identified and corrupted flags and a rune socket count, saved in a new co-save record `IRAR`. Only items that differ from a plain Normal item are stored.
+- Affix storage widened from 4 to 7 tokens per item (3 prefixes + 3 suffixes + 1 runeword); `IAXF` is now v8 and still loads v7 saves. The current identify / unlock-slot crafting rules keep their 3-affix cap until the currency phase replaces them.
+- The tooltip shows a rarity line (rarity, unidentified, corrupted, sockets) for items with a rarity state, and hides an unidentified item's mods.
+- Debug panel: cycle rarity, toggle unidentified / corrupted, cycle sockets and reset, on the selected item (debug toggles only).
+
 ## [2.3.2] - 2026-11-07
 
 v2.3.2는 NPC에게 장비 강화를 맡기면 어픽스가 사라지던 문제를 고친 핫픽스입니다. ESP와 코세이브 형식은 2.3.1과 같고 DLL만 바뀝니다.

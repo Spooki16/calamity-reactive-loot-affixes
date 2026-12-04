@@ -27,6 +27,8 @@ namespace CalamityAffixes
 		static_assert(kMigrationFlagsVersion == SerializationWire::kMigrationFlags.version);
 		static_assert(kSerializationRecordInstanceReforgeCounts == SerializationWire::kInstanceReforgeCounts.type);
 		static_assert(kInstanceReforgeCountSerializationVersion == SerializationWire::kInstanceReforgeCounts.version);
+		static_assert(kSerializationRecordInstanceItemStates == SerializationWire::kInstanceItemStates.type);
+		static_assert(kInstanceItemStateSerializationVersion == SerializationWire::kInstanceItemStates.version);
 
 		if (!a_intfc) {
 			return;
@@ -154,6 +156,22 @@ namespace CalamityAffixes
 				.baseFormId = static_cast<std::uint32_t>(key >> 16),
 				.uniqueId = static_cast<std::uint16_t>(key & 0xFFFFu),
 				.count = count,
+			});
+		}
+
+		// A plain Normal item needs no entry; everything else is kept whether or
+		// not the item has affixes yet (an unidentified Rare has none).
+		snapshot.instanceItemStates.reserve(_instanceTrackingState.itemStates.size());
+		for (const auto& [key, state] : _instanceTrackingState.itemStates) {
+			if (key == 0u || state.IsDefault()) {
+				continue;
+			}
+			snapshot.instanceItemStates.push_back({
+				.baseFormId = static_cast<std::uint32_t>(key >> 16),
+				.uniqueId = static_cast<std::uint16_t>(key & 0xFFFFu),
+				.rarity = static_cast<std::uint8_t>(state.rarity),
+				.flags = state.flags,
+				.socketCount = state.socketCount,
 			});
 		}
 

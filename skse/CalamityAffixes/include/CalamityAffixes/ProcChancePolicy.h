@@ -17,7 +17,9 @@ namespace CalamityAffixes
 		kInactive
 	};
 
-	inline constexpr std::array<float, kMaxAffixesPerItem> kMultiAffixProcPenalty{
+	// Fixed at four tiers (the 2.3.x slot model); larger slot counts clamp to the
+	// last tier rather than reading past it.
+	inline constexpr std::array<float, 4> kMultiAffixProcPenalty{
 		1.0f,
 		0.8f,
 		0.65f,
@@ -37,7 +39,7 @@ namespace CalamityAffixes
 
 		const auto clampedCount = std::min<std::uint8_t>(
 			a_slotCount,
-			static_cast<std::uint8_t>(kMaxAffixesPerItem));
+			static_cast<std::uint8_t>(kMultiAffixProcPenalty.size()));
 		return kMultiAffixProcPenalty[clampedCount - 1u];
 	}
 

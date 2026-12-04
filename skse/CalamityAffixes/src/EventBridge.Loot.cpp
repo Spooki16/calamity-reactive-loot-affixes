@@ -933,6 +933,7 @@ namespace CalamityAffixes
 				return entry.first.instanceKey == a_instanceKey;
 			});
 		return _instanceTrackingState.instanceAffixes.contains(a_instanceKey) ||
+		       _instanceTrackingState.itemStates.contains(a_instanceKey) ||
 		       hasRuntimeState ||
 		       _runewordState.instanceStates.contains(a_instanceKey) ||
 		       (_runewordState.selectedBaseKey && *_runewordState.selectedBaseKey == a_instanceKey);
@@ -953,6 +954,7 @@ namespace CalamityAffixes
 
 		_instanceTrackingState.instanceAffixes.erase(a_instanceKey);
 		_instanceTrackingState.selectedReforgeCounts.erase(a_instanceKey);
+		_instanceTrackingState.itemStates.erase(a_instanceKey);
 		ForgetLootEvaluatedInstance(a_instanceKey);
 		ForgetLootPreviewSlots(a_instanceKey);
 		EraseInstanceRuntimeStates(a_instanceKey);
@@ -994,6 +996,13 @@ namespace CalamityAffixes
 		if (auto affixNode = _instanceTrackingState.instanceAffixes.extract(a_oldKey); !affixNode.empty()) {
 			affixNode.key() = a_newKey;
 			_instanceTrackingState.instanceAffixes.insert(std::move(affixNode));
+		}
+
+		// The destination owns no material state (checked above), so an item state
+		// there cannot exist; move the source's across.
+		if (auto stateNode = _instanceTrackingState.itemStates.extract(a_oldKey); !stateNode.empty()) {
+			stateNode.key() = a_newKey;
+			_instanceTrackingState.itemStates.insert(std::move(stateNode));
 		}
 
 		// The destination owns no affixes (checked above), so any count there is stale.

@@ -59,6 +59,10 @@
 			SKSE::SerializationInterface* a_intfc,
 			std::uint32_t a_version,
 			std::uint32_t a_length);
+		void LoadInstanceItemStatesRecord(
+			SKSE::SerializationInterface* a_intfc,
+			std::uint32_t a_version,
+			std::uint32_t a_length);
 		void ResetActiveCountsStateForRebuild();
 		void RefreshInventoryInstanceActiveState(
 			RE::InventoryEntryData* a_entry,
@@ -73,6 +77,7 @@
 		void HarvestRecordDisplayName(const nlohmann::json& a_record, bool a_isSpell, RE::TESDataHandler* a_handler);
 		void HarvestSharedRecordDisplayNames(const nlohmann::json& a_configRoot, RE::TESDataHandler* a_handler);
 		void GrantTrapAffixToSelectedBase();
+		void DebugAdjustSelectedItemState(int a_operation);
 		// Debug: replace the selected item's affixes with one test scenario's set.
 		void GrantTestSetToSelectedBase(int a_setId);
 		// Debug test plan: remember that a checked event happened this session.
