@@ -38,11 +38,24 @@ class GenImplicitsTests(unittest.TestCase):
 
     def test_entries_stay_out_of_loot(self) -> None:
         source = json.loads(gen_implicits.SOURCE.read_text(encoding="utf-8"))
+        appended = gen_implicits.build_appended(source)
+        spells = {record["spell"]["editorId"]: record["spell"] for record in appended if record["type"] == "Spell"}
+        keywords = {record["keyword"]["editorId"] for record in appended if record["type"] == "Keyword"}
         for entry in gen_implicits.build_module(source):
             self.assertTrue(entry["id"].startswith("internal_implicit_"))
             self.assertEqual(entry["kid"]["type"], "None")
-            self.assertEqual(entry["runtime"]["action"]["passiveSpellEditorId"], entry["records"]["spell"]["editorId"])
-            self.assertEqual(entry["records"]["spell"]["spellType"], "Ability")
+            self.assertNotIn("records", entry, "records belong in the append-only module")
+            self.assertIn(entry["editorId"], keywords)
+            spell = spells[entry["runtime"]["action"]["passiveSpellEditorId"]]
+            self.assertEqual(spell["spellType"], "Ability")
+
+    def test_records_are_appended_after_the_root_tail(self) -> None:
+        manifest = json.loads((REPO / "affixes" / "affixes.modules.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["keywords"].get("appendedRecords"), ["modules/keywords.appended.implicits.json"])
+        composed = json.loads((REPO / "affixes" / "affixes.json").read_text(encoding="utf-8"))
+        root = json.loads((REPO / "affixes" / "modules" / "spec.root.json").read_text(encoding="utf-8"))
+        root_tail = root["keywords"]["appendedRecords"]
+        self.assertEqual(composed["keywords"]["appendedRecords"][: len(root_tail)], root_tail)
 
 
 if __name__ == "__main__":
