@@ -1,4 +1,5 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/Hooks.h"
 #include "CalamityAffixes/ProcChancePolicy.h"
 #include "CalamityAffixes/SuffixFamilySelection.h"
@@ -101,6 +102,37 @@ namespace CalamityAffixes
 		}
 
 		AccumulateEquippedAffixState(key, slots, a_desiredPassives);
+	}
+
+	void EventBridge::AccumulateWornImplicit(
+		RE::InventoryEntryData* a_entry,
+		RE::ExtraDataList* a_xList,
+		std::unordered_set<RE::SpellItem*>& a_desiredPassives)
+	{
+		// Itemization phase 3a: every worn weapon, armour piece and piece of
+		// jewellery grants its implicit, whether or not it has affixes. The value
+		// picks one of the generated internal_implicit_* entries; its always-on
+		// spell joins the desired set, and ApplyDesiredPassiveSpells adds and
+		// removes it with the other passives.
+		if (!a_entry || !a_xList || !a_entry->object) {
+			return;
+		}
+		if (!a_xList->HasType<RE::ExtraWorn>() && !a_xList->HasType<RE::ExtraWornLeft>()) {
+			return;
+		}
+		const auto implicit = ResolveItemImplicit(a_entry->object, a_xList);
+		if (!implicit) {
+			return;
+		}
+		const auto id = ImplicitAffixId(*implicit);
+		const auto it = _affixRuntimeState.affixRegistry.affixIndexById.find(id);
+		if (it == _affixRuntimeState.affixRegistry.affixIndexById.end() || it->second >= _affixRuntimeState.affixes.size()) {
+			SKSE::log::warn("CalamityAffixes: implicit '{}' has no generated entry; skipped.", id);
+			return;
+		}
+		if (auto* spell = _affixRuntimeState.affixes[it->second].passiveSpell) {
+			a_desiredPassives.insert(spell);
+		}
 	}
 
 	std::uint8_t EventBridge::CountProcPenaltySlots(const InstanceAffixSlots& a_slots) const
@@ -409,6 +441,7 @@ namespace CalamityAffixes
 
 			for (auto* xList : *entry->extraLists) {
 				RefreshInventoryInstanceActiveState(entry, xList, desiredPassives);
+				AccumulateWornImplicit(entry, xList, desiredPassives);
 			}
 		}
 

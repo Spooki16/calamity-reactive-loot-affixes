@@ -487,6 +487,15 @@ namespace CalamityAffixes
 				note.append(name ? name : "item");
 				note.append(": ");
 				note.append(DescribeClassification(classification));
+				if (const auto implicit = ResolveItemImplicit(object, xList)) {
+					note.append(" · implicit ");
+					note.append(ImplicitText(*implicit, 0));
+					if (implicit->qualityPct > 0u) {
+						note.append(" (quality +");
+						note.append(std::to_string(implicit->qualityPct));
+						note.append("%)");
+					}
+				}
 				SKSE::log::info("{}", note);
 				EmitHudNotification(note.c_str());
 				return;

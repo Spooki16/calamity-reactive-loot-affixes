@@ -1,4 +1,5 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/LootUiGuards.h"
 #include "CalamityAffixes/ProcChancePolicy.h"
 #include "EventBridge.Loot.Runeword.SummaryText.h"
@@ -50,8 +51,24 @@ namespace CalamityAffixes
 			return std::nullopt;
 		}
 
+		// Itemization phase 3a: a plain stack (no extra data, or none with a
+		// unique ID) still shows its implicit, at quality 0 or the stack's own.
+		auto implicitOnlyTooltip = [&](const RE::ExtraDataList* a_xList) -> std::optional<std::string> {
+			const auto implicit = ResolveItemImplicit(a_item->object, a_xList);
+			if (!implicit) {
+				return std::nullopt;
+			}
+			std::string line = (a_uiLanguageMode == 1 ? "고유: " : "Implicit: ") + ImplicitText(*implicit, a_uiLanguageMode);
+			if (implicit->qualityPct > 0u) {
+				line.append(a_uiLanguageMode == 1 ? " (품질 +" : " (quality +");
+				line.append(std::to_string(implicit->qualityPct));
+				line.append("%)");
+			}
+			return line;
+		};
+
 		if (!a_item->extraLists) {
-			return std::nullopt;
+			return implicitOnlyTooltip(nullptr);
 		}
 
 		std::optional<LootItemType> itemType{};
@@ -77,6 +94,7 @@ namespace CalamityAffixes
 			InstanceAffixSlots slots{};
 			ItemState itemState{};
 			bool hasItemState{ false };
+			std::string implicitLine{};
 			bool preview{ false };
 			bool worn{ false };
 		};
@@ -131,6 +149,16 @@ namespace CalamityAffixes
 				candidate.itemState = stateIt->second;
 				candidate.hasItemState = true;
 			}
+			// Itemization phase 3a: every weapon, armour piece and piece of
+			// jewellery shows its implicit, with this stack's quality applied.
+			if (const auto implicit = ResolveItemImplicit(a_item->object, xList)) {
+				candidate.implicitLine = (a_uiLanguageMode == 1 ? "고유: " : "Implicit: ") + ImplicitText(*implicit, a_uiLanguageMode);
+				if (implicit->qualityPct > 0u) {
+					candidate.implicitLine.append(a_uiLanguageMode == 1 ? " (품질 +" : " (quality +");
+					candidate.implicitLine.append(std::to_string(implicit->qualityPct));
+					candidate.implicitLine.append("%)");
+				}
+			}
 
 			if (candidate.slots.count == 0 && allowPreview) {
 				if (const auto* previewSlots = FindLootPreviewSlots(key)) {
@@ -152,7 +180,7 @@ namespace CalamityAffixes
 			// For normal runtime candidates, skip items without mapped slots.
 			// For preview mode, keep zero-slot candidates so users can see "no affix" before pickup.
 			// Items with a rarity state (e.g. an unidentified Rare) are kept too.
-			if (candidate.slots.count == 0 && !candidate.preview && !candidate.hasItemState) {
+			if (candidate.slots.count == 0 && !candidate.preview && !candidate.hasItemState && candidate.implicitLine.empty()) {
 				continue;
 			}
 
@@ -163,7 +191,14 @@ namespace CalamityAffixes
 		}
 
 		if (candidates.empty()) {
-			return std::nullopt;
+			const RE::ExtraDataList* firstList = nullptr;
+			for (auto* xList : *a_item->extraLists) {
+				if (xList) {
+					firstList = xList;
+					break;
+				}
+			}
+			return implicitOnlyTooltip(firstList);
 		}
 
 		auto formatAffixDetail = [
@@ -611,6 +646,15 @@ namespace CalamityAffixes
 					a_candidate.itemState,
 					ResolveSocketCount(a_candidate.itemState, largeSocketBase),
 					a_uiLanguageMode);
+			}
+			// The implicit shows on every rarity, identified or not.
+			if (!a_candidate.implicitLine.empty()) {
+				if (!stateHeader.empty()) {
+					stateHeader.push_back('\n');
+				}
+				stateHeader.append(a_candidate.implicitLine);
+			}
+			if (a_candidate.hasItemState) {
 				// An unidentified item shows its rarity only; its mods stay hidden.
 				if (!a_candidate.itemState.IsIdentified()) {
 					return stateHeader;

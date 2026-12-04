@@ -1,0 +1,80 @@
+name: regenerate-data
+
+# Runs the affix pipeline (compose -> C# generator -> docs) on a branch and
+# commits the outputs back to it. For editing affix data without a local .NET
+# SDK: push the spec change, run this, then run release (dry run) to build.
+#
+# It writes exactly what tools/verify_runtime_contract_sync.py and
+# tools/update_docs.py --check compare against, so a branch that went through
+# this passes the release workflow's "Verify generated ..." steps.
+
+on:
+  workflow_dispatch:
+  # A dispatch-only workflow must exist on the default branch before it can be
+  # run, so feature branches use the push trigger. Pushes made by this job's
+  # GITHUB_TOKEN do not start workflows, so its own commit does not loop.
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "affixes/modules/**"
+      - "affixes/affixes.modules.json"
+      - "affixes/runeword.contract.json"
+      - "tools/implicits.source.json"
+      - "tools/gen_implicits.py"
+      - "tools/CalamityAffixes.Generator/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    name: Regenerate Data outputs and docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install Python tool dependencies
+        run: python3 -m pip install --upgrade pip jsonschema
+
+      - name: Compose affix spec
+        run: python3 tools/compose_affixes.py
+
+      - name: Run generator
+        run: dotnet run --project tools/CalamityAffixes.Generator -- --spec affixes/affixes.json --data Data
+
+      - name: Update public docs
+        run: python3 tools/update_docs.py
+
+      - name: Verify
+        run: |
+          python3 tools/lint_affixes.py --spec affixes/affixes.json --manifest affixes/affixes.modules.json --generated Data/SKSE/Plugins/CalamityAffixes/affixes.json
+          python3 tools/verify_runtime_contract_sync.py
+          python3 tools/update_docs.py --check
+
+      - name: Commit outputs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A affixes Data docs
+          if git diff --cached --quiet; then
+            echo "Generated outputs already up to date."
+            exit 0
+          fi
+          git commit -m "Regenerate Data outputs and docs"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -78,6 +78,10 @@
 		void HarvestSharedRecordDisplayNames(const nlohmann::json& a_configRoot, RE::TESDataHandler* a_handler);
 		void GrantTrapAffixToSelectedBase();
 		void DebugAdjustSelectedItemState(int a_operation);
+		void AccumulateWornImplicit(
+			RE::InventoryEntryData* a_entry,
+			RE::ExtraDataList* a_xList,
+			std::unordered_set<RE::SpellItem*>& a_desiredPassives);
 		// Debug: replace the selected item's affixes with one test scenario's set.
 		void GrantTestSetToSelectedBase(int a_setId);
 		// Debug test plan: remember that a checked event happened this session.

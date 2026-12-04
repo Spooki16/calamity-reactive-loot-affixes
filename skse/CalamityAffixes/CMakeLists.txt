@@ -260,6 +260,7 @@ if (BUILD_TESTING)
             tests/test_instance_affix_slots.cpp
             tests/test_item_rarity.cpp
             tests/test_item_classification.cpp
+            tests/test_implicit_policy.cpp
             tests/test_item_subtype_policy.cpp
             tests/test_effective_loot_weight.cpp
             tests/test_pointer_safety.cpp

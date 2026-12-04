@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3a: implicits
+
+- Every worn item now grants an implicit set by its base: daggers critical chance; heavy, light, clothes and robe body pieces armour rating, stamina regeneration, magicka and magicka regeneration; helmets magic resistance; gauntlets one-handed damage; boots movement speed; shields block; rings a fire, frost or shock resistance and amulets health, stamina or magicka (fixed per base). Strength scales with the material (iron to daedric) and quality (tempering, +4% Fine to +20% Legendary).
+- `tools/implicits.source.json` is the single source; `tools/gen_implicits.py` expands it into internal affix entries with always-on spells (`keywords.affixes.implicits.json`) and the C++ table (`ImplicitTable.generated.h`). Implicit entries carry no keyword, so they never enter loot.
+- Item tooltips show the implicit for any weapon, armour piece or jewellery, with quality.
+- New workflow `regenerate-data.yml` regenerates `Data/` and docs on a branch (no local .NET needed).
+- Classification: when an item carries two material keywords, the strongest wins (vampire armour is vampire, not leather).
+- Other weapon implicits (power attack damage, bleed, armour penetration, stagger, draw speed, spell cost) need the on-hit engine and come in phase 3b.
+
 ### Itemization rework, phase 2: item classification
 
 - New `ItemClassification.h`: every weapon type (sword, dagger, war axe, mace, greatsword, battleaxe, warhammer, bow, crossbow, staff), armour class (heavy, light, clothes, robes) and slot (helmet, body, gauntlets, boots, shield), and jewellery (ring, amulet, circlet).

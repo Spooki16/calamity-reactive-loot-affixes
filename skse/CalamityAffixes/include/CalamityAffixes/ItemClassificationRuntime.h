@@ -6,6 +6,7 @@
 
 #include <RE/Skyrim.h>
 
+#include "CalamityAffixes/ImplicitPolicy.h"
 #include "CalamityAffixes/ItemClassification.h"
 
 // Reads a weapon or armour form into ItemClassificationInput and classifies it.
@@ -64,5 +65,23 @@ namespace CalamityAffixes
 		}
 		input.keywords = keywords;
 		return ClassifyItem(input);
+	}
+
+	// The implicit of one inventory stack: its base decides the implicit and
+	// the stack's tempering (ExtraHealth) decides the quality.
+	[[nodiscard]] inline std::optional<ResolvedImplicit> ResolveItemImplicit(
+		const RE::TESBoundObject* a_object,
+		const RE::ExtraDataList* a_xList)
+	{
+		if (!a_object) {
+			return std::nullopt;
+		}
+		float health = 1.0f;
+		if (a_xList) {
+			if (const auto* extraHealth = a_xList->GetByType<RE::ExtraHealth>()) {
+				health = extraHealth->health;
+			}
+		}
+		return ResolveImplicit(ClassifyItemForm(a_object), a_object->GetFormID(), health);
 	}
 }
