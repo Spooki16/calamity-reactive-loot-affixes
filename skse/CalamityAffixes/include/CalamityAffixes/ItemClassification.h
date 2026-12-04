@@ -286,14 +286,20 @@ namespace CalamityAffixes
 
 	[[nodiscard]] constexpr const MaterialEntry* FindMaterial(std::span<const std::string_view> a_keywords) noexcept
 	{
-		// Table order decides ties, so an item that carries two material
-		// keywords resolves the same way every time.
+		// Some items carry two material keywords, e.g. vampire armour is tagged
+		// both leather and vampire. The strongest window wins (best tier first,
+		// then worst tier); table order only breaks exact ties.
+		const MaterialEntry* found = nullptr;
 		for (const auto& entry : kMaterialEntries) {
-			if (detail::HasKeyword(a_keywords, entry.keyword)) {
-				return &entry;
+			if (!detail::HasKeyword(a_keywords, entry.keyword)) {
+				continue;
+			}
+			if (!found || entry.tiers.best < found->tiers.best ||
+				(entry.tiers.best == found->tiers.best && entry.tiers.worst < found->tiers.worst)) {
+				found = &entry;
 			}
 		}
-		return nullptr;
+		return found;
 	}
 
 	[[nodiscard]] constexpr WeaponKind ClassifyWeaponKind(

@@ -16,6 +16,7 @@ namespace
 	inline constexpr std::array<std::string_view, 2> kCircletKeywords{ "ClothingCirclet", "ArmorJewelry" };
 	inline constexpr std::array<std::string_view, 1> kLowerCaseMaterial{ "weapmaterialglass" };
 	inline constexpr std::array<std::string_view, 2> kTwoMaterials{ "WeapMaterialIron", "WeapMaterialDaedric" };
+	inline constexpr std::array<std::string_view, 2> kVampireArmorKeywords{ "ArmorMaterialLeather", "DLC1ArmorMaterialVampire" };
 }
 
 // --- Weapons ---
@@ -43,8 +44,13 @@ static_assert([] {
 
 static_assert(ClassifyItem({ .isWeapon = true, .weaponType = 1u, .keywords = kLowerCaseMaterial }).tiers == kTiersGlass,
 	"Keyword matching ignores case");
-static_assert(ClassifyItem({ .isWeapon = true, .weaponType = 1u, .keywords = kTwoMaterials }).tiers == kTiersIron,
-	"Table order breaks ties between two material keywords");
+static_assert(ClassifyItem({ .isWeapon = true, .weaponType = 1u, .keywords = kTwoMaterials }).tiers == kTiersDaedric,
+	"With two material keywords the strongest wins");
+static_assert([] {
+	const auto c = ClassifyItem({ .isArmor = true, .armorType = kArmorTypeLight, .bipedSlots = kBipedBody, .keywords = kVampireArmorKeywords });
+	return c.tiers == kTiersElven && c.materialNameEn == "Vampire";
+}(),
+	"Vampire armour is vampire, not leather (found in game, phase 2 test)");
 
 // --- Armour ---
 
