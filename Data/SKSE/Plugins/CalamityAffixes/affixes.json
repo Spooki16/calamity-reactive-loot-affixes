@@ -5,7 +5,7 @@
   "loot": {
     "chancePercent": 50,
     "runewordFragmentChancePercent": 8,
-    "reforgeOrbChancePercent": 12,
+    "reforgeOrbChancePercent": 9,
     "uniqueActorGuaranteedRunewordChancePercent": 40,
     "currencyDropMode": "hybrid",
     "lootSourceChanceMultCorpse": 1,
