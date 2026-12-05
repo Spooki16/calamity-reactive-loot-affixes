@@ -25,6 +25,9 @@
   --enchant-rgb: 176, 150, 232;
   --rune-rgb: 220, 160, 98;
   --corrupted-rgb: 214, 86, 76;
+  /* Phase 4: item rarity, PoE style (Magic blue, Rare yellow). */
+  --rarity-magic-rgb: 132, 152, 255;
+  --rarity-rare-rgb: 238, 216, 96;
 
   --bg: rgba(0, 0, 0, 0.65);
   --panel: rgba(var(--base-rgb), 0.9);

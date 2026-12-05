@@ -325,7 +325,9 @@ const tooltipDamageMarker = "\u0001DMG|";
 const tooltipLineClasses = {
   ENC: "ttEnchant",
   RUNE: "ttRune",
-  CORR: "ttCorrupted"
+  CORR: "ttCorrupted",
+  MAGIC: "ttRarityMagic",
+  RARE: "ttRarityRare"
 };
 
 function buildTooltipDamageLine(line) {

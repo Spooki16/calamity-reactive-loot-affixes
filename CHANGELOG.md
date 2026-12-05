@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 4b: identification fixes, rarity colours
+
+- Vendor identification is free.
+- The panel no longer lists an unidentified item's mods (no reforge candidates, no affix count) until it is identified.
+- The Identify button explains itself for unidentified items: it reveals the hidden mods, or says a Scroll of Identification is needed and that merchants identify for free.
+- Rarity colours in Calamity's interface: the tooltip's rarity line and the panel's item list are blue for Magic and yellow for Rare (`--rarity-magic-rgb`, `--rarity-rare-rgb`).
+
 ### Itemization rework, phase 4: drops and identification
 
 - Opening a container or corpse (not a vendor) rolls rarity once for every weapon, armour piece and piece of jewellery in it: Normal 50%, Magic 35%, Rare 15% (`DropPolicy.h`). Crafted, bought and world-pickup items stay Normal.

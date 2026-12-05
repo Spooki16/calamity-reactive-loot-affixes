@@ -167,3 +167,14 @@
   margin: calc(5px * var(--tooltip-font-scale, 1)) 0;
   background: rgba(var(--text-rgb), 0.16);
 }
+
+/* Phase 4: rarity colours (tooltip rarity line; the panel's item list). */
+.ttRarityMagic,
+.rarityMagic {
+  color: rgba(var(--rarity-magic-rgb), 1);
+}
+
+.ttRarityRare,
+.rarityRare {
+  color: rgba(var(--rarity-rare-rgb), 1);
+}

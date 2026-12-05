@@ -20,6 +20,8 @@ namespace CalamityAffixes
 		bool equipped{ false };
 		bool stack{ false };
 		std::uint32_t count{ 1 };
+		// Itemization phase 4: 0 Normal, 1 Magic, 2 Rare (colours the row).
+		std::uint8_t rarity{ 0 };
 	};
 
 	struct RunewordRecipeEntry

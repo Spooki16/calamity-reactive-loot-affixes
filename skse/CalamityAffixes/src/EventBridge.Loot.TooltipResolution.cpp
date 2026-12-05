@@ -771,6 +771,14 @@ namespace CalamityAffixes
 			if (a_candidate.hasItemState && a_candidate.itemState.IsCorrupted()) {
 				corruptedLine = MarkedTooltipLine("CORR", a_uiLanguageMode == 1 ? "타락" : "Corrupted");
 			}
+			// The rarity line in its colour: blue Magic, yellow Rare.
+			if (!stateHeader.empty() && a_candidate.hasItemState) {
+				if (a_candidate.itemState.rarity == ItemRarity::kMagic) {
+					stateHeader = MarkedTooltipLine("MAGIC", stateHeader);
+				} else if (a_candidate.itemState.rarity == ItemRarity::kRare) {
+					stateHeader = MarkedTooltipLine("RARE", stateHeader);
+				}
+			}
 			auto finish = [&](std::vector<std::string> a_blocks) {
 				std::string out = stateHeader;
 				const std::string body = JoinTooltipBlocks(a_blocks);

@@ -628,6 +628,8 @@ ${buttonHint}`;
     removeRunewordConfirmEn,
     removeRunewordConfirmKo,
     identifyEnabled, scourEnabled, identifyCommand, scourCommand,
+    selectedUnidentified: state.selectedUnidentified === true,
+    identifyScrollsOwned: state.identifyScrollsKnown === true ? state.identifyScrollsOwned : null,
     runewordHead, hasRuneword, removeRunewordEnabled, removeRunewordCommand,
     exchangeReforgeCost, exchangeScourCost, exchangeReforgeEnabled, exchangeScourEnabled,
     reforgeEnabled,
@@ -866,7 +868,12 @@ function renderRunewordPanelState() {
     affixIdentifyButton.disabled = !actionState.identifyEnabled;
     affixIdentifyButton.textContent = t("Identify (1 Scroll)", "확인 (스크롤 1개)");
     affixIdentifyButton.setAttribute(panelCommandAttribute, actionState.identifyCommand);
-    affixIdentifyButton.title = actionState.runewordHead
+    affixIdentifyButton.title = actionState.selectedUnidentified
+      ? (actionState.identifyScrollsOwned === 0
+        ? t("You need a Scroll of Identification. Merchants identify everything you carry for free.",
+          "확인 스크롤이 필요합니다. 상인은 소지한 장비를 모두 무료로 확인해 줍니다.")
+        : t("Reveal this item's hidden mods.", "이 장비의 숨겨진 모드를 드러냅니다."))
+      : actionState.runewordHead
       ? t("Only without regular affixes. The runeword holds the prefix slot, so this adds 1 suffix (75%) or 2 (25%).", "일반 어픽스가 없는 장비에만 사용. 룬워드가 접두 칸을 차지하므로 접미 1개(75%) 또는 2개(25%)를 부여합니다.")
       : t("Only without regular affixes. Gain 1/2/3 affixes at 60%/30%/10%.", "일반 어픽스가 없는 장비에만 사용. 1/2/3개를 60%/30%/10% 확률로 부여합니다.");
   }

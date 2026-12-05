@@ -66,7 +66,8 @@
 					{ "selected", entry.selected },
 					{ "equipped", entry.equipped },
 					{ "stack", entry.stack },
-					{ "count", entry.count }
+					{ "count", entry.count },
+					{ "rarity", entry.rarity }
 				});
 			}
 

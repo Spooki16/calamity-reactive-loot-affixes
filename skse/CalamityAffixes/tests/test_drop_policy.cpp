@@ -15,8 +15,8 @@ static_assert(!DropsUnidentified(ItemRarity::kNormal));
 static_assert(DropsUnidentified(ItemRarity::kMagic) && DropsUnidentified(ItemRarity::kRare));
 
 static_assert(VendorIdentifyCost(ItemRarity::kNormal) == 0);
-static_assert(VendorIdentifyCost(ItemRarity::kMagic) == 10);
-static_assert(VendorIdentifyCost(ItemRarity::kRare) == 25);
+static_assert(VendorIdentifyCost(ItemRarity::kMagic) == 0, "vendor identification is free");
+static_assert(VendorIdentifyCost(ItemRarity::kRare) == 0);
 
 // First open: everything rolls. Reopen: nothing new. Respawn or deposit: only the new copies.
 static_assert(ResolveContainerPlainRoll(3, 0).toRoll == 3);

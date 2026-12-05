@@ -34,10 +34,10 @@ namespace CalamityAffixes
 		return a_rarity == ItemRarity::kMagic || a_rarity == ItemRarity::kRare;
 	}
 
-	// A vendor identifies everything the player carries when trade opens, for
-	// a fee per item; with too little gold, Rares go first.
-	inline constexpr std::int32_t kVendorIdentifyCostMagic = 10;
-	inline constexpr std::int32_t kVendorIdentifyCostRare = 25;
+	// A vendor identifies everything the player carries when trade opens. Free
+	// (user decision); the fee hooks stay in case that changes.
+	inline constexpr std::int32_t kVendorIdentifyCostMagic = 0;
+	inline constexpr std::int32_t kVendorIdentifyCostRare = 0;
 
 	[[nodiscard]] constexpr std::int32_t VendorIdentifyCost(ItemRarity a_rarity) noexcept
 	{

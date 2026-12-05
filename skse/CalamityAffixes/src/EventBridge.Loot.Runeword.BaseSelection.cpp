@@ -366,7 +366,12 @@ namespace CalamityAffixes
 				.selected = (_runewordState.selectedBaseKey && *_runewordState.selectedBaseKey == key),
 				.equipped = candidate.equipped,
 				.stack = candidate.stack,
-				.count = candidate.count
+				.count = candidate.count,
+				.rarity = [&]() -> std::uint8_t {
+					const auto stateIt = _instanceTrackingState.itemStates.find(key);
+					return stateIt != _instanceTrackingState.itemStates.end() ?
+						static_cast<std::uint8_t>(stateIt->second.rarity) : 0u;
+				}()
 			});
 		}
 

@@ -77,6 +77,18 @@ function resolveInventoryListViewModel() {
 // Phase 3b: the list holds everything carried. Worn gear carries an
 // "Equipped" tag; a stack of plain copies shows its count, and picking it
 // splits one copy off to work on.
+// Phase 4: 1 Magic (blue), 2 Rare (yellow); Normal keeps the text colour.
+function rarityClassName(rarity) {
+  const value = Number(rarity);
+  if (value === 1) {
+    return "rarityMagic";
+  }
+  if (value === 2) {
+    return "rarityRare";
+  }
+  return "";
+}
+
 function resolveBaseListItemView(item, name) {
   const equipped = Boolean(item?.equipped);
   const stack = Boolean(item?.stack);
@@ -141,7 +153,7 @@ function renderInventoryItems() {
       .join(" ");
     button.dataset.baseKey = key;
     const nameNode = document.createElement("span");
-    nameNode.className = "wbBaseItemName";
+    nameNode.className = ["wbBaseItemName", rarityClassName(item?.rarity)].filter(Boolean).join(" ");
     nameNode.textContent = name;
     button.appendChild(nameNode);
     if (view.tag) {

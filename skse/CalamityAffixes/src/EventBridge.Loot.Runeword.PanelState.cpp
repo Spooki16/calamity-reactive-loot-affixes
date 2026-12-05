@@ -392,8 +392,11 @@ namespace CalamityAffixes
 		std::uint8_t expansionRunewordCount = 0u;
 		std::unordered_set<std::string_view> expansionSuffixFamilies;
 
+		// Itemization phase 4: an unidentified item's mods stay hidden here too
+		// (no reforge candidates, no affix count) until it is identified.
 		if (const auto slotsIt = _instanceTrackingState.instanceAffixes.find(*_runewordState.selectedBaseKey);
-			slotsIt != _instanceTrackingState.instanceAffixes.end()) {
+			slotsIt != _instanceTrackingState.instanceAffixes.end() &&
+			!IsInstanceUnidentified(*_runewordState.selectedBaseKey)) {
 			const auto* completedRecipe = ResolveCompletedRunewordRecipe(*_runewordState.selectedBaseKey);
 			const auto completedToken = completedRecipe ? completedRecipe->resultAffixToken : 0u;
 			if (!detail::HasUniqueAffixTokens(slotsIt->second)) {

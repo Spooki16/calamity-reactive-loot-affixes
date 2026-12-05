@@ -20,7 +20,7 @@
 //   tooltip hides the mods until they are identified.
 // - Unidentified gear cannot be equipped.
 // - Identify with a Scroll of Identification (the panel's Identify action) or
-//   at any vendor, who identifies everything the player carries for a fee.
+//   at any vendor, who identifies everything the player carries for free.
 
 namespace CalamityAffixes
 {
@@ -341,8 +341,8 @@ namespace CalamityAffixes
 
 		std::string note;
 		if (identified > 0u) {
-			note = "The merchant identified " + std::to_string(identified) +
-				(identified == 1u ? " item for " : " items for ") + std::to_string(spent) + " gold.";
+			note = "The merchant identified " + std::to_string(identified) + (identified == 1u ? " item" : " items");
+			note.append(spent > 0 ? " for " + std::to_string(spent) + " gold." : ".");
 		}
 		if (unaffordable > 0u) {
 			if (!note.empty()) {
