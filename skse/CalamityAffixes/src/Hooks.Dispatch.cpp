@@ -505,7 +505,7 @@ namespace CalamityAffixes::Hooks::detail
 		}
 
 		// Itemization phase 3c: the hitting weapon's on-hit implicit.
-		const auto implicitHit = a_bridge->EvaluateImplicitHit(a_attacker, a_preHitData, result.adjustedDamage);
+		const auto implicitHit = a_bridge->EvaluateImplicitHit(a_attacker, a_target, a_preHitData, result.adjustedDamage);
 		{
 			const float boosted = result.adjustedDamage * implicitHit.damageMult + implicitHit.damageAdd;
 			if (std::isfinite(boosted) && boosted >= 0.0f) {
@@ -542,6 +542,10 @@ namespace CalamityAffixes::Hooks::detail
 			dc.effectiveness = 1.0f;
 			dc.noHitEffectArt = false;
 			dc.magnitudeOverride = implicitHit.bleedPerSecond;
+			SKSE::log::info(
+				"CalamityAffixes: implicit bleed on {:08X}: {:.1f}/s for 5s.",
+				a_target->GetFormID(),
+				implicitHit.bleedPerSecond);
 		}
 
 		return result;

@@ -7,9 +7,9 @@ namespace
 {
 	constexpr bool Near(float a, float b) { return (a > b ? a - b : b - a) < 0.001f; }
 
-	constexpr ImplicitHitOutcome Eval(ImplicitKey k, std::int32_t v, bool power, float dmg = 100.0f, float total = 100.0f, float resisted = 0.0f)
+	constexpr ImplicitHitOutcome Eval(ImplicitKey k, std::int32_t v, bool power, float dmg = 100.0f, float total = 100.0f, float resisted = 0.0f, bool blocking = false)
 	{
-		return EvaluateImplicitHit({ .key = k, .value = v, .powerAttack = power, .damage = dmg, .totalDamage = total, .resistedPhysical = resisted });
+		return EvaluateImplicitHit({ .key = k, .value = v, .powerAttack = power, .targetBlocking = blocking, .damage = dmg, .totalDamage = total, .resistedPhysical = resisted });
 	}
 }
 
@@ -26,14 +26,16 @@ static_assert(Near(Eval(ImplicitKey::k_mace_armor_pen, 25, false, 100.0f, 100.0f
 // Bleed: any hit.
 static_assert(Near(Eval(ImplicitKey::k_war_axe_bleed, 7, false).bleedChancePct, 7.0f));
 static_assert(Near(Eval(ImplicitKey::k_battleaxe_bleed, 12, true).bleedChancePct, 12.0f));
-static_assert(Near(ImplicitBleedPerSecond(100.0f), 6.0f));
+static_assert(Near(ImplicitBleedPerSecond(100.0f), 20.0f));
 static_assert(Near(ImplicitBleedPerSecond(-5.0f), 0.0f));
 
 // Greatsword and warhammer: power attacks only.
 static_assert(Near(Eval(ImplicitKey::k_greatsword_power_stamina, 15, true).staminaRefundPct, 15.0f));
 static_assert(Near(Eval(ImplicitKey::k_greatsword_power_stamina, 15, false).staminaRefundPct, 0.0f));
-static_assert(Near(Eval(ImplicitKey::k_warhammer_stagger, 30, true).staggerChancePct, 30.0f));
-static_assert(Near(Eval(ImplicitKey::k_warhammer_stagger, 30, false).staggerChancePct, 0.0f));
+// Warhammer: always staggers a blocking target, power attack or not; never anyone else.
+static_assert(Eval(ImplicitKey::k_warhammer_stagger, 1, false, 100.0f, 100.0f, 0.0f, true).stagger);
+static_assert(Eval(ImplicitKey::k_warhammer_stagger, 1, true, 100.0f, 100.0f, 0.0f, true).stagger);
+static_assert(!Eval(ImplicitKey::k_warhammer_stagger, 1, true).stagger);
 
 // Passive implicits do nothing on hit; nor does a zero value.
 static_assert(!Eval(ImplicitKey::k_dagger_crit, 10, true).Any());

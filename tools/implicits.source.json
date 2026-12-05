@@ -214,10 +214,10 @@
     {
       "key": "warhammer_stagger",
       "onHit": true,
-      "low": 10,
-      "high": 30,
-      "textEn": "{v}% Chance to Stagger on Power Attack",
-      "textKo": "강공격 시 {v}% 확률로 비틀거림"
+      "low": 1,
+      "high": 1,
+      "textEn": "Attacks stagger blocking targets",
+      "textKo": "공격이 막는 대상을 비틀거리게 함"
     },
     {
       "key": "crossbow_armor_pen",

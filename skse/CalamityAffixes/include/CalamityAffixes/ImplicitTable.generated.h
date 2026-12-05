@@ -77,7 +77,7 @@ namespace CalamityAffixes
 		ImplicitDefinition{ ImplicitKey::k_mace_armor_pen, "mace_armor_pen", 10, 25, "Hits ignore {v}% of Armor", "적중 시 방어도 {v}% 무시", true },
 		ImplicitDefinition{ ImplicitKey::k_greatsword_power_stamina, "greatsword_power_stamina", 10, 25, "Power attacks that hit refund {v}% of their Stamina", "강공격 적중 시 스태미나 {v}% 환급", true },
 		ImplicitDefinition{ ImplicitKey::k_battleaxe_bleed, "battleaxe_bleed", 8, 20, "{v}% Chance to Bleed on Hit", "적중 시 {v}% 확률로 출혈", true },
-		ImplicitDefinition{ ImplicitKey::k_warhammer_stagger, "warhammer_stagger", 10, 30, "{v}% Chance to Stagger on Power Attack", "강공격 시 {v}% 확률로 비틀거림", true },
+		ImplicitDefinition{ ImplicitKey::k_warhammer_stagger, "warhammer_stagger", 1, 1, "Attacks stagger blocking targets", "공격이 막는 대상을 비틀거리게 함", true },
 		ImplicitDefinition{ ImplicitKey::k_crossbow_armor_pen, "crossbow_armor_pen", 15, 35, "Hits ignore {v}% of Armor", "적중 시 방어도 {v}% 무시", true },
 	};
 

@@ -154,6 +154,7 @@
 		// runs the stagger and stamina refund later on the main thread.
 		[[nodiscard]] ImplicitHitEffects EvaluateImplicitHit(
 			RE::Actor* a_attacker,
+			RE::Actor* a_target,
 			const RE::HitData* a_hitData,
 			float a_damage);
 		void ApplyImplicitHitSideEffects(

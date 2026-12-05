@@ -10,12 +10,13 @@
 ### Itemization rework, phase 3c: on-hit weapon implicits
 
 - Swords: +10–25% power attack damage.
-- War axes (5–15%) and battleaxes (8–20%): chance on hit to bleed, dealing 30% of the hit's damage over 5 seconds.
+- War axes (5–15%) and battleaxes (8–20%): chance on hit to bleed, dealing 100% of the hit's damage again over 5 seconds.
 - Maces (10–25%) and crossbows (15–35%): hits ignore part of the target's armour. The bonus is that share of the damage the armour stopped on this hit.
 - Greatswords: power attacks that hit refund 10–25% of their stamina cost (vanilla cost formula from the game settings; once per swing).
-- Warhammers: 10–30% chance for a power attack to stagger the target.
+- Warhammers: any attack, normal or power, staggers a target that is blocking; no effect on anyone else.
 - These apply only for the weapon that hit, are evaluated in the damage hook (`ImplicitHitPolicy.h`, `EventBridge.ImplicitHit.cpp`), and need no per-value records; the bleed adds one shared spell after the phase 3b records.
 - The bleed uses a spare conversion slot, so it never displaces an affix conversion.
+- The log records each implicit bleed, stagger and stamina refund (with stamina before and after).
 
 ### Itemization rework, phase 3b: carried-item list and passive weapon implicits
 

@@ -28,6 +28,7 @@ namespace CalamityAffixes
 
 	EventBridge::ImplicitHitEffects EventBridge::EvaluateImplicitHit(
 		RE::Actor* a_attacker,
+		RE::Actor* a_target,
 		const RE::HitData* a_hitData,
 		float a_damage)
 	{
@@ -67,6 +68,8 @@ namespace CalamityAffixes
 			.key = slot.key,
 			.value = slot.value,
 			.powerAttack = a_hitData->flags.any(RE::HitData::Flag::kPowerAttack),
+			.targetBlocking = a_hitData->flags.any(RE::HitData::Flag::kBlocked, RE::HitData::Flag::kBlockWithWeapon) ||
+			                  (a_target && a_target->IsBlocking()),
 			.damage = a_damage,
 			.totalDamage = a_hitData->totalDamage,
 			.resistedPhysical = a_hitData->resistedPhysicalDamage,
@@ -79,21 +82,17 @@ namespace CalamityAffixes
 		out.damageAdd = outcome.damageAdd;
 
 		float bleedRoll = 100.0f;
-		float staggerRoll = 100.0f;
-		{
+		if (outcome.bleedChancePct > 0.0f) {
 			std::lock_guard<std::mutex> lock(_rngMutex);
 			std::uniform_real_distribution<float> dist(0.0f, 100.0f);
 			bleedRoll = dist(_rng);
-			staggerRoll = dist(_rng);
 		}
 
 		if (outcome.bleedChancePct > 0.0f && bleedRoll < outcome.bleedChancePct && bleedSpell) {
 			out.bleedSpellFormID = bleedSpell->GetFormID();
 			out.bleedPerSecond = ImplicitBleedPerSecond(a_damage * out.damageMult + out.damageAdd);
 		}
-		if (outcome.staggerChancePct > 0.0f && staggerRoll < outcome.staggerChancePct) {
-			out.stagger = true;
-		}
+		out.stagger = outcome.stagger;
 		if (outcome.staminaRefundPct > 0.0f) {
 			const auto now = std::chrono::steady_clock::now();
 			const std::scoped_lock lock(_stateMutex);
@@ -134,11 +133,22 @@ namespace CalamityAffixes
 			// The usual SKSE stagger: a medium stagger from the front.
 			a_target->SetGraphVariableFloat("staggerDirection", 0.0f);
 			a_target->SetGraphVariableFloat("staggerMagnitude", 0.6f);
-			a_target->NotifyAnimationGraph("staggerStart");
+			const bool accepted = a_target->NotifyAnimationGraph("staggerStart");
+			SKSE::log::info(
+				"CalamityAffixes: implicit stagger on {:08X} (graph accepted={}).",
+				a_target->GetFormID(),
+				accepted);
 		}
 		if (a_staminaRefund > 0.0f && a_attacker) {
 			if (auto* owner = a_attacker->AsActorValueOwner()) {
+				const float before = owner->GetActorValue(RE::ActorValue::kStamina);
 				owner->RestoreActorValue(RE::ACTOR_VALUE_MODIFIER::kDamage, RE::ActorValue::kStamina, a_staminaRefund);
+				const float after = owner->GetActorValue(RE::ActorValue::kStamina);
+				SKSE::log::info(
+					"CalamityAffixes: implicit stamina refund {:.1f} (stamina {:.1f} -> {:.1f}).",
+					a_staminaRefund,
+					before,
+					after);
 			}
 		}
 	}

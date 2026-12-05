@@ -12,7 +12,7 @@ namespace CalamityAffixes
 {
 	// Bleed deals this share of the triggering hit's damage, spread over the
 	// bleed spell's duration (tools/implicits.source.json onHitRecords BLEED).
-	inline constexpr float kImplicitBleedShareOfHit = 0.30f;
+	inline constexpr float kImplicitBleedShareOfHit = 1.00f;
 	inline constexpr float kImplicitBleedDurationSeconds = 5.0f;
 
 	// A sweep can land one power attack on several targets: refund once.
@@ -23,6 +23,7 @@ namespace CalamityAffixes
 		ImplicitKey key{ ImplicitKey::kNone };
 		std::int32_t value{ 0 };
 		bool powerAttack{ false };
+		bool targetBlocking{ false };  // the hit was blocked, or the target is blocking
 		float damage{ 0.0f };             // health damage about to be dealt
 		float totalDamage{ 0.0f };        // HitData::totalDamage (same scale as resisted)
 		float resistedPhysical{ 0.0f };   // HitData::resistedPhysicalDamage
@@ -33,13 +34,13 @@ namespace CalamityAffixes
 		float damageMult{ 1.0f };
 		float damageAdd{ 0.0f };
 		float bleedChancePct{ 0.0f };
-		float staggerChancePct{ 0.0f };
+		bool stagger{ false };
 		float staminaRefundPct{ 0.0f };
 
 		[[nodiscard]] constexpr bool Any() const noexcept
 		{
 			return damageMult != 1.0f || damageAdd > 0.0f || bleedChancePct > 0.0f ||
-			       staggerChancePct > 0.0f || staminaRefundPct > 0.0f;
+			       stagger || staminaRefundPct > 0.0f;
 		}
 	};
 
@@ -76,9 +77,8 @@ namespace CalamityAffixes
 			}
 			break;
 		case ImplicitKey::k_warhammer_stagger:
-			if (a_in.powerAttack) {
-				out.staggerChancePct = pct;
-			}
+			// Any attack, power or not, staggers a blocking target; nothing else.
+			out.stagger = a_in.targetBlocking;
 			break;
 		default:
 			break;
