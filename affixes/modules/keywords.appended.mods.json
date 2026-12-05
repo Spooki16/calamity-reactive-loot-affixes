@@ -3288,5 +3288,185 @@
     "keyword": {
       "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T10"
     }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T10"
+    }
   }
 ]

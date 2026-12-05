@@ -125,3 +125,25 @@
     0 0 0 3px rgba(var(--accent-light-rgb), 0.14);
 }
 
+
+/* Phase 3e: weapon damage by type. Physical in the text colour; fire, frost
+   and shock in muted element colours from the palette. */
+.ttDamageLine {
+  color: rgba(var(--text-rgb), 0.92);
+}
+
+.ttDmgPhysical {
+  color: rgba(var(--text-rgb), 1);
+}
+
+.ttDmgFire {
+  color: rgba(var(--danger-rgb), 1);
+}
+
+.ttDmgFrost {
+  color: rgba(var(--frost-rgb), 1);
+}
+
+.ttDmgShock {
+  color: rgba(var(--shock-rgb), 1);
+}

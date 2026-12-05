@@ -151,7 +151,7 @@ class PrismaTooltipScalingTests(unittest.TestCase):
         ):
             self.assertIn(marker, self.source)
 
-        placement = self.source.index("tooltipText.textContent = tooltipTextState;")
+        placement = self.source.index("renderTooltipContent(tooltipText, tooltipTextState);")
         reclamp = self.source.index("applyTooltipLayout();", placement)
         quick_launch = self.source.index("applyQuickLaunchVisibility();", placement)
         self.assertLess(placement, reclamp)

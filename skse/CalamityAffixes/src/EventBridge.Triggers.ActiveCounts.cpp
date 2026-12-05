@@ -1,5 +1,6 @@
 #include "CalamityAffixes/EventBridge.h"
 #include "CalamityAffixes/ModPolicy.h"
+#include "CalamityAffixes/ModTokens.h"
 #include "CalamityAffixes/AffixToken.h"
 #include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/Hooks.h"
@@ -151,30 +152,6 @@ namespace CalamityAffixes
 		}
 	}
 
-	namespace
-	{
-		struct ModTokenEntry
-		{
-			const ModDefinition* mod{ nullptr };
-			std::uint8_t tier{ 0u };
-		};
-
-		// Token of every mod tier's entry -> the mod and tier (built once).
-		[[nodiscard]] const std::unordered_map<std::uint64_t, ModTokenEntry>& ModTokenTable()
-		{
-			static const auto table = [] {
-				std::unordered_map<std::uint64_t, ModTokenEntry> out;
-				for (const auto& mod : kModDefinitions) {
-					for (std::uint8_t tier = 1u; tier <= kModTierCount; ++tier) {
-						out.emplace(MakeAffixToken(ModAffixId(mod, tier)), ModTokenEntry{ &mod, tier });
-					}
-				}
-				return out;
-			}();
-			return table;
-		}
-	}
-
 	void EventBridge::AccumulateWornMods(
 		RE::InventoryEntryData* a_entry,
 		RE::ExtraDataList* a_xList)
@@ -194,14 +171,8 @@ namespace CalamityAffixes
 		if (slotsIt == _instanceTrackingState.instanceAffixes.end()) {
 			return;
 		}
-		const auto& table = ModTokenTable();
 		WeaponModTotals weapon{};
-		for (const auto token : slotsIt->second) {
-			const auto it = table.find(token);
-			if (it != table.end()) {
-				AccumulateMod(*it->second.mod, it->second.tier, weapon, _playerModTotals);
-			}
-		}
+		AccumulateSlotMods(slotsIt->second, weapon, _playerModTotals);
 		if (weapon.Any() && a_entry->object->As<RE::TESObjectWEAP>()) {
 			const std::size_t hand = a_xList->HasType<RE::ExtraWornLeft>() ? 1u : 0u;
 			auto& slot = _wornWeaponImplicits[hand];
@@ -486,6 +457,28 @@ namespace CalamityAffixes
 		}
 	}
 
+	void EventBridge::RequestInventoryMenuRefresh()
+	{
+		auto* tasks = SKSE::GetTaskInterface();
+		if (!tasks) {
+			return;
+		}
+		tasks->AddTask([]() {
+			auto* ui = RE::UI::GetSingleton();
+			if (!ui || !ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME)) {
+				return;
+			}
+			if (auto menu = ui->GetMenu<RE::InventoryMenu>()) {
+				if (auto* itemList = menu->GetRuntimeData().itemList) {
+					itemList->Update();
+				}
+			}
+			if (auto* queue = RE::UIMessageQueue::GetSingleton()) {
+				queue->AddMessage(RE::InventoryMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kUpdate, nullptr);
+			}
+		});
+	}
+
 	void EventBridge::RebuildActiveCounts(bool a_refreshConfiguredPassivesOnPostLoad)
 	{
 		if (!_configLoaded) {
@@ -556,7 +549,13 @@ namespace CalamityAffixes
 		_instanceTrackingState.equippedTokenCacheReady = true;
 
 		LogActiveAffixListDebug();
+		const auto passivesBefore = _instanceTrackingState.appliedPassiveSpells;
 		ApplyDesiredPassiveSpells(player, desiredPassives, a_refreshConfiguredPassivesOnPostLoad);
+		// Phase 3e: stats change as soon as an ability is added or removed, but
+		// the open inventory only redraws its numbers when told to.
+		if (passivesBefore != _instanceTrackingState.appliedPassiveSpells) {
+			RequestInventoryMenuRefresh();
+		}
 		RefreshBowDrawSpeedWanted();
 		LogRebuildActiveCountsDebugSummary(desiredPassives);
 	}

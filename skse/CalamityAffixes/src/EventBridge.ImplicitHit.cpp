@@ -95,9 +95,11 @@ namespace CalamityAffixes
 			return out;
 		}
 
-		// Phase 3d: the weapon's own mods stack on its implicit.
+		// The weapon's own mods stack on its implicit. Flat physical joins the
+		// hit before the multipliers ((hit + flat) x mult), as on the tooltip
+		// (ApplyWeaponModsToDamage); armour penetration is added after.
 		out.damageMult = outcome.damageMult * (1.0f + mods.increasedPhysicalPct / 100.0f);
-		out.damageAdd = outcome.damageAdd + mods.flatPhysical;
+		out.damageAdd = outcome.damageAdd + mods.flatPhysical * out.damageMult;
 
 		const float bleedChance = outcome.bleedChancePct + mods.bleedChancePct;
 		float bleedRoll = 100.0f;
@@ -115,7 +117,8 @@ namespace CalamityAffixes
 		}
 		out.stagger = outcome.stagger || (mods.staggerChancePct > 0.0f && staggerRoll < mods.staggerChancePct);
 
-		const std::array<float, 3> elemental{ mods.flatFire, mods.flatFrost, mods.flatShock };
+		const auto local = ApplyWeaponModsToDamage(0.0f, mods);
+		const std::array<float, 3> elemental{ local.fire, local.frost, local.shock };
 		for (std::size_t i = 0; i < elemental.size(); ++i) {
 			if (elemental[i] > 0.0f && elementalSpells[i]) {
 				out.elementalSpellFormIDs[i] = elementalSpells[i]->GetFormID();

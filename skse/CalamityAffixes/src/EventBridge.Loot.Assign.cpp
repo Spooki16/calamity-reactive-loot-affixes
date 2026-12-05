@@ -547,6 +547,8 @@ namespace CalamityAffixes
 					note.append(std::to_string(allowed.best));
 					note.append("-T");
 					note.append(std::to_string(allowed.worst));
+					note.append(", mostly T");
+					note.append(std::to_string(allowed.target));
 					note.append(", level ");
 					note.append(std::to_string(level));
 					note.append(")");

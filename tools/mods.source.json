@@ -259,6 +259,42 @@
       "decimals": 0,
       "textEn": "{v}% chance to Stagger on Hit",
       "textKo": "적중 시 {v}% 확률로 비틀거림"
+    },
+    {
+      "key": "weapon_increased_fire",
+      "pool": "weapon",
+      "slot": "prefix",
+      "effect": "increasedFire",
+      "t10": 5,
+      "t1": 50,
+      "decimals": 0,
+      "textEn": "{v}% increased Fire Damage",
+      "textKo": "화염 피해 {v}% 증가",
+      "proposed": true
+    },
+    {
+      "key": "weapon_increased_cold",
+      "pool": "weapon",
+      "slot": "prefix",
+      "effect": "increasedFrost",
+      "t10": 5,
+      "t1": 50,
+      "decimals": 0,
+      "textEn": "{v}% increased Frost Damage",
+      "textKo": "냉기 피해 {v}% 증가",
+      "proposed": true
+    },
+    {
+      "key": "weapon_increased_shock",
+      "pool": "weapon",
+      "slot": "prefix",
+      "effect": "increasedShock",
+      "t10": 5,
+      "t1": 50,
+      "decimals": 0,
+      "textEn": "{v}% increased Shock Damage",
+      "textKo": "전기 피해 {v}% 증가",
+      "proposed": true
     }
   ]
 }

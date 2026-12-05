@@ -57,26 +57,57 @@ namespace CalamityAffixes
 		return kModTierCount;
 	}
 
-	// The tiers an item may roll: its material window, cut by the player's
-	// level. When the level allows nothing in the window, the window's worst
-	// tier is the floor (a daedric drop at level 1 still rolls T4).
-	[[nodiscard]] constexpr TierWindow ModAllowedTiers(TierWindow a_material, std::uint16_t a_level) noexcept
+	// Phase 3e: each material has a target tier it rolls most often, and a
+	// wider range: four tiers better and two worse than the target. Weights
+	// halve for each step away from the target (16, 8, 4, 2, 1), so iron
+	// (target T8) can reach T4 but rarely does, and only daedric (target T1)
+	// makes T1 and T2 common. The target comes from the material's window:
+	// iron 8, steel 7, orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
+	struct ModTierRange
 	{
-		TierWindow window = a_material;
-		if (window.best < 1u) {
-			window.best = 1u;
-		}
-		if (window.worst > kModTierCount || window.worst < window.best) {
-			window.worst = kModTierCount;
+		std::uint8_t best{ 1u };
+		std::uint8_t worst{ kModTierCount };
+		std::uint8_t target{ kModTierCount };
+	};
+
+	inline constexpr std::uint8_t kModTierRangeBetter = 4u;
+	inline constexpr std::uint8_t kModTierRangeWorse = 2u;
+
+	[[nodiscard]] constexpr std::uint8_t ModTargetTier(TierWindow a_material) noexcept
+	{
+		const std::uint32_t middle = (static_cast<std::uint32_t>(a_material.best) + a_material.worst) / 2u;
+		const std::uint32_t target = middle > 1u ? middle - 1u : 1u;
+		return static_cast<std::uint8_t>(target > kModTierCount ? kModTierCount : target);
+	}
+
+	// The tiers an item may roll: the material's range, with tiers better than
+	// the player's level allows cut off. When the level allows nothing in the
+	// range, the range's worst tier is the floor (a daedric drop at level 1
+	// still rolls T3).
+	[[nodiscard]] constexpr ModTierRange ModAllowedTiers(TierWindow a_material, std::uint16_t a_level) noexcept
+	{
+		ModTierRange range{};
+		range.target = ModTargetTier(a_material);
+		range.best = range.target > kModTierRangeBetter ? static_cast<std::uint8_t>(range.target - kModTierRangeBetter) : 1u;
+		range.worst = static_cast<std::uint8_t>(range.target + kModTierRangeWorse);
+		if (range.worst > kModTierCount) {
+			range.worst = kModTierCount;
 		}
 		const auto levelBest = ModBestTierForLevel(a_level);
-		if (levelBest > window.worst) {
-			return TierWindow{ window.worst, window.worst };
+		if (levelBest > range.worst) {
+			range.best = range.worst;
+		} else if (levelBest > range.best) {
+			range.best = levelBest;
 		}
-		if (levelBest > window.best) {
-			window.best = levelBest;
-		}
-		return window;
+		return range;
+	}
+
+	[[nodiscard]] constexpr std::uint32_t ModTierWeight(const ModTierRange& a_range, std::uint8_t a_tier) noexcept
+	{
+		const std::uint32_t distance = a_tier > a_range.target ?
+			static_cast<std::uint32_t>(a_tier - a_range.target) :
+			static_cast<std::uint32_t>(a_range.target - a_tier);
+		return distance >= 4u ? 1u : (16u >> distance);
 	}
 
 	// Deterministic generator (SplitMix64): the runtime seeds it, tests fix it.
@@ -99,21 +130,21 @@ namespace CalamityAffixes
 		}
 	};
 
-	// Worse tiers are more common: in a window of n tiers, the worst has weight
-	// n and the best weight 1.
-	[[nodiscard]] constexpr std::uint8_t RollModTier(TierWindow a_allowed, ModRng& a_rng) noexcept
+	[[nodiscard]] constexpr std::uint8_t RollModTier(const ModTierRange& a_range, ModRng& a_rng) noexcept
 	{
-		const std::uint32_t count = static_cast<std::uint32_t>(a_allowed.worst - a_allowed.best) + 1u;
-		const std::uint32_t total = count * (count + 1u) / 2u;
+		std::uint32_t total = 0u;
+		for (std::uint8_t tier = a_range.best; tier <= a_range.worst; ++tier) {
+			total += ModTierWeight(a_range, tier);
+		}
 		std::uint32_t pick = a_rng.Below(total);
-		for (std::uint32_t i = 0; i < count; ++i) {
-			const std::uint32_t weight = i + 1u;  // i = 0 is the best tier
+		for (std::uint8_t tier = a_range.best; tier <= a_range.worst; ++tier) {
+			const auto weight = ModTierWeight(a_range, tier);
 			if (pick < weight) {
-				return static_cast<std::uint8_t>(a_allowed.best + i);
+				return tier;
 			}
 			pick -= weight;
 		}
-		return a_allowed.worst;
+		return a_range.worst;
 	}
 
 	struct RolledMod
@@ -133,7 +164,7 @@ namespace CalamityAffixes
 	[[nodiscard]] constexpr RolledMods RollItemMods(
 		ModPool a_pool,
 		ItemRarity a_rarity,
-		TierWindow a_allowed,
+		const ModTierRange& a_allowed,
 		ModRng& a_rng) noexcept
 	{
 		RolledMods out{};
@@ -218,6 +249,9 @@ namespace CalamityAffixes
 		float flatFire{ 0.0f };
 		float flatFrost{ 0.0f };
 		float flatShock{ 0.0f };
+		float increasedFirePct{ 0.0f };
+		float increasedFrostPct{ 0.0f };
+		float increasedShockPct{ 0.0f };
 		float bleedChancePct{ 0.0f };
 		float staggerChancePct{ 0.0f };
 
@@ -226,7 +260,34 @@ namespace CalamityAffixes
 			return flatPhysical > 0.0f || increasedPhysicalPct > 0.0f || flatFire > 0.0f || flatFrost > 0.0f ||
 			       flatShock > 0.0f || bleedChancePct > 0.0f || staggerChancePct > 0.0f;
 		}
+
+		[[nodiscard]] constexpr bool ChangesDamage() const noexcept
+		{
+			return flatPhysical > 0.0f || increasedPhysicalPct > 0.0f || flatFire > 0.0f || flatFrost > 0.0f ||
+			       flatShock > 0.0f;
+		}
 	};
+
+	// Phase 3e: a weapon's damage with its local mods, PoE style. Flat added
+	// damage joins the base before the % increases; % increased elemental
+	// damage scales only that element's added damage.
+	struct WeaponDamage
+	{
+		float physical{ 0.0f };
+		float fire{ 0.0f };
+		float frost{ 0.0f };
+		float shock{ 0.0f };
+	};
+
+	[[nodiscard]] constexpr WeaponDamage ApplyWeaponModsToDamage(float a_basePhysical, const WeaponModTotals& a_mods) noexcept
+	{
+		WeaponDamage out{};
+		out.physical = (a_basePhysical + a_mods.flatPhysical) * (1.0f + a_mods.increasedPhysicalPct / 100.0f);
+		out.fire = a_mods.flatFire * (1.0f + a_mods.increasedFirePct / 100.0f);
+		out.frost = a_mods.flatFrost * (1.0f + a_mods.increasedFrostPct / 100.0f);
+		out.shock = a_mods.flatShock * (1.0f + a_mods.increasedShockPct / 100.0f);
+		return out;
+	}
 
 	struct PlayerModTotals
 	{
@@ -258,6 +319,15 @@ namespace CalamityAffixes
 			break;
 		case ModEffect::kFlatShock:
 			a_weapon.flatShock += value;
+			break;
+		case ModEffect::kIncreasedFire:
+			a_weapon.increasedFirePct += value;
+			break;
+		case ModEffect::kIncreasedFrost:
+			a_weapon.increasedFrostPct += value;
+			break;
+		case ModEffect::kIncreasedShock:
+			a_weapon.increasedShockPct += value;
 			break;
 		case ModEffect::kBleedChance:
 			a_weapon.bleedChancePct += value;

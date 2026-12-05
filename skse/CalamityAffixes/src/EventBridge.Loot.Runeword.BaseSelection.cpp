@@ -91,18 +91,23 @@ namespace CalamityAffixes
 			const bool virtualList =
 				REL::Module::get().version().compare(SKSE::RUNTIME_SSE_1_6_629) != std::strong_ordering::less;
 			const std::size_t size = virtualList ? 0x20u : 0x18u;
-			void* raw = RE::calloc(1, size);
+			// RE::calloc is plain malloc (CommonLibSSE-NG does not zero it). A
+			// stale lock word made the list's BSReadWriteLock spin forever: the
+			// phase 3d freeze when selecting a stacked item. Zero everything.
+			void* raw = RE::malloc(size);
 			if (!raw) {
 				return nullptr;
 			}
+			std::memset(raw, 0, size);
 			if (virtualList) {
 				std::memcpy(raw, &a_liveTemplate, sizeof(void*));
 			}
-			auto* presence = RE::calloc<RE::BaseExtraList::PresenceBitfield>(1);
+			auto* presence = RE::malloc<RE::BaseExtraList::PresenceBitfield>(sizeof(RE::BaseExtraList::PresenceBitfield));
 			if (!presence) {
 				RE::free(raw);
 				return nullptr;
 			}
+			std::memset(presence, 0, sizeof(RE::BaseExtraList::PresenceBitfield));
 			reinterpret_cast<RE::BaseExtraList*>(raw)->GetPresence() = presence;
 			return static_cast<RE::ExtraDataList*>(raw);
 		}

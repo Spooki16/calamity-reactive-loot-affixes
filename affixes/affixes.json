@@ -16896,6 +16896,186 @@
         "keyword": {
           "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T10"
         }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T1"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T2"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T3"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T4"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T5"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T6"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T7"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T8"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T9"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T10"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T1"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T2"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T3"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T4"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T5"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T6"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T7"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T8"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T9"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T10"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T1"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T2"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T3"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T4"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T5"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T6"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T7"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T8"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T9"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T10"
+        }
       }
     ],
     "tags": [
@@ -43332,6 +43512,666 @@
           }
         },
         "slot": "suffix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T1",
+        "name": "화염 피해 50% 증가 (T1)",
+        "nameEn": "50% increased Fire Damage (T1)",
+        "nameKo": "화염 피해 50% 증가 (T1)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T2",
+        "name": "화염 피해 45% 증가 (T2)",
+        "nameEn": "45% increased Fire Damage (T2)",
+        "nameKo": "화염 피해 45% 증가 (T2)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T3",
+        "name": "화염 피해 40% 증가 (T3)",
+        "nameEn": "40% increased Fire Damage (T3)",
+        "nameKo": "화염 피해 40% 증가 (T3)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T4",
+        "name": "화염 피해 35% 증가 (T4)",
+        "nameEn": "35% increased Fire Damage (T4)",
+        "nameKo": "화염 피해 35% 증가 (T4)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T5",
+        "name": "화염 피해 30% 증가 (T5)",
+        "nameEn": "30% increased Fire Damage (T5)",
+        "nameKo": "화염 피해 30% 증가 (T5)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T6",
+        "name": "화염 피해 25% 증가 (T6)",
+        "nameEn": "25% increased Fire Damage (T6)",
+        "nameKo": "화염 피해 25% 증가 (T6)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T7",
+        "name": "화염 피해 20% 증가 (T7)",
+        "nameEn": "20% increased Fire Damage (T7)",
+        "nameKo": "화염 피해 20% 증가 (T7)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T8",
+        "name": "화염 피해 15% 증가 (T8)",
+        "nameEn": "15% increased Fire Damage (T8)",
+        "nameKo": "화염 피해 15% 증가 (T8)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T9",
+        "name": "화염 피해 10% 증가 (T9)",
+        "nameEn": "10% increased Fire Damage (T9)",
+        "nameKo": "화염 피해 10% 증가 (T9)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_fire_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T10",
+        "name": "화염 피해 5% 증가 (T10)",
+        "nameEn": "5% increased Fire Damage (T10)",
+        "nameKo": "화염 피해 5% 증가 (T10)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T1",
+        "name": "냉기 피해 50% 증가 (T1)",
+        "nameEn": "50% increased Frost Damage (T1)",
+        "nameKo": "냉기 피해 50% 증가 (T1)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T2",
+        "name": "냉기 피해 45% 증가 (T2)",
+        "nameEn": "45% increased Frost Damage (T2)",
+        "nameKo": "냉기 피해 45% 증가 (T2)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T3",
+        "name": "냉기 피해 40% 증가 (T3)",
+        "nameEn": "40% increased Frost Damage (T3)",
+        "nameKo": "냉기 피해 40% 증가 (T3)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T4",
+        "name": "냉기 피해 35% 증가 (T4)",
+        "nameEn": "35% increased Frost Damage (T4)",
+        "nameKo": "냉기 피해 35% 증가 (T4)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T5",
+        "name": "냉기 피해 30% 증가 (T5)",
+        "nameEn": "30% increased Frost Damage (T5)",
+        "nameKo": "냉기 피해 30% 증가 (T5)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T6",
+        "name": "냉기 피해 25% 증가 (T6)",
+        "nameEn": "25% increased Frost Damage (T6)",
+        "nameKo": "냉기 피해 25% 증가 (T6)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T7",
+        "name": "냉기 피해 20% 증가 (T7)",
+        "nameEn": "20% increased Frost Damage (T7)",
+        "nameKo": "냉기 피해 20% 증가 (T7)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T8",
+        "name": "냉기 피해 15% 증가 (T8)",
+        "nameEn": "15% increased Frost Damage (T8)",
+        "nameKo": "냉기 피해 15% 증가 (T8)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T9",
+        "name": "냉기 피해 10% 증가 (T9)",
+        "nameEn": "10% increased Frost Damage (T9)",
+        "nameKo": "냉기 피해 10% 증가 (T9)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_cold_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T10",
+        "name": "냉기 피해 5% 증가 (T10)",
+        "nameEn": "5% increased Frost Damage (T10)",
+        "nameKo": "냉기 피해 5% 증가 (T10)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T1",
+        "name": "전기 피해 50% 증가 (T1)",
+        "nameEn": "50% increased Shock Damage (T1)",
+        "nameKo": "전기 피해 50% 증가 (T1)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T2",
+        "name": "전기 피해 45% 증가 (T2)",
+        "nameEn": "45% increased Shock Damage (T2)",
+        "nameKo": "전기 피해 45% 증가 (T2)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T3",
+        "name": "전기 피해 40% 증가 (T3)",
+        "nameEn": "40% increased Shock Damage (T3)",
+        "nameKo": "전기 피해 40% 증가 (T3)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T4",
+        "name": "전기 피해 35% 증가 (T4)",
+        "nameEn": "35% increased Shock Damage (T4)",
+        "nameKo": "전기 피해 35% 증가 (T4)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T5",
+        "name": "전기 피해 30% 증가 (T5)",
+        "nameEn": "30% increased Shock Damage (T5)",
+        "nameKo": "전기 피해 30% 증가 (T5)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T6",
+        "name": "전기 피해 25% 증가 (T6)",
+        "nameEn": "25% increased Shock Damage (T6)",
+        "nameKo": "전기 피해 25% 증가 (T6)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T7",
+        "name": "전기 피해 20% 증가 (T7)",
+        "nameEn": "20% increased Shock Damage (T7)",
+        "nameKo": "전기 피해 20% 증가 (T7)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T8",
+        "name": "전기 피해 15% 증가 (T8)",
+        "nameEn": "15% increased Shock Damage (T8)",
+        "nameKo": "전기 피해 15% 증가 (T8)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T9",
+        "name": "전기 피해 10% 증가 (T9)",
+        "nameEn": "10% increased Shock Damage (T9)",
+        "nameKo": "전기 피해 10% 증가 (T9)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
+      },
+      {
+        "id": "mod_weapon_increased_shock_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T10",
+        "name": "전기 피해 5% 증가 (T10)",
+        "nameEn": "5% increased Shock Damage (T10)",
+        "nameKo": "전기 피해 5% 증가 (T10)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0.0
+        },
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0.0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        },
+        "slot": "prefix"
       }
     ],
     "kidRules": [

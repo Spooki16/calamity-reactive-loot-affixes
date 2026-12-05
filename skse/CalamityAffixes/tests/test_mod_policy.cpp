@@ -30,44 +30,64 @@ static_assert(Near(ModValue(*FindModDefinition(ModKey::k_body_life), 0u), 0.0f))
 static_assert(ModBestTierForLevel(1u) == 10u);
 static_assert(ModBestTierForLevel(45u) == 1u);
 static_assert(ModBestTierForLevel(20u) == 5u);
-// Iron (8..10) at level 1 rolls only T10; daedric (1..4) at level 1 is floored to T4.
+// Targets: iron 8, steel 7, orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
+static_assert(ModTargetTier(kTiersIron) == 8u);
+static_assert(ModTargetTier(kTiersSteel) == 7u);
+static_assert(ModTargetTier(kTiersOrcish) == 6u);
+static_assert(ModTargetTier(kTiersDwarven) == 5u);
+static_assert(ModTargetTier(kTiersElven) == 4u);
+static_assert(ModTargetTier(kTiersGlass) == 3u);
+static_assert(ModTargetTier(kTiersEbony) == 2u);
+static_assert(ModTargetTier(kTiersDaedric) == 1u);
+// Ranges at a high level: four better, two worse than the target.
+static_assert(ModAllowedTiers(kTiersIron, 60u).best == 4u && ModAllowedTiers(kTiersIron, 60u).worst == 10u);
+static_assert(ModAllowedTiers(kTiersDwarven, 60u).best == 1u && ModAllowedTiers(kTiersDwarven, 60u).worst == 7u);
+static_assert(ModAllowedTiers(kTiersDaedric, 60u).best == 1u && ModAllowedTiers(kTiersDaedric, 60u).worst == 3u);
+// Level cuts the best tiers; with nothing left, the range's worst tier is the floor.
 static_assert(ModAllowedTiers(kTiersIron, 1u).best == 10u && ModAllowedTiers(kTiersIron, 1u).worst == 10u);
-static_assert(ModAllowedTiers(kTiersDaedric, 1u).best == 4u && ModAllowedTiers(kTiersDaedric, 1u).worst == 4u);
-static_assert(ModAllowedTiers(kTiersDaedric, 60u).best == 1u && ModAllowedTiers(kTiersDaedric, 60u).worst == 4u);
-static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 6u && ModAllowedTiers(kTiersSteel, 20u).worst == 10u);
+static_assert(ModAllowedTiers(kTiersDaedric, 1u).best == 3u && ModAllowedTiers(kTiersDaedric, 1u).worst == 3u);
+static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 5u && ModAllowedTiers(kTiersSteel, 20u).worst == 9u);
+// Weights halve per step from the target.
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 8u) == 16u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 4u) == 1u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 10u) == 4u);
 
 namespace
 {
 	constexpr bool TiersStayInWindow()
 	{
 		ModRng rng{ 42u };
+		const auto range = ModAllowedTiers(kTiersSteel, 60u);
 		for (int i = 0; i < 300; ++i) {
-			const auto tier = RollModTier(TierWindow{ 3u, 7u }, rng);
-			if (tier < 3u || tier > 7u) {
+			const auto tier = RollModTier(range, rng);
+			if (tier < range.best || tier > range.worst) {
 				return false;
 			}
 		}
 		return true;
 	}
 
-	constexpr bool WorseTiersAreCommoner()
+	constexpr bool TargetIsTheMostCommon()
 	{
 		ModRng rng{ 7u };
-		int best = 0;
-		int worst = 0;
+		std::array<int, 11> counts{};
+		const auto range = ModAllowedTiers(kTiersIron, 60u);
 		for (int i = 0; i < 400; ++i) {
-			const auto tier = RollModTier(TierWindow{ 1u, 4u }, rng);
-			best += tier == 1u;
-			worst += tier == 4u;
+			counts[RollModTier(range, rng)] += 1;
 		}
-		return worst > best * 2;
+		for (std::uint8_t tier = 1u; tier <= 10u; ++tier) {
+			if (tier != 8u && counts[tier] >= counts[8]) {
+				return false;
+			}
+		}
+		return counts[4] < counts[8] / 4;
 	}
 
 	constexpr bool RollsRespectRarity(ItemRarity a_rarity, std::uint32_t a_min, std::uint32_t a_max, std::uint32_t a_maxPerSide)
 	{
 		ModRng rng{ 1234u };
 		for (int i = 0; i < 40; ++i) {
-			const auto rolled = RollItemMods(i % 2 ? ModPool::kWeapon : ModPool::kBodyArmour, a_rarity, TierWindow{ 1u, 10u }, rng);
+			const auto rolled = RollItemMods(i % 2 ? ModPool::kWeapon : ModPool::kBodyArmour, a_rarity, ModTierRange{ 1u, 10u, 5u }, rng);
 			if (rolled.count < a_min || rolled.count > a_max) {
 				return false;
 			}
@@ -93,7 +113,7 @@ namespace
 	}
 }
 static_assert(TiersStayInWindow());
-static_assert(WorseTiersAreCommoner());
+static_assert(TargetIsTheMostCommon());
 static_assert(RollsRespectRarity(ItemRarity::kMagic, 1u, 2u, 1u));
 static_assert(RollsRespectRarity(ItemRarity::kRare, 3u, 6u, 3u));
 static_assert(RollsRespectRarity(ItemRarity::kNormal, 0u, 0u, 0u));
@@ -122,4 +142,11 @@ namespace
 static_assert(Near(WeaponTotals().flatFire, 24.0f) && Near(WeaponTotals().bleedChancePct, 5.0f));
 static_assert(Near(PlayerTotals().healthRegenPerSecond, 5.0f) && PlayerTotals().WantsTick());
 static_assert(Near(SprintStaminaRefund(10.0f, 30.0f), 3.0f));
+
+// Weapon damage: flat before %, elements scale on their own.
+static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{ .flatPhysical = 4.0f, .increasedPhysicalPct = 50.0f }).physical, 21.0f));
+static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{ .flatFrost = 2.0f, .increasedFrostPct = 50.0f }).frost, 3.0f));
+static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{ .flatFire = 4.0f }).fire, 4.0f));
+static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{ .increasedFirePct = 50.0f }).fire, 0.0f));
+static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{}).physical, 10.0f));
 static_assert(Near(SprintStaminaRefund(-1.0f, 30.0f), 0.0f));

@@ -315,3 +315,64 @@ function handleTooltipUiCommand(command) {
   return true;
 }
 
+
+// Phase 3e: the plugin marks a weapon's damage line as
+// "\u0001DMG|physical|fire|frost|shock". It is drawn as one line with a
+// colour per damage type; every other line stays plain text.
+const tooltipDamageMarker = "\u0001DMG|";
+
+function buildTooltipDamageLine(line) {
+  const values = line
+    .slice(tooltipDamageMarker.length)
+    .split("|")
+    .map((part) => {
+      const value = Number(part);
+      return Number.isFinite(value) ? value : 0;
+    });
+  const parts = [
+    [values[0] ?? 0, "ttDmgPhysical", t("Physical", "물리")],
+    [values[1] ?? 0, "ttDmgFire", t("Fire", "화염")],
+    [values[2] ?? 0, "ttDmgFrost", t("Frost", "냉기")],
+    [values[3] ?? 0, "ttDmgShock", t("Shock", "전기")]
+  ];
+  const lineNode = document.createElement("span");
+  lineNode.className = "ttDamageLine";
+  lineNode.appendChild(document.createTextNode(t("Damage: ", "피해: ")));
+  let first = true;
+  for (const [value, className, label] of parts) {
+    if (value <= 0 && className !== "ttDmgPhysical") {
+      continue;
+    }
+    if (!first) {
+      lineNode.appendChild(document.createTextNode(" \u00b7 "));
+    }
+    first = false;
+    const part = document.createElement("span");
+    part.className = className;
+    part.textContent = `${value} ${label}`;
+    lineNode.appendChild(part);
+  }
+  return lineNode;
+}
+
+function renderTooltipContent(element, text) {
+  if (!element) {
+    return;
+  }
+  const value = typeof text === "string" ? text : "";
+  if (!value.includes(tooltipDamageMarker)) {
+    element.textContent = value;
+    return;
+  }
+  element.textContent = "";
+  value.split("\n").forEach((line, index) => {
+    if (index > 0) {
+      element.appendChild(document.createTextNode("\n"));
+    }
+    if (line.startsWith(tooltipDamageMarker)) {
+      element.appendChild(buildTooltipDamageLine(line));
+    } else {
+      element.appendChild(document.createTextNode(line));
+    }
+  });
+}

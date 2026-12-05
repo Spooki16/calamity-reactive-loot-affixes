@@ -2,6 +2,8 @@ const tooltipDefaultsMobile = Object.freeze({ right: 16, top: 180, fontScale: 1 
 
 let controlPanelOpen = false;
 let tooltipTextState = "";
+// What tooltipText last rendered (its textContent drops the damage marker).
+let tooltipRenderedState = "";
 let runewordAffixTextState = "";
 // Last text the runtime pushed. The runtime skips a push when the text is
 // unchanged, so a refresh that ends without one restores this.

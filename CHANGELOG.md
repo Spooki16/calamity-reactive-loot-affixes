@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3e: tier targets, weapon damage line, fixes
+
+- Fix: selecting a stacked plain item could freeze the game. The hand-built extra data list used `RE::calloc`, which in CommonLibSSE-NG does not zero memory, so a stale lock word made its BSReadWriteLock spin forever (and stale presence bits could misreport extra data). The list and its presence bitfield are now zeroed.
+- Tiers: each material has a target tier (iron 8, steel 7, orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1) and rolls from four tiers better to two worse, weighted 16/8/4/2/1 by distance from the target. Iron can reach T4 but rarely; T1 and T2 are common only on daedric. Level gating still cuts the best tiers.
+- New weapon prefixes: % increased fire, frost and shock damage (5–50%). They scale that element's added damage only.
+- Weapon damage now follows PoE rules on hit and on the tooltip: flat added physical joins the base before % increased physical; added elemental damage is scaled by its own % increase.
+- Tooltip: identified weapons with damage mods show "Damage: 21 Physical · 4 Fire · 3 Frost", coloured per type (new `--frost-rgb` and `--shock-rgb` tokens). The base is the inventory's displayed damage.
+- Stats: when equipping or rolling changes the applied abilities, the open inventory is told to redraw so the new numbers show at once.
+
 ### Itemization rework, phase 3d: tiered mods for weapons and body armour
 
 - `tools/mods.source.json` + `tools/gen_mods.py`: each mod has 10 tiers (T1 best), values interpolated from T10 to T1. Each tier is an internal affix entry `mod_<key>_t<n>` (never in loot); stat mods carry an ability, the rest are applied by the plugin. Records are appended after the implicits.

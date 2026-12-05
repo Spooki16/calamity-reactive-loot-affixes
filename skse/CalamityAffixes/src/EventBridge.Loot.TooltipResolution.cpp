@@ -1,4 +1,5 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/ModTokens.h"
 #include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/LootUiGuards.h"
 #include "CalamityAffixes/ProcChancePolicy.h"
@@ -95,6 +96,7 @@ namespace CalamityAffixes
 			ItemState itemState{};
 			bool hasItemState{ false };
 			std::string implicitLine{};
+			std::string damageLine{};
 			bool preview{ false };
 			bool worn{ false };
 		};
@@ -157,6 +159,24 @@ namespace CalamityAffixes
 					candidate.implicitLine.append(a_uiLanguageMode == 1 ? " (품질 +" : " (quality +");
 					candidate.implicitLine.append(std::to_string(implicit->qualityPct));
 					candidate.implicitLine.append("%)");
+				}
+			}
+
+			// Phase 3e: a weapon's damage with its local mods, as a marked line
+			// the view draws with a colour per damage type (tooltip.js).
+			if (candidate.slots.count > 0 && a_item->object->As<RE::TESObjectWEAP>()) {
+				WeaponModTotals weaponMods{};
+				PlayerModTotals unusedPlayerMods{};
+				AccumulateSlotMods(candidate.slots, weaponMods, unusedPlayerMods);
+				if (weaponMods.ChangesDamage()) {
+					auto* player = RE::PlayerCharacter::GetSingleton();
+					const float base = player ? player->GetDamage(const_cast<RE::InventoryEntryData*>(a_item)) : 0.0f;
+					const auto damage = ApplyWeaponModsToDamage(base, weaponMods);
+					auto rounded = [](float a_value) {
+						return std::to_string(static_cast<long>(a_value + 0.5f));
+					};
+					candidate.damageLine = std::string("\x01" "DMG|") + rounded(damage.physical) + "|" + rounded(damage.fire) + "|" +
+						rounded(damage.frost) + "|" + rounded(damage.shock);
 				}
 			}
 
@@ -659,6 +679,12 @@ namespace CalamityAffixes
 				if (!a_candidate.itemState.IsIdentified()) {
 					return stateHeader;
 				}
+			}
+			if (!a_candidate.damageLine.empty()) {
+				if (!stateHeader.empty()) {
+					stateHeader.push_back('\n');
+				}
+				stateHeader.append(a_candidate.damageLine);
 			}
 
 			if (a_candidate.slots.count == 0) {

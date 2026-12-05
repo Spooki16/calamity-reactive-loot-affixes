@@ -32,6 +32,9 @@ namespace CalamityAffixes
 		k_weapon_block,
 		k_weapon_bleed_chance,
 		k_weapon_stagger_chance,
+		k_weapon_increased_fire,
+		k_weapon_increased_cold,
+		k_weapon_increased_shock,
 	};
 
 	enum class ModPool : std::uint8_t
@@ -51,6 +54,9 @@ namespace CalamityAffixes
 		kFlatFrost,
 		kFlatShock,
 		kIncreasedPhysical,
+		kIncreasedFire,
+		kIncreasedFrost,
+		kIncreasedShock,
 		kAttackSpeed,
 		kBleedChance,
 		kStaggerChance,
@@ -71,7 +77,7 @@ namespace CalamityAffixes
 		std::array<float, 10> values;  // index 0 is T1
 	};
 
-	inline constexpr std::array<ModDefinition, 20> kModDefinitions{
+	inline constexpr std::array<ModDefinition, 23> kModDefinitions{
 		ModDefinition{ ModKey::k_body_life, "body_life", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
 		ModDefinition{ ModKey::k_body_magicka, "body_magicka", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
 		ModDefinition{ ModKey::k_body_stamina, "body_stamina", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
@@ -92,5 +98,8 @@ namespace CalamityAffixes
 		ModDefinition{ ModKey::k_weapon_block, "weapon_block", ModPool::kWeapon, false, ModEffect::kStat, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f } },
 		ModDefinition{ ModKey::k_weapon_bleed_chance, "weapon_bleed_chance", ModPool::kWeapon, false, ModEffect::kBleedChance, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f } },
 		ModDefinition{ ModKey::k_weapon_stagger_chance, "weapon_stagger_chance", ModPool::kWeapon, false, ModEffect::kStaggerChance, { 30.0f, 27.0f, 24.0f, 22.0f, 19.0f, 16.0f, 13.0f, 11.0f, 8.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_increased_fire, "weapon_increased_fire", ModPool::kWeapon, true, ModEffect::kIncreasedFire, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_increased_cold, "weapon_increased_cold", ModPool::kWeapon, true, ModEffect::kIncreasedFrost, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_increased_shock, "weapon_increased_shock", ModPool::kWeapon, true, ModEffect::kIncreasedShock, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
 	};
 }

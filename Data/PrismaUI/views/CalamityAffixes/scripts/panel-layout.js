@@ -29,12 +29,14 @@ function applyTooltipPlacement() {
 
   if (panelTooltipText) {
     if (hasTooltip) {
-      panelTooltipText.textContent = tooltipTextState;
+      renderTooltipContent(panelTooltipText, tooltipTextState);
     } else if (hasRunewordAffix) {
       // No inventory hover, but a runeword base is selected: show that item's
       // affix text instead of a dead-end empty state.
-      panelTooltipText.textContent =
-        t("[Selected item]", "[선택한 장비]") + "\n" + runewordAffixTextState;
+      renderTooltipContent(
+        panelTooltipText,
+        t("[Selected item]", "[선택한 장비]") + "\n" + runewordAffixTextState
+      );
     } else {
       appendEmptyState(
         panelTooltipText,
@@ -70,6 +72,7 @@ function applyTooltipPlacement() {
   if (!hasTooltip) {
     tooltipPanel.style.display = "none";
     tooltipText.textContent = "";
+    tooltipRenderedState = "";
     resetTooltipFit();
     applyQuickLaunchVisibility();
     return;
@@ -78,6 +81,7 @@ function applyTooltipPlacement() {
   if (controlPanelOpen) {
     tooltipPanel.style.display = "none";
     tooltipText.textContent = "";
+    tooltipRenderedState = "";
     resetTooltipFit();
     applyQuickLaunchVisibility();
     return;
@@ -86,8 +90,9 @@ function applyTooltipPlacement() {
   tooltipPanel.style.display = "block";
   // Re-setting the same text makes the engine lay the whole tooltip out again
   // on every panel render; only touch it when the text really changed.
-  if (tooltipText.textContent !== tooltipTextState) {
-    tooltipText.textContent = tooltipTextState;
+  if (tooltipRenderedState !== tooltipTextState) {
+    renderTooltipContent(tooltipText, tooltipTextState);
+    tooltipRenderedState = tooltipTextState;
   }
   applyTooltipLayout();
   applyQuickLaunchVisibility();
