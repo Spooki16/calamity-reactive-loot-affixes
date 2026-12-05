@@ -122,7 +122,8 @@ namespace
 				++implicitRecords;
 				firstImplicitFormId = std::min(firstImplicitFormId, entry.localFormId);
 				lastImplicitFormId = std::max(lastImplicitFormId, entry.localFormId);
-			} else if (entry.editorId.starts_with("CAFF_MGEF_MOD_") || entry.editorId.starts_with("CAFF_SPEL_MOD_")) {
+			} else if (entry.editorId.starts_with("CAFF_INTERNAL_MOD_") || entry.editorId.starts_with("CAFF_MGEF_MOD_") ||
+				entry.editorId.starts_with("CAFF_SPEL_MOD_")) {
 				++modRecords;
 				firstModFormId = std::min(firstModFormId, entry.localFormId);
 			} else {
@@ -134,8 +135,9 @@ namespace
 			"implicit records are allocated after every stable record");
 		Expect(modRecords == 0 || firstModFormId > std::max(lastStableFormId, lastImplicitFormId),
 			"mod records are allocated after the implicits");
-		// CalamityAffixes.esp is a light plugin: every FormID must fit 0x800-0xFFF.
-		Expect(highestFormId <= 0xFFFu, "every record fits the light plugin's FormID range");
+		// Phase 3d made CalamityAffixes.esp a full plugin (the light range,
+		// 0x800-0xFFF, ran out): object IDs are 24-bit.
+		Expect(highestFormId <= 0xFFFFFFu, "every record fits a full plugin's FormID range");
 		const std::map<std::string, std::uint32_t> pinned{
 			{ "CAFF_ARTO_VFX_SHADOW_ECHO_HIT", 0x000B17 },
 			{ "CAFF_SNDR_RW_SHADOW_PUNCH", 0x000B18 },

@@ -69,30 +69,28 @@ namespace CalamityAffixes
 		bool prefix;
 		ModEffect effect;
 		std::array<float, 10> values;  // index 0 is T1
-		std::string_view dynamicSpell;  // cast with the summed value; empty when none
-		float dynamicScale;  // spell magnitude per point of value
 	};
 
 	inline constexpr std::array<ModDefinition, 20> kModDefinitions{
-		ModDefinition{ ModKey::k_body_life, "body_life", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f }, "CAFF_SPEL_MOD_BODY_LIFE", 1.0f },
-		ModDefinition{ ModKey::k_body_magicka, "body_magicka", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f }, "CAFF_SPEL_MOD_BODY_MAGICKA", 1.0f },
-		ModDefinition{ ModKey::k_body_stamina, "body_stamina", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f }, "CAFF_SPEL_MOD_BODY_STAMINA", 1.0f },
-		ModDefinition{ ModKey::k_body_life_regen, "body_life_regen", ModPool::kBodyArmour, true, ModEffect::kHealthRegen, { 5.0f, 4.5f, 4.0f, 3.5f, 3.0f, 2.5f, 2.0f, 1.5f, 1.0f, 0.5f }, "", 1.0f },
-		ModDefinition{ ModKey::k_body_armour, "body_armour", ModPool::kBodyArmour, true, ModEffect::kStat, { 65.0f, 58.0f, 52.0f, 45.0f, 38.0f, 32.0f, 25.0f, 18.0f, 12.0f, 5.0f }, "CAFF_SPEL_MOD_BODY_ARMOUR", 1.0f },
-		ModDefinition{ ModKey::k_body_fire_res, "body_fire_res", ModPool::kBodyArmour, false, ModEffect::kStat, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 14.0f, 11.0f, 8.0f, 5.0f, 2.0f }, "CAFF_SPEL_MOD_BODY_FIRE_RES", 1.0f },
-		ModDefinition{ ModKey::k_body_cold_res, "body_cold_res", ModPool::kBodyArmour, false, ModEffect::kStat, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 14.0f, 11.0f, 8.0f, 5.0f, 2.0f }, "CAFF_SPEL_MOD_BODY_COLD_RES", 1.0f },
-		ModDefinition{ ModKey::k_body_shock_res, "body_shock_res", ModPool::kBodyArmour, false, ModEffect::kStat, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 14.0f, 11.0f, 8.0f, 5.0f, 2.0f }, "CAFF_SPEL_MOD_BODY_SHOCK_RES", 1.0f },
-		ModDefinition{ ModKey::k_body_shout_cooldown, "body_shout_cooldown", ModPool::kBodyArmour, false, ModEffect::kShoutCooldown, { 20.0f, 18.0f, 16.0f, 14.0f, 12.0f, 10.0f, 8.0f, 6.0f, 4.0f, 2.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_body_sprint_stamina, "body_sprint_stamina", ModPool::kBodyArmour, false, ModEffect::kSprintStamina, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 15.0f, 12.0f, 9.0f, 6.0f, 3.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_flat_physical, "weapon_flat_physical", ModPool::kWeapon, true, ModEffect::kFlatPhysical, { 12.0f, 11.0f, 10.0f, 8.0f, 7.0f, 6.0f, 5.0f, 3.0f, 2.0f, 1.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_flat_fire, "weapon_flat_fire", ModPool::kWeapon, true, ModEffect::kFlatFire, { 24.0f, 22.0f, 19.0f, 17.0f, 14.0f, 12.0f, 9.0f, 7.0f, 4.0f, 2.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_flat_cold, "weapon_flat_cold", ModPool::kWeapon, true, ModEffect::kFlatFrost, { 24.0f, 22.0f, 19.0f, 17.0f, 14.0f, 12.0f, 9.0f, 7.0f, 4.0f, 2.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_flat_shock, "weapon_flat_shock", ModPool::kWeapon, true, ModEffect::kFlatShock, { 24.0f, 22.0f, 19.0f, 17.0f, 14.0f, 12.0f, 9.0f, 7.0f, 4.0f, 2.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_increased_physical, "weapon_increased_physical", ModPool::kWeapon, true, ModEffect::kIncreasedPhysical, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_attack_speed, "weapon_attack_speed", ModPool::kWeapon, false, ModEffect::kAttackSpeed, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f }, "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED", 0.01f },
-		ModDefinition{ ModKey::k_weapon_crit_chance, "weapon_crit_chance", ModPool::kWeapon, false, ModEffect::kStat, { 10.0f, 9.0f, 8.0f, 7.0f, 6.0f, 5.0f, 4.0f, 3.0f, 2.0f, 1.0f }, "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE", 1.0f },
-		ModDefinition{ ModKey::k_weapon_block, "weapon_block", ModPool::kWeapon, false, ModEffect::kStat, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f }, "CAFF_SPEL_MOD_WEAPON_BLOCK", 1.0f },
-		ModDefinition{ ModKey::k_weapon_bleed_chance, "weapon_bleed_chance", ModPool::kWeapon, false, ModEffect::kBleedChance, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f }, "", 1.0f },
-		ModDefinition{ ModKey::k_weapon_stagger_chance, "weapon_stagger_chance", ModPool::kWeapon, false, ModEffect::kStaggerChance, { 30.0f, 27.0f, 24.0f, 22.0f, 19.0f, 16.0f, 13.0f, 11.0f, 8.0f, 5.0f }, "", 1.0f },
+		ModDefinition{ ModKey::k_body_life, "body_life", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
+		ModDefinition{ ModKey::k_body_magicka, "body_magicka", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
+		ModDefinition{ ModKey::k_body_stamina, "body_stamina", ModPool::kBodyArmour, true, ModEffect::kStat, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
+		ModDefinition{ ModKey::k_body_life_regen, "body_life_regen", ModPool::kBodyArmour, true, ModEffect::kHealthRegen, { 5.0f, 4.5f, 4.0f, 3.5f, 3.0f, 2.5f, 2.0f, 1.5f, 1.0f, 0.5f } },
+		ModDefinition{ ModKey::k_body_armour, "body_armour", ModPool::kBodyArmour, true, ModEffect::kStat, { 65.0f, 58.0f, 52.0f, 45.0f, 38.0f, 32.0f, 25.0f, 18.0f, 12.0f, 5.0f } },
+		ModDefinition{ ModKey::k_body_fire_res, "body_fire_res", ModPool::kBodyArmour, false, ModEffect::kStat, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 14.0f, 11.0f, 8.0f, 5.0f, 2.0f } },
+		ModDefinition{ ModKey::k_body_cold_res, "body_cold_res", ModPool::kBodyArmour, false, ModEffect::kStat, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 14.0f, 11.0f, 8.0f, 5.0f, 2.0f } },
+		ModDefinition{ ModKey::k_body_shock_res, "body_shock_res", ModPool::kBodyArmour, false, ModEffect::kStat, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 14.0f, 11.0f, 8.0f, 5.0f, 2.0f } },
+		ModDefinition{ ModKey::k_body_shout_cooldown, "body_shout_cooldown", ModPool::kBodyArmour, false, ModEffect::kShoutCooldown, { 20.0f, 18.0f, 16.0f, 14.0f, 12.0f, 10.0f, 8.0f, 6.0f, 4.0f, 2.0f } },
+		ModDefinition{ ModKey::k_body_sprint_stamina, "body_sprint_stamina", ModPool::kBodyArmour, false, ModEffect::kSprintStamina, { 30.0f, 27.0f, 24.0f, 21.0f, 18.0f, 15.0f, 12.0f, 9.0f, 6.0f, 3.0f } },
+		ModDefinition{ ModKey::k_weapon_flat_physical, "weapon_flat_physical", ModPool::kWeapon, true, ModEffect::kFlatPhysical, { 12.0f, 11.0f, 10.0f, 8.0f, 7.0f, 6.0f, 5.0f, 3.0f, 2.0f, 1.0f } },
+		ModDefinition{ ModKey::k_weapon_flat_fire, "weapon_flat_fire", ModPool::kWeapon, true, ModEffect::kFlatFire, { 24.0f, 22.0f, 19.0f, 17.0f, 14.0f, 12.0f, 9.0f, 7.0f, 4.0f, 2.0f } },
+		ModDefinition{ ModKey::k_weapon_flat_cold, "weapon_flat_cold", ModPool::kWeapon, true, ModEffect::kFlatFrost, { 24.0f, 22.0f, 19.0f, 17.0f, 14.0f, 12.0f, 9.0f, 7.0f, 4.0f, 2.0f } },
+		ModDefinition{ ModKey::k_weapon_flat_shock, "weapon_flat_shock", ModPool::kWeapon, true, ModEffect::kFlatShock, { 24.0f, 22.0f, 19.0f, 17.0f, 14.0f, 12.0f, 9.0f, 7.0f, 4.0f, 2.0f } },
+		ModDefinition{ ModKey::k_weapon_increased_physical, "weapon_increased_physical", ModPool::kWeapon, true, ModEffect::kIncreasedPhysical, { 50.0f, 45.0f, 40.0f, 35.0f, 30.0f, 25.0f, 20.0f, 15.0f, 10.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_attack_speed, "weapon_attack_speed", ModPool::kWeapon, false, ModEffect::kAttackSpeed, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_crit_chance, "weapon_crit_chance", ModPool::kWeapon, false, ModEffect::kStat, { 10.0f, 9.0f, 8.0f, 7.0f, 6.0f, 5.0f, 4.0f, 3.0f, 2.0f, 1.0f } },
+		ModDefinition{ ModKey::k_weapon_block, "weapon_block", ModPool::kWeapon, false, ModEffect::kStat, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_bleed_chance, "weapon_bleed_chance", ModPool::kWeapon, false, ModEffect::kBleedChance, { 45.0f, 41.0f, 36.0f, 32.0f, 27.0f, 23.0f, 18.0f, 14.0f, 9.0f, 5.0f } },
+		ModDefinition{ ModKey::k_weapon_stagger_chance, "weapon_stagger_chance", ModPool::kWeapon, false, ModEffect::kStaggerChance, { 30.0f, 27.0f, 24.0f, 22.0f, 19.0f, 16.0f, 13.0f, 11.0f, 8.0f, 5.0f } },
 	};
 }

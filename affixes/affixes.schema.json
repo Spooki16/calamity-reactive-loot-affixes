@@ -141,7 +141,6 @@
         "nameKo": { "type": "string" },
         "slot": { "type": "string" },
         "family": { "type": ["string", "null"] },
-        "noKeyword": { "type": "boolean", "description": "Itemization phase 3d: the entry has no KYWD record (tiered mods)." },
         "weaponSubtypes": {
           "type": "array",
           "minItems": 1,

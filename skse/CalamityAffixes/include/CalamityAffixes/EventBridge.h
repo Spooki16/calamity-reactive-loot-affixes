@@ -219,7 +219,6 @@ namespace CalamityAffixes
 		float _modTickLastStamina{ 0.0f };
 		bool _modTickPrimed{ false };
 		std::array<RE::SpellItem*, 3> _modElementalSpells{};
-		std::array<RE::SpellItem*, kModDefinitions.size()> _modDynamicSpells{};
 		std::chrono::steady_clock::time_point _lastImplicitStaminaRefund{};
 		RE::SpellItem* _implicitBleedSpell{ nullptr };
 		static std::mt19937::result_type MakeRngSeed() noexcept

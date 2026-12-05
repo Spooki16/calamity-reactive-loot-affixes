@@ -466,7 +466,8 @@ public sealed class RepoSpecRegressionTests
                 new AllocationRecord(0x000AEAu, "ARTO", "CAFF_ARTO_VFX_WEALTH_PASSIVE"),
             },
             actual.Skip(fixture.Records.Length).Take(14));
-        Assert.True(mod.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
+        // Itemization phase 3d: a full plugin (the light FormID range ran out).
+        Assert.False(mod.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
         Assert.Equal(
             ExpectedWorldMarkers.Select(expected => new AllocationRecord(expected.FormId, "MSTT", expected.EditorId)),
             actual.Where(record => record.FormId is >= 0x000B00u and <= 0x000B05u));
@@ -500,7 +501,7 @@ public sealed class RepoSpecRegressionTests
             Assert.Equal(generatedAllocation, reimportedAllocation);
             Assert.Equal(fixture.Records, reimportedAllocation.Take(fixture.Records.Length));
             Assert.Equal(generatedAllocation.TakeLast(104), reimportedAllocation.TakeLast(104));
-            Assert.True(reimported.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
+            Assert.False(reimported.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
             Assert.Equal(
                 0x000B4Eu + (uint)(generatedAllocation.Length - StableAllocation(generatedAllocation).Length),
                 reimported.NextFormID);
@@ -549,7 +550,8 @@ public sealed class RepoSpecRegressionTests
                 new AllocationRecord(0x000AEAu, "ARTO", "CAFF_ARTO_VFX_WEALTH_PASSIVE"),
             },
             actual.Skip(fixture.Records.Length).Take(14));
-        Assert.True(mod.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
+        // Itemization phase 3d: a full plugin (the light FormID range ran out).
+        Assert.False(mod.ModHeader.Flags.HasFlag(SkyrimModHeader.HeaderFlag.Small));
         Assert.Equal(
             ExpectedWorldMarkers.Select(expected => new AllocationRecord(expected.FormId, "MSTT", expected.EditorId)),
             actual.Where(record => record.FormId is >= 0x000B00u and <= 0x000B05u));
@@ -1726,13 +1728,14 @@ public sealed class RepoSpecRegressionTests
 
     // Itemization phase 3a appends generated implicit records (editor IDs
     // containing "_IMPLICIT_") after every pinned record, and phase 3d appends
-    // tiered mod records (CAFF_MGEF_MOD_*, CAFF_SPEL_MOD_*) after those. They
+    // tiered mod records (CAFF_*_MOD_*) after those. They
     // must form one contiguous block at the very end, starting at the old
     // NextFormID; the stable allocation before them is what the pins check.
     private static AllocationRecord[] StableAllocation(AllocationRecord[] allocation)
     {
         static bool IsImplicit(AllocationRecord record) =>
             record.EditorId.Contains("_IMPLICIT_", StringComparison.Ordinal) ||
+            record.EditorId.StartsWith("CAFF_INTERNAL_MOD_", StringComparison.Ordinal) ||
             record.EditorId.StartsWith("CAFF_MGEF_MOD_", StringComparison.Ordinal) ||
             record.EditorId.StartsWith("CAFF_SPEL_MOD_", StringComparison.Ordinal);
 

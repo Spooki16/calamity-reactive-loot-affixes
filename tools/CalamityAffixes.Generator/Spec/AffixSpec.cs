@@ -296,11 +296,6 @@ public sealed class AffixDefinition
     [JsonPropertyName("records")]
     public AffixRecordSpec? Records { get; init; }
 
-    // Itemization phase 3d: tiered mod entries need no KYWD (the light plugin's
-    // FormID space is nearly full). The runtime registers them without one.
-    [JsonPropertyName("noKeyword")]
-    public bool? NoKeyword { get; init; }
-
     [JsonPropertyName("kid")]
     public required KidRule Kid { get; init; }
 

@@ -5,7 +5,6 @@
     "name": "최대 체력 +50 (T1)",
     "nameEn": "+50 to maximum Health (T1)",
     "nameKo": "최대 체력 +50 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -17,7 +16,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T1"
       }
     },
     "slot": "prefix"
@@ -28,7 +28,6 @@
     "name": "최대 체력 +45 (T2)",
     "nameEn": "+45 to maximum Health (T2)",
     "nameKo": "최대 체력 +45 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -40,7 +39,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T2"
       }
     },
     "slot": "prefix"
@@ -51,7 +51,6 @@
     "name": "최대 체력 +40 (T3)",
     "nameEn": "+40 to maximum Health (T3)",
     "nameKo": "최대 체력 +40 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -63,7 +62,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T3"
       }
     },
     "slot": "prefix"
@@ -74,7 +74,6 @@
     "name": "최대 체력 +35 (T4)",
     "nameEn": "+35 to maximum Health (T4)",
     "nameKo": "최대 체력 +35 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -86,7 +85,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T4"
       }
     },
     "slot": "prefix"
@@ -97,7 +97,6 @@
     "name": "최대 체력 +30 (T5)",
     "nameEn": "+30 to maximum Health (T5)",
     "nameKo": "최대 체력 +30 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -109,7 +108,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T5"
       }
     },
     "slot": "prefix"
@@ -120,7 +120,6 @@
     "name": "최대 체력 +25 (T6)",
     "nameEn": "+25 to maximum Health (T6)",
     "nameKo": "최대 체력 +25 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -132,7 +131,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T6"
       }
     },
     "slot": "prefix"
@@ -143,7 +143,6 @@
     "name": "최대 체력 +20 (T7)",
     "nameEn": "+20 to maximum Health (T7)",
     "nameKo": "최대 체력 +20 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -155,7 +154,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T7"
       }
     },
     "slot": "prefix"
@@ -166,7 +166,6 @@
     "name": "최대 체력 +15 (T8)",
     "nameEn": "+15 to maximum Health (T8)",
     "nameKo": "최대 체력 +15 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -178,7 +177,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T8"
       }
     },
     "slot": "prefix"
@@ -189,7 +189,6 @@
     "name": "최대 체력 +10 (T9)",
     "nameEn": "+10 to maximum Health (T9)",
     "nameKo": "최대 체력 +10 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -201,7 +200,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T9"
       }
     },
     "slot": "prefix"
@@ -212,7 +212,6 @@
     "name": "최대 체력 +5 (T10)",
     "nameEn": "+5 to maximum Health (T10)",
     "nameKo": "최대 체력 +5 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -224,7 +223,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_LIFE_T10"
       }
     },
     "slot": "prefix"
@@ -235,7 +235,6 @@
     "name": "최대 매지카 +50 (T1)",
     "nameEn": "+50 to maximum Magicka (T1)",
     "nameKo": "최대 매지카 +50 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -247,7 +246,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T1"
       }
     },
     "slot": "prefix"
@@ -258,7 +258,6 @@
     "name": "최대 매지카 +45 (T2)",
     "nameEn": "+45 to maximum Magicka (T2)",
     "nameKo": "최대 매지카 +45 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -270,7 +269,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T2"
       }
     },
     "slot": "prefix"
@@ -281,7 +281,6 @@
     "name": "최대 매지카 +40 (T3)",
     "nameEn": "+40 to maximum Magicka (T3)",
     "nameKo": "최대 매지카 +40 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -293,7 +292,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T3"
       }
     },
     "slot": "prefix"
@@ -304,7 +304,6 @@
     "name": "최대 매지카 +35 (T4)",
     "nameEn": "+35 to maximum Magicka (T4)",
     "nameKo": "최대 매지카 +35 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -316,7 +315,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T4"
       }
     },
     "slot": "prefix"
@@ -327,7 +327,6 @@
     "name": "최대 매지카 +30 (T5)",
     "nameEn": "+30 to maximum Magicka (T5)",
     "nameKo": "최대 매지카 +30 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -339,7 +338,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T5"
       }
     },
     "slot": "prefix"
@@ -350,7 +350,6 @@
     "name": "최대 매지카 +25 (T6)",
     "nameEn": "+25 to maximum Magicka (T6)",
     "nameKo": "최대 매지카 +25 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -362,7 +361,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T6"
       }
     },
     "slot": "prefix"
@@ -373,7 +373,6 @@
     "name": "최대 매지카 +20 (T7)",
     "nameEn": "+20 to maximum Magicka (T7)",
     "nameKo": "최대 매지카 +20 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -385,7 +384,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T7"
       }
     },
     "slot": "prefix"
@@ -396,7 +396,6 @@
     "name": "최대 매지카 +15 (T8)",
     "nameEn": "+15 to maximum Magicka (T8)",
     "nameKo": "최대 매지카 +15 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -408,7 +407,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T8"
       }
     },
     "slot": "prefix"
@@ -419,7 +419,6 @@
     "name": "최대 매지카 +10 (T9)",
     "nameEn": "+10 to maximum Magicka (T9)",
     "nameKo": "최대 매지카 +10 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -431,7 +430,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T9"
       }
     },
     "slot": "prefix"
@@ -442,7 +442,6 @@
     "name": "최대 매지카 +5 (T10)",
     "nameEn": "+5 to maximum Magicka (T10)",
     "nameKo": "최대 매지카 +5 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -454,7 +453,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T10"
       }
     },
     "slot": "prefix"
@@ -465,7 +465,6 @@
     "name": "최대 스태미나 +50 (T1)",
     "nameEn": "+50 to maximum Stamina (T1)",
     "nameKo": "최대 스태미나 +50 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -477,7 +476,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T1"
       }
     },
     "slot": "prefix"
@@ -488,7 +488,6 @@
     "name": "최대 스태미나 +45 (T2)",
     "nameEn": "+45 to maximum Stamina (T2)",
     "nameKo": "최대 스태미나 +45 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -500,7 +499,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T2"
       }
     },
     "slot": "prefix"
@@ -511,7 +511,6 @@
     "name": "최대 스태미나 +40 (T3)",
     "nameEn": "+40 to maximum Stamina (T3)",
     "nameKo": "최대 스태미나 +40 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -523,7 +522,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T3"
       }
     },
     "slot": "prefix"
@@ -534,7 +534,6 @@
     "name": "최대 스태미나 +35 (T4)",
     "nameEn": "+35 to maximum Stamina (T4)",
     "nameKo": "최대 스태미나 +35 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -546,7 +545,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T4"
       }
     },
     "slot": "prefix"
@@ -557,7 +557,6 @@
     "name": "최대 스태미나 +30 (T5)",
     "nameEn": "+30 to maximum Stamina (T5)",
     "nameKo": "최대 스태미나 +30 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -569,7 +568,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T5"
       }
     },
     "slot": "prefix"
@@ -580,7 +580,6 @@
     "name": "최대 스태미나 +25 (T6)",
     "nameEn": "+25 to maximum Stamina (T6)",
     "nameKo": "최대 스태미나 +25 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -592,7 +591,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T6"
       }
     },
     "slot": "prefix"
@@ -603,7 +603,6 @@
     "name": "최대 스태미나 +20 (T7)",
     "nameEn": "+20 to maximum Stamina (T7)",
     "nameKo": "최대 스태미나 +20 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -615,7 +614,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T7"
       }
     },
     "slot": "prefix"
@@ -626,7 +626,6 @@
     "name": "최대 스태미나 +15 (T8)",
     "nameEn": "+15 to maximum Stamina (T8)",
     "nameKo": "최대 스태미나 +15 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -638,7 +637,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T8"
       }
     },
     "slot": "prefix"
@@ -649,7 +649,6 @@
     "name": "최대 스태미나 +10 (T9)",
     "nameEn": "+10 to maximum Stamina (T9)",
     "nameKo": "최대 스태미나 +10 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -661,7 +660,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T9"
       }
     },
     "slot": "prefix"
@@ -672,7 +672,6 @@
     "name": "최대 스태미나 +5 (T10)",
     "nameEn": "+5 to maximum Stamina (T10)",
     "nameKo": "최대 스태미나 +5 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -684,7 +683,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_STAMINA_T10"
       }
     },
     "slot": "prefix"
@@ -695,7 +695,6 @@
     "name": "초당 체력 5.0 재생 (T1)",
     "nameEn": "Regenerate 5.0 Health per second (T1)",
     "nameKo": "초당 체력 5.0 재생 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -718,7 +717,6 @@
     "name": "초당 체력 4.5 재생 (T2)",
     "nameEn": "Regenerate 4.5 Health per second (T2)",
     "nameKo": "초당 체력 4.5 재생 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -741,7 +739,6 @@
     "name": "초당 체력 4.0 재생 (T3)",
     "nameEn": "Regenerate 4.0 Health per second (T3)",
     "nameKo": "초당 체력 4.0 재생 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -764,7 +761,6 @@
     "name": "초당 체력 3.5 재생 (T4)",
     "nameEn": "Regenerate 3.5 Health per second (T4)",
     "nameKo": "초당 체력 3.5 재생 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -787,7 +783,6 @@
     "name": "초당 체력 3.0 재생 (T5)",
     "nameEn": "Regenerate 3.0 Health per second (T5)",
     "nameKo": "초당 체력 3.0 재생 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -810,7 +805,6 @@
     "name": "초당 체력 2.5 재생 (T6)",
     "nameEn": "Regenerate 2.5 Health per second (T6)",
     "nameKo": "초당 체력 2.5 재생 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -833,7 +827,6 @@
     "name": "초당 체력 2.0 재생 (T7)",
     "nameEn": "Regenerate 2.0 Health per second (T7)",
     "nameKo": "초당 체력 2.0 재생 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -856,7 +849,6 @@
     "name": "초당 체력 1.5 재생 (T8)",
     "nameEn": "Regenerate 1.5 Health per second (T8)",
     "nameKo": "초당 체력 1.5 재생 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -879,7 +871,6 @@
     "name": "초당 체력 1.0 재생 (T9)",
     "nameEn": "Regenerate 1.0 Health per second (T9)",
     "nameKo": "초당 체력 1.0 재생 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -902,7 +893,6 @@
     "name": "초당 체력 0.5 재생 (T10)",
     "nameEn": "Regenerate 0.5 Health per second (T10)",
     "nameKo": "초당 체력 0.5 재생 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -925,7 +915,6 @@
     "name": "방어도 +65 (T1)",
     "nameEn": "+65 to Armor (T1)",
     "nameKo": "방어도 +65 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -937,7 +926,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T1"
       }
     },
     "slot": "prefix"
@@ -948,7 +938,6 @@
     "name": "방어도 +58 (T2)",
     "nameEn": "+58 to Armor (T2)",
     "nameKo": "방어도 +58 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -960,7 +949,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T2"
       }
     },
     "slot": "prefix"
@@ -971,7 +961,6 @@
     "name": "방어도 +52 (T3)",
     "nameEn": "+52 to Armor (T3)",
     "nameKo": "방어도 +52 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -983,7 +972,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T3"
       }
     },
     "slot": "prefix"
@@ -994,7 +984,6 @@
     "name": "방어도 +45 (T4)",
     "nameEn": "+45 to Armor (T4)",
     "nameKo": "방어도 +45 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1006,7 +995,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T4"
       }
     },
     "slot": "prefix"
@@ -1017,7 +1007,6 @@
     "name": "방어도 +38 (T5)",
     "nameEn": "+38 to Armor (T5)",
     "nameKo": "방어도 +38 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1029,7 +1018,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T5"
       }
     },
     "slot": "prefix"
@@ -1040,7 +1030,6 @@
     "name": "방어도 +32 (T6)",
     "nameEn": "+32 to Armor (T6)",
     "nameKo": "방어도 +32 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1052,7 +1041,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T6"
       }
     },
     "slot": "prefix"
@@ -1063,7 +1053,6 @@
     "name": "방어도 +25 (T7)",
     "nameEn": "+25 to Armor (T7)",
     "nameKo": "방어도 +25 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1075,7 +1064,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T7"
       }
     },
     "slot": "prefix"
@@ -1086,7 +1076,6 @@
     "name": "방어도 +18 (T8)",
     "nameEn": "+18 to Armor (T8)",
     "nameKo": "방어도 +18 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1098,7 +1087,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T8"
       }
     },
     "slot": "prefix"
@@ -1109,7 +1099,6 @@
     "name": "방어도 +12 (T9)",
     "nameEn": "+12 to Armor (T9)",
     "nameKo": "방어도 +12 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1121,7 +1110,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T9"
       }
     },
     "slot": "prefix"
@@ -1132,7 +1122,6 @@
     "name": "방어도 +5 (T10)",
     "nameEn": "+5 to Armor (T10)",
     "nameKo": "방어도 +5 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1144,7 +1133,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T10"
       }
     },
     "slot": "prefix"
@@ -1155,7 +1145,6 @@
     "name": "화염 저항 +30% (T1)",
     "nameEn": "+30% Fire Resistance (T1)",
     "nameKo": "화염 저항 +30% (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1167,7 +1156,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T1"
       }
     },
     "slot": "suffix"
@@ -1178,7 +1168,6 @@
     "name": "화염 저항 +27% (T2)",
     "nameEn": "+27% Fire Resistance (T2)",
     "nameKo": "화염 저항 +27% (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1190,7 +1179,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T2"
       }
     },
     "slot": "suffix"
@@ -1201,7 +1191,6 @@
     "name": "화염 저항 +24% (T3)",
     "nameEn": "+24% Fire Resistance (T3)",
     "nameKo": "화염 저항 +24% (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1213,7 +1202,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T3"
       }
     },
     "slot": "suffix"
@@ -1224,7 +1214,6 @@
     "name": "화염 저항 +21% (T4)",
     "nameEn": "+21% Fire Resistance (T4)",
     "nameKo": "화염 저항 +21% (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1236,7 +1225,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T4"
       }
     },
     "slot": "suffix"
@@ -1247,7 +1237,6 @@
     "name": "화염 저항 +18% (T5)",
     "nameEn": "+18% Fire Resistance (T5)",
     "nameKo": "화염 저항 +18% (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1259,7 +1248,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T5"
       }
     },
     "slot": "suffix"
@@ -1270,7 +1260,6 @@
     "name": "화염 저항 +14% (T6)",
     "nameEn": "+14% Fire Resistance (T6)",
     "nameKo": "화염 저항 +14% (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1282,7 +1271,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T6"
       }
     },
     "slot": "suffix"
@@ -1293,7 +1283,6 @@
     "name": "화염 저항 +11% (T7)",
     "nameEn": "+11% Fire Resistance (T7)",
     "nameKo": "화염 저항 +11% (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1305,7 +1294,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T7"
       }
     },
     "slot": "suffix"
@@ -1316,7 +1306,6 @@
     "name": "화염 저항 +8% (T8)",
     "nameEn": "+8% Fire Resistance (T8)",
     "nameKo": "화염 저항 +8% (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1328,7 +1317,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T8"
       }
     },
     "slot": "suffix"
@@ -1339,7 +1329,6 @@
     "name": "화염 저항 +5% (T9)",
     "nameEn": "+5% Fire Resistance (T9)",
     "nameKo": "화염 저항 +5% (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1351,7 +1340,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T9"
       }
     },
     "slot": "suffix"
@@ -1362,7 +1352,6 @@
     "name": "화염 저항 +2% (T10)",
     "nameEn": "+2% Fire Resistance (T10)",
     "nameKo": "화염 저항 +2% (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1374,7 +1363,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T10"
       }
     },
     "slot": "suffix"
@@ -1385,7 +1375,6 @@
     "name": "냉기 저항 +30% (T1)",
     "nameEn": "+30% Frost Resistance (T1)",
     "nameKo": "냉기 저항 +30% (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1397,7 +1386,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T1"
       }
     },
     "slot": "suffix"
@@ -1408,7 +1398,6 @@
     "name": "냉기 저항 +27% (T2)",
     "nameEn": "+27% Frost Resistance (T2)",
     "nameKo": "냉기 저항 +27% (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1420,7 +1409,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T2"
       }
     },
     "slot": "suffix"
@@ -1431,7 +1421,6 @@
     "name": "냉기 저항 +24% (T3)",
     "nameEn": "+24% Frost Resistance (T3)",
     "nameKo": "냉기 저항 +24% (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1443,7 +1432,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T3"
       }
     },
     "slot": "suffix"
@@ -1454,7 +1444,6 @@
     "name": "냉기 저항 +21% (T4)",
     "nameEn": "+21% Frost Resistance (T4)",
     "nameKo": "냉기 저항 +21% (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1466,7 +1455,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T4"
       }
     },
     "slot": "suffix"
@@ -1477,7 +1467,6 @@
     "name": "냉기 저항 +18% (T5)",
     "nameEn": "+18% Frost Resistance (T5)",
     "nameKo": "냉기 저항 +18% (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1489,7 +1478,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T5"
       }
     },
     "slot": "suffix"
@@ -1500,7 +1490,6 @@
     "name": "냉기 저항 +14% (T6)",
     "nameEn": "+14% Frost Resistance (T6)",
     "nameKo": "냉기 저항 +14% (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1512,7 +1501,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T6"
       }
     },
     "slot": "suffix"
@@ -1523,7 +1513,6 @@
     "name": "냉기 저항 +11% (T7)",
     "nameEn": "+11% Frost Resistance (T7)",
     "nameKo": "냉기 저항 +11% (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1535,7 +1524,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T7"
       }
     },
     "slot": "suffix"
@@ -1546,7 +1536,6 @@
     "name": "냉기 저항 +8% (T8)",
     "nameEn": "+8% Frost Resistance (T8)",
     "nameKo": "냉기 저항 +8% (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1558,7 +1547,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T8"
       }
     },
     "slot": "suffix"
@@ -1569,7 +1559,6 @@
     "name": "냉기 저항 +5% (T9)",
     "nameEn": "+5% Frost Resistance (T9)",
     "nameKo": "냉기 저항 +5% (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1581,7 +1570,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T9"
       }
     },
     "slot": "suffix"
@@ -1592,7 +1582,6 @@
     "name": "냉기 저항 +2% (T10)",
     "nameEn": "+2% Frost Resistance (T10)",
     "nameKo": "냉기 저항 +2% (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1604,7 +1593,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T10"
       }
     },
     "slot": "suffix"
@@ -1615,7 +1605,6 @@
     "name": "전기 저항 +30% (T1)",
     "nameEn": "+30% Shock Resistance (T1)",
     "nameKo": "전기 저항 +30% (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1627,7 +1616,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T1"
       }
     },
     "slot": "suffix"
@@ -1638,7 +1628,6 @@
     "name": "전기 저항 +27% (T2)",
     "nameEn": "+27% Shock Resistance (T2)",
     "nameKo": "전기 저항 +27% (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1650,7 +1639,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T2"
       }
     },
     "slot": "suffix"
@@ -1661,7 +1651,6 @@
     "name": "전기 저항 +24% (T3)",
     "nameEn": "+24% Shock Resistance (T3)",
     "nameKo": "전기 저항 +24% (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1673,7 +1662,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T3"
       }
     },
     "slot": "suffix"
@@ -1684,7 +1674,6 @@
     "name": "전기 저항 +21% (T4)",
     "nameEn": "+21% Shock Resistance (T4)",
     "nameKo": "전기 저항 +21% (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1696,7 +1685,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T4"
       }
     },
     "slot": "suffix"
@@ -1707,7 +1697,6 @@
     "name": "전기 저항 +18% (T5)",
     "nameEn": "+18% Shock Resistance (T5)",
     "nameKo": "전기 저항 +18% (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1719,7 +1708,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T5"
       }
     },
     "slot": "suffix"
@@ -1730,7 +1720,6 @@
     "name": "전기 저항 +14% (T6)",
     "nameEn": "+14% Shock Resistance (T6)",
     "nameKo": "전기 저항 +14% (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1742,7 +1731,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T6"
       }
     },
     "slot": "suffix"
@@ -1753,7 +1743,6 @@
     "name": "전기 저항 +11% (T7)",
     "nameEn": "+11% Shock Resistance (T7)",
     "nameKo": "전기 저항 +11% (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1765,7 +1754,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T7"
       }
     },
     "slot": "suffix"
@@ -1776,7 +1766,6 @@
     "name": "전기 저항 +8% (T8)",
     "nameEn": "+8% Shock Resistance (T8)",
     "nameKo": "전기 저항 +8% (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1788,7 +1777,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T8"
       }
     },
     "slot": "suffix"
@@ -1799,7 +1789,6 @@
     "name": "전기 저항 +5% (T9)",
     "nameEn": "+5% Shock Resistance (T9)",
     "nameKo": "전기 저항 +5% (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1811,7 +1800,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T9"
       }
     },
     "slot": "suffix"
@@ -1822,7 +1812,6 @@
     "name": "전기 저항 +2% (T10)",
     "nameEn": "+2% Shock Resistance (T10)",
     "nameKo": "전기 저항 +2% (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1834,7 +1823,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T10"
       }
     },
     "slot": "suffix"
@@ -1845,7 +1835,6 @@
     "name": "용언 재사용 대기시간 20% 감소 (T1)",
     "nameEn": "20% reduced Shout Cooldown (T1)",
     "nameKo": "용언 재사용 대기시간 20% 감소 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1869,7 +1858,6 @@
     "name": "용언 재사용 대기시간 18% 감소 (T2)",
     "nameEn": "18% reduced Shout Cooldown (T2)",
     "nameKo": "용언 재사용 대기시간 18% 감소 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1893,7 +1881,6 @@
     "name": "용언 재사용 대기시간 16% 감소 (T3)",
     "nameEn": "16% reduced Shout Cooldown (T3)",
     "nameKo": "용언 재사용 대기시간 16% 감소 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1917,7 +1904,6 @@
     "name": "용언 재사용 대기시간 14% 감소 (T4)",
     "nameEn": "14% reduced Shout Cooldown (T4)",
     "nameKo": "용언 재사용 대기시간 14% 감소 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1941,7 +1927,6 @@
     "name": "용언 재사용 대기시간 12% 감소 (T5)",
     "nameEn": "12% reduced Shout Cooldown (T5)",
     "nameKo": "용언 재사용 대기시간 12% 감소 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1965,7 +1950,6 @@
     "name": "용언 재사용 대기시간 10% 감소 (T6)",
     "nameEn": "10% reduced Shout Cooldown (T6)",
     "nameKo": "용언 재사용 대기시간 10% 감소 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -1989,7 +1973,6 @@
     "name": "용언 재사용 대기시간 8% 감소 (T7)",
     "nameEn": "8% reduced Shout Cooldown (T7)",
     "nameKo": "용언 재사용 대기시간 8% 감소 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2013,7 +1996,6 @@
     "name": "용언 재사용 대기시간 6% 감소 (T8)",
     "nameEn": "6% reduced Shout Cooldown (T8)",
     "nameKo": "용언 재사용 대기시간 6% 감소 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2037,7 +2019,6 @@
     "name": "용언 재사용 대기시간 4% 감소 (T9)",
     "nameEn": "4% reduced Shout Cooldown (T9)",
     "nameKo": "용언 재사용 대기시간 4% 감소 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2061,7 +2042,6 @@
     "name": "용언 재사용 대기시간 2% 감소 (T10)",
     "nameEn": "2% reduced Shout Cooldown (T10)",
     "nameKo": "용언 재사용 대기시간 2% 감소 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2085,7 +2065,6 @@
     "name": "질주 스태미나 소모 30% 감소 (T1)",
     "nameEn": "30% reduced Stamina cost of Sprinting (T1)",
     "nameKo": "질주 스태미나 소모 30% 감소 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2108,7 +2087,6 @@
     "name": "질주 스태미나 소모 27% 감소 (T2)",
     "nameEn": "27% reduced Stamina cost of Sprinting (T2)",
     "nameKo": "질주 스태미나 소모 27% 감소 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2131,7 +2109,6 @@
     "name": "질주 스태미나 소모 24% 감소 (T3)",
     "nameEn": "24% reduced Stamina cost of Sprinting (T3)",
     "nameKo": "질주 스태미나 소모 24% 감소 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2154,7 +2131,6 @@
     "name": "질주 스태미나 소모 21% 감소 (T4)",
     "nameEn": "21% reduced Stamina cost of Sprinting (T4)",
     "nameKo": "질주 스태미나 소모 21% 감소 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2177,7 +2153,6 @@
     "name": "질주 스태미나 소모 18% 감소 (T5)",
     "nameEn": "18% reduced Stamina cost of Sprinting (T5)",
     "nameKo": "질주 스태미나 소모 18% 감소 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2200,7 +2175,6 @@
     "name": "질주 스태미나 소모 15% 감소 (T6)",
     "nameEn": "15% reduced Stamina cost of Sprinting (T6)",
     "nameKo": "질주 스태미나 소모 15% 감소 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2223,7 +2197,6 @@
     "name": "질주 스태미나 소모 12% 감소 (T7)",
     "nameEn": "12% reduced Stamina cost of Sprinting (T7)",
     "nameKo": "질주 스태미나 소모 12% 감소 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2246,7 +2219,6 @@
     "name": "질주 스태미나 소모 9% 감소 (T8)",
     "nameEn": "9% reduced Stamina cost of Sprinting (T8)",
     "nameKo": "질주 스태미나 소모 9% 감소 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2269,7 +2241,6 @@
     "name": "질주 스태미나 소모 6% 감소 (T9)",
     "nameEn": "6% reduced Stamina cost of Sprinting (T9)",
     "nameKo": "질주 스태미나 소모 6% 감소 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2292,7 +2263,6 @@
     "name": "질주 스태미나 소모 3% 감소 (T10)",
     "nameEn": "3% reduced Stamina cost of Sprinting (T10)",
     "nameKo": "질주 스태미나 소모 3% 감소 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2315,7 +2285,6 @@
     "name": "물리 피해 12 추가 (T1)",
     "nameEn": "Adds 12 Physical Damage (T1)",
     "nameKo": "물리 피해 12 추가 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2338,7 +2307,6 @@
     "name": "물리 피해 11 추가 (T2)",
     "nameEn": "Adds 11 Physical Damage (T2)",
     "nameKo": "물리 피해 11 추가 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2361,7 +2329,6 @@
     "name": "물리 피해 10 추가 (T3)",
     "nameEn": "Adds 10 Physical Damage (T3)",
     "nameKo": "물리 피해 10 추가 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2384,7 +2351,6 @@
     "name": "물리 피해 8 추가 (T4)",
     "nameEn": "Adds 8 Physical Damage (T4)",
     "nameKo": "물리 피해 8 추가 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2407,7 +2373,6 @@
     "name": "물리 피해 7 추가 (T5)",
     "nameEn": "Adds 7 Physical Damage (T5)",
     "nameKo": "물리 피해 7 추가 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2430,7 +2395,6 @@
     "name": "물리 피해 6 추가 (T6)",
     "nameEn": "Adds 6 Physical Damage (T6)",
     "nameKo": "물리 피해 6 추가 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2453,7 +2417,6 @@
     "name": "물리 피해 5 추가 (T7)",
     "nameEn": "Adds 5 Physical Damage (T7)",
     "nameKo": "물리 피해 5 추가 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2476,7 +2439,6 @@
     "name": "물리 피해 3 추가 (T8)",
     "nameEn": "Adds 3 Physical Damage (T8)",
     "nameKo": "물리 피해 3 추가 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2499,7 +2461,6 @@
     "name": "물리 피해 2 추가 (T9)",
     "nameEn": "Adds 2 Physical Damage (T9)",
     "nameKo": "물리 피해 2 추가 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2522,7 +2483,6 @@
     "name": "물리 피해 1 추가 (T10)",
     "nameEn": "Adds 1 Physical Damage (T10)",
     "nameKo": "물리 피해 1 추가 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2545,7 +2505,6 @@
     "name": "화염 피해 24 추가 (T1)",
     "nameEn": "Adds 24 Fire Damage (T1)",
     "nameKo": "화염 피해 24 추가 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2568,7 +2527,6 @@
     "name": "화염 피해 22 추가 (T2)",
     "nameEn": "Adds 22 Fire Damage (T2)",
     "nameKo": "화염 피해 22 추가 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2591,7 +2549,6 @@
     "name": "화염 피해 19 추가 (T3)",
     "nameEn": "Adds 19 Fire Damage (T3)",
     "nameKo": "화염 피해 19 추가 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2614,7 +2571,6 @@
     "name": "화염 피해 17 추가 (T4)",
     "nameEn": "Adds 17 Fire Damage (T4)",
     "nameKo": "화염 피해 17 추가 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2637,7 +2593,6 @@
     "name": "화염 피해 14 추가 (T5)",
     "nameEn": "Adds 14 Fire Damage (T5)",
     "nameKo": "화염 피해 14 추가 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2660,7 +2615,6 @@
     "name": "화염 피해 12 추가 (T6)",
     "nameEn": "Adds 12 Fire Damage (T6)",
     "nameKo": "화염 피해 12 추가 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2683,7 +2637,6 @@
     "name": "화염 피해 9 추가 (T7)",
     "nameEn": "Adds 9 Fire Damage (T7)",
     "nameKo": "화염 피해 9 추가 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2706,7 +2659,6 @@
     "name": "화염 피해 7 추가 (T8)",
     "nameEn": "Adds 7 Fire Damage (T8)",
     "nameKo": "화염 피해 7 추가 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2729,7 +2681,6 @@
     "name": "화염 피해 4 추가 (T9)",
     "nameEn": "Adds 4 Fire Damage (T9)",
     "nameKo": "화염 피해 4 추가 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2752,7 +2703,6 @@
     "name": "화염 피해 2 추가 (T10)",
     "nameEn": "Adds 2 Fire Damage (T10)",
     "nameKo": "화염 피해 2 추가 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2775,7 +2725,6 @@
     "name": "냉기 피해 24 추가 (T1)",
     "nameEn": "Adds 24 Frost Damage (T1)",
     "nameKo": "냉기 피해 24 추가 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2798,7 +2747,6 @@
     "name": "냉기 피해 22 추가 (T2)",
     "nameEn": "Adds 22 Frost Damage (T2)",
     "nameKo": "냉기 피해 22 추가 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2821,7 +2769,6 @@
     "name": "냉기 피해 19 추가 (T3)",
     "nameEn": "Adds 19 Frost Damage (T3)",
     "nameKo": "냉기 피해 19 추가 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2844,7 +2791,6 @@
     "name": "냉기 피해 17 추가 (T4)",
     "nameEn": "Adds 17 Frost Damage (T4)",
     "nameKo": "냉기 피해 17 추가 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2867,7 +2813,6 @@
     "name": "냉기 피해 14 추가 (T5)",
     "nameEn": "Adds 14 Frost Damage (T5)",
     "nameKo": "냉기 피해 14 추가 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2890,7 +2835,6 @@
     "name": "냉기 피해 12 추가 (T6)",
     "nameEn": "Adds 12 Frost Damage (T6)",
     "nameKo": "냉기 피해 12 추가 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2913,7 +2857,6 @@
     "name": "냉기 피해 9 추가 (T7)",
     "nameEn": "Adds 9 Frost Damage (T7)",
     "nameKo": "냉기 피해 9 추가 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2936,7 +2879,6 @@
     "name": "냉기 피해 7 추가 (T8)",
     "nameEn": "Adds 7 Frost Damage (T8)",
     "nameKo": "냉기 피해 7 추가 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2959,7 +2901,6 @@
     "name": "냉기 피해 4 추가 (T9)",
     "nameEn": "Adds 4 Frost Damage (T9)",
     "nameKo": "냉기 피해 4 추가 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -2982,7 +2923,6 @@
     "name": "냉기 피해 2 추가 (T10)",
     "nameEn": "Adds 2 Frost Damage (T10)",
     "nameKo": "냉기 피해 2 추가 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3005,7 +2945,6 @@
     "name": "전기 피해 24 추가 (T1)",
     "nameEn": "Adds 24 Shock Damage (T1)",
     "nameKo": "전기 피해 24 추가 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3028,7 +2967,6 @@
     "name": "전기 피해 22 추가 (T2)",
     "nameEn": "Adds 22 Shock Damage (T2)",
     "nameKo": "전기 피해 22 추가 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3051,7 +2989,6 @@
     "name": "전기 피해 19 추가 (T3)",
     "nameEn": "Adds 19 Shock Damage (T3)",
     "nameKo": "전기 피해 19 추가 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3074,7 +3011,6 @@
     "name": "전기 피해 17 추가 (T4)",
     "nameEn": "Adds 17 Shock Damage (T4)",
     "nameKo": "전기 피해 17 추가 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3097,7 +3033,6 @@
     "name": "전기 피해 14 추가 (T5)",
     "nameEn": "Adds 14 Shock Damage (T5)",
     "nameKo": "전기 피해 14 추가 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3120,7 +3055,6 @@
     "name": "전기 피해 12 추가 (T6)",
     "nameEn": "Adds 12 Shock Damage (T6)",
     "nameKo": "전기 피해 12 추가 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3143,7 +3077,6 @@
     "name": "전기 피해 9 추가 (T7)",
     "nameEn": "Adds 9 Shock Damage (T7)",
     "nameKo": "전기 피해 9 추가 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3166,7 +3099,6 @@
     "name": "전기 피해 7 추가 (T8)",
     "nameEn": "Adds 7 Shock Damage (T8)",
     "nameKo": "전기 피해 7 추가 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3189,7 +3121,6 @@
     "name": "전기 피해 4 추가 (T9)",
     "nameEn": "Adds 4 Shock Damage (T9)",
     "nameKo": "전기 피해 4 추가 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3212,7 +3143,6 @@
     "name": "전기 피해 2 추가 (T10)",
     "nameEn": "Adds 2 Shock Damage (T10)",
     "nameKo": "전기 피해 2 추가 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3235,7 +3165,6 @@
     "name": "물리 피해 50% 증가 (T1)",
     "nameEn": "50% increased Physical Damage (T1)",
     "nameKo": "물리 피해 50% 증가 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3258,7 +3187,6 @@
     "name": "물리 피해 45% 증가 (T2)",
     "nameEn": "45% increased Physical Damage (T2)",
     "nameKo": "물리 피해 45% 증가 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3281,7 +3209,6 @@
     "name": "물리 피해 40% 증가 (T3)",
     "nameEn": "40% increased Physical Damage (T3)",
     "nameKo": "물리 피해 40% 증가 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3304,7 +3231,6 @@
     "name": "물리 피해 35% 증가 (T4)",
     "nameEn": "35% increased Physical Damage (T4)",
     "nameKo": "물리 피해 35% 증가 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3327,7 +3253,6 @@
     "name": "물리 피해 30% 증가 (T5)",
     "nameEn": "30% increased Physical Damage (T5)",
     "nameKo": "물리 피해 30% 증가 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3350,7 +3275,6 @@
     "name": "물리 피해 25% 증가 (T6)",
     "nameEn": "25% increased Physical Damage (T6)",
     "nameKo": "물리 피해 25% 증가 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3373,7 +3297,6 @@
     "name": "물리 피해 20% 증가 (T7)",
     "nameEn": "20% increased Physical Damage (T7)",
     "nameKo": "물리 피해 20% 증가 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3396,7 +3319,6 @@
     "name": "물리 피해 15% 증가 (T8)",
     "nameEn": "15% increased Physical Damage (T8)",
     "nameKo": "물리 피해 15% 증가 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3419,7 +3341,6 @@
     "name": "물리 피해 10% 증가 (T9)",
     "nameEn": "10% increased Physical Damage (T9)",
     "nameKo": "물리 피해 10% 증가 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3442,7 +3363,6 @@
     "name": "물리 피해 5% 증가 (T10)",
     "nameEn": "5% increased Physical Damage (T10)",
     "nameKo": "물리 피해 5% 증가 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3465,7 +3385,6 @@
     "name": "공격 속도 45% 증가 (T1)",
     "nameEn": "45% increased Attack Speed (T1)",
     "nameKo": "공격 속도 45% 증가 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3477,7 +3396,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T1"
       }
     },
     "slot": "suffix"
@@ -3488,7 +3408,6 @@
     "name": "공격 속도 41% 증가 (T2)",
     "nameEn": "41% increased Attack Speed (T2)",
     "nameKo": "공격 속도 41% 증가 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3500,7 +3419,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T2"
       }
     },
     "slot": "suffix"
@@ -3511,7 +3431,6 @@
     "name": "공격 속도 36% 증가 (T3)",
     "nameEn": "36% increased Attack Speed (T3)",
     "nameKo": "공격 속도 36% 증가 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3523,7 +3442,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T3"
       }
     },
     "slot": "suffix"
@@ -3534,7 +3454,6 @@
     "name": "공격 속도 32% 증가 (T4)",
     "nameEn": "32% increased Attack Speed (T4)",
     "nameKo": "공격 속도 32% 증가 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3546,7 +3465,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T4"
       }
     },
     "slot": "suffix"
@@ -3557,7 +3477,6 @@
     "name": "공격 속도 27% 증가 (T5)",
     "nameEn": "27% increased Attack Speed (T5)",
     "nameKo": "공격 속도 27% 증가 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3569,7 +3488,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T5"
       }
     },
     "slot": "suffix"
@@ -3580,7 +3500,6 @@
     "name": "공격 속도 23% 증가 (T6)",
     "nameEn": "23% increased Attack Speed (T6)",
     "nameKo": "공격 속도 23% 증가 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3592,7 +3511,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T6"
       }
     },
     "slot": "suffix"
@@ -3603,7 +3523,6 @@
     "name": "공격 속도 18% 증가 (T7)",
     "nameEn": "18% increased Attack Speed (T7)",
     "nameKo": "공격 속도 18% 증가 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3615,7 +3534,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T7"
       }
     },
     "slot": "suffix"
@@ -3626,7 +3546,6 @@
     "name": "공격 속도 14% 증가 (T8)",
     "nameEn": "14% increased Attack Speed (T8)",
     "nameKo": "공격 속도 14% 증가 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3638,7 +3557,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T8"
       }
     },
     "slot": "suffix"
@@ -3649,7 +3569,6 @@
     "name": "공격 속도 9% 증가 (T9)",
     "nameEn": "9% increased Attack Speed (T9)",
     "nameKo": "공격 속도 9% 증가 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3661,7 +3580,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T9"
       }
     },
     "slot": "suffix"
@@ -3672,7 +3592,6 @@
     "name": "공격 속도 5% 증가 (T10)",
     "nameEn": "5% increased Attack Speed (T10)",
     "nameKo": "공격 속도 5% 증가 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3684,7 +3603,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T10"
       }
     },
     "slot": "suffix"
@@ -3695,7 +3615,6 @@
     "name": "치명타 확률 +10% (T1)",
     "nameEn": "+10% Critical Strike Chance (T1)",
     "nameKo": "치명타 확률 +10% (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3707,7 +3626,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T1"
       }
     },
     "slot": "suffix"
@@ -3718,7 +3638,6 @@
     "name": "치명타 확률 +9% (T2)",
     "nameEn": "+9% Critical Strike Chance (T2)",
     "nameKo": "치명타 확률 +9% (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3730,7 +3649,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T2"
       }
     },
     "slot": "suffix"
@@ -3741,7 +3661,6 @@
     "name": "치명타 확률 +8% (T3)",
     "nameEn": "+8% Critical Strike Chance (T3)",
     "nameKo": "치명타 확률 +8% (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3753,7 +3672,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T3"
       }
     },
     "slot": "suffix"
@@ -3764,7 +3684,6 @@
     "name": "치명타 확률 +7% (T4)",
     "nameEn": "+7% Critical Strike Chance (T4)",
     "nameKo": "치명타 확률 +7% (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3776,7 +3695,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T4"
       }
     },
     "slot": "suffix"
@@ -3787,7 +3707,6 @@
     "name": "치명타 확률 +6% (T5)",
     "nameEn": "+6% Critical Strike Chance (T5)",
     "nameKo": "치명타 확률 +6% (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3799,7 +3718,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T5"
       }
     },
     "slot": "suffix"
@@ -3810,7 +3730,6 @@
     "name": "치명타 확률 +5% (T6)",
     "nameEn": "+5% Critical Strike Chance (T6)",
     "nameKo": "치명타 확률 +5% (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3822,7 +3741,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T6"
       }
     },
     "slot": "suffix"
@@ -3833,7 +3753,6 @@
     "name": "치명타 확률 +4% (T7)",
     "nameEn": "+4% Critical Strike Chance (T7)",
     "nameKo": "치명타 확률 +4% (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3845,7 +3764,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T7"
       }
     },
     "slot": "suffix"
@@ -3856,7 +3776,6 @@
     "name": "치명타 확률 +3% (T8)",
     "nameEn": "+3% Critical Strike Chance (T8)",
     "nameKo": "치명타 확률 +3% (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3868,7 +3787,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T8"
       }
     },
     "slot": "suffix"
@@ -3879,7 +3799,6 @@
     "name": "치명타 확률 +2% (T9)",
     "nameEn": "+2% Critical Strike Chance (T9)",
     "nameKo": "치명타 확률 +2% (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3891,7 +3810,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T9"
       }
     },
     "slot": "suffix"
@@ -3902,7 +3822,6 @@
     "name": "치명타 확률 +1% (T10)",
     "nameEn": "+1% Critical Strike Chance (T10)",
     "nameKo": "치명타 확률 +1% (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3914,7 +3833,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T10"
       }
     },
     "slot": "suffix"
@@ -3925,7 +3845,6 @@
     "name": "막기 효율 +45% (T1)",
     "nameEn": "+45% Block Effectiveness (T1)",
     "nameKo": "막기 효율 +45% (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3937,7 +3856,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T1"
       }
     },
     "slot": "suffix"
@@ -3948,7 +3868,6 @@
     "name": "막기 효율 +41% (T2)",
     "nameEn": "+41% Block Effectiveness (T2)",
     "nameKo": "막기 효율 +41% (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3960,7 +3879,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T2"
       }
     },
     "slot": "suffix"
@@ -3971,7 +3891,6 @@
     "name": "막기 효율 +36% (T3)",
     "nameEn": "+36% Block Effectiveness (T3)",
     "nameKo": "막기 효율 +36% (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -3983,7 +3902,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T3"
       }
     },
     "slot": "suffix"
@@ -3994,7 +3914,6 @@
     "name": "막기 효율 +32% (T4)",
     "nameEn": "+32% Block Effectiveness (T4)",
     "nameKo": "막기 효율 +32% (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4006,7 +3925,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T4"
       }
     },
     "slot": "suffix"
@@ -4017,7 +3937,6 @@
     "name": "막기 효율 +27% (T5)",
     "nameEn": "+27% Block Effectiveness (T5)",
     "nameKo": "막기 효율 +27% (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4029,7 +3948,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T5"
       }
     },
     "slot": "suffix"
@@ -4040,7 +3960,6 @@
     "name": "막기 효율 +23% (T6)",
     "nameEn": "+23% Block Effectiveness (T6)",
     "nameKo": "막기 효율 +23% (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4052,7 +3971,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T6"
       }
     },
     "slot": "suffix"
@@ -4063,7 +3983,6 @@
     "name": "막기 효율 +18% (T7)",
     "nameEn": "+18% Block Effectiveness (T7)",
     "nameKo": "막기 효율 +18% (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4075,7 +3994,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T7"
       }
     },
     "slot": "suffix"
@@ -4086,7 +4006,6 @@
     "name": "막기 효율 +14% (T8)",
     "nameEn": "+14% Block Effectiveness (T8)",
     "nameKo": "막기 효율 +14% (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4098,7 +4017,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T8"
       }
     },
     "slot": "suffix"
@@ -4109,7 +4029,6 @@
     "name": "막기 효율 +9% (T9)",
     "nameEn": "+9% Block Effectiveness (T9)",
     "nameKo": "막기 효율 +9% (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4121,7 +4040,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T9"
       }
     },
     "slot": "suffix"
@@ -4132,7 +4052,6 @@
     "name": "막기 효율 +5% (T10)",
     "nameEn": "+5% Block Effectiveness (T10)",
     "nameKo": "막기 효율 +5% (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4144,7 +4063,8 @@
       "trigger": "Hit",
       "procChancePercent": 0.0,
       "action": {
-        "type": "DebugNotify"
+        "type": "DebugNotify",
+        "passiveSpellEditorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T10"
       }
     },
     "slot": "suffix"
@@ -4155,7 +4075,6 @@
     "name": "적중 시 45% 확률로 출혈 (T1)",
     "nameEn": "45% chance to cause Bleeding on Hit (T1)",
     "nameKo": "적중 시 45% 확률로 출혈 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4178,7 +4097,6 @@
     "name": "적중 시 41% 확률로 출혈 (T2)",
     "nameEn": "41% chance to cause Bleeding on Hit (T2)",
     "nameKo": "적중 시 41% 확률로 출혈 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4201,7 +4119,6 @@
     "name": "적중 시 36% 확률로 출혈 (T3)",
     "nameEn": "36% chance to cause Bleeding on Hit (T3)",
     "nameKo": "적중 시 36% 확률로 출혈 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4224,7 +4141,6 @@
     "name": "적중 시 32% 확률로 출혈 (T4)",
     "nameEn": "32% chance to cause Bleeding on Hit (T4)",
     "nameKo": "적중 시 32% 확률로 출혈 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4247,7 +4163,6 @@
     "name": "적중 시 27% 확률로 출혈 (T5)",
     "nameEn": "27% chance to cause Bleeding on Hit (T5)",
     "nameKo": "적중 시 27% 확률로 출혈 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4270,7 +4185,6 @@
     "name": "적중 시 23% 확률로 출혈 (T6)",
     "nameEn": "23% chance to cause Bleeding on Hit (T6)",
     "nameKo": "적중 시 23% 확률로 출혈 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4293,7 +4207,6 @@
     "name": "적중 시 18% 확률로 출혈 (T7)",
     "nameEn": "18% chance to cause Bleeding on Hit (T7)",
     "nameKo": "적중 시 18% 확률로 출혈 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4316,7 +4229,6 @@
     "name": "적중 시 14% 확률로 출혈 (T8)",
     "nameEn": "14% chance to cause Bleeding on Hit (T8)",
     "nameKo": "적중 시 14% 확률로 출혈 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4339,7 +4251,6 @@
     "name": "적중 시 9% 확률로 출혈 (T9)",
     "nameEn": "9% chance to cause Bleeding on Hit (T9)",
     "nameKo": "적중 시 9% 확률로 출혈 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4362,7 +4273,6 @@
     "name": "적중 시 5% 확률로 출혈 (T10)",
     "nameEn": "5% chance to cause Bleeding on Hit (T10)",
     "nameKo": "적중 시 5% 확률로 출혈 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4385,7 +4295,6 @@
     "name": "적중 시 30% 확률로 비틀거림 (T1)",
     "nameEn": "30% chance to Stagger on Hit (T1)",
     "nameKo": "적중 시 30% 확률로 비틀거림 (T1)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4408,7 +4317,6 @@
     "name": "적중 시 27% 확률로 비틀거림 (T2)",
     "nameEn": "27% chance to Stagger on Hit (T2)",
     "nameKo": "적중 시 27% 확률로 비틀거림 (T2)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4431,7 +4339,6 @@
     "name": "적중 시 24% 확률로 비틀거림 (T3)",
     "nameEn": "24% chance to Stagger on Hit (T3)",
     "nameKo": "적중 시 24% 확률로 비틀거림 (T3)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4454,7 +4361,6 @@
     "name": "적중 시 22% 확률로 비틀거림 (T4)",
     "nameEn": "22% chance to Stagger on Hit (T4)",
     "nameKo": "적중 시 22% 확률로 비틀거림 (T4)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4477,7 +4383,6 @@
     "name": "적중 시 19% 확률로 비틀거림 (T5)",
     "nameEn": "19% chance to Stagger on Hit (T5)",
     "nameKo": "적중 시 19% 확률로 비틀거림 (T5)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4500,7 +4405,6 @@
     "name": "적중 시 16% 확률로 비틀거림 (T6)",
     "nameEn": "16% chance to Stagger on Hit (T6)",
     "nameKo": "적중 시 16% 확률로 비틀거림 (T6)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4523,7 +4427,6 @@
     "name": "적중 시 13% 확률로 비틀거림 (T7)",
     "nameEn": "13% chance to Stagger on Hit (T7)",
     "nameKo": "적중 시 13% 확률로 비틀거림 (T7)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4546,7 +4449,6 @@
     "name": "적중 시 11% 확률로 비틀거림 (T8)",
     "nameEn": "11% chance to Stagger on Hit (T8)",
     "nameKo": "적중 시 11% 확률로 비틀거림 (T8)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4569,7 +4471,6 @@
     "name": "적중 시 8% 확률로 비틀거림 (T9)",
     "nameEn": "8% chance to Stagger on Hit (T9)",
     "nameKo": "적중 시 8% 확률로 비틀거림 (T9)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",
@@ -4592,7 +4493,6 @@
     "name": "적중 시 5% 확률로 비틀거림 (T10)",
     "nameEn": "5% chance to Stagger on Hit (T10)",
     "nameKo": "적중 시 5% 확률로 비틀거림 (T10)",
-    "noKeyword": true,
     "kid": {
       "type": "None",
       "strings": "NONE",

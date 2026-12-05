@@ -82,12 +82,6 @@ namespace CalamityAffixes
 			a_out.label = a_out.displayName;
 		}
 
-		// Itemization phase 3d: tiered mod entries have no KYWD record.
-		if (a_affix.value("noKeyword", false)) {
-			a_out.keyword = nullptr;
-			return true;
-		}
-
 		a_out.keyword = PluginEditorIds::Lookup<RE::BGSKeyword>(a_out.keywordEditorId);
 		if (!a_out.keyword) {
 			SKSE::log::warn(

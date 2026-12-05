@@ -2,7 +2,7 @@
   "$schema": "./affixes.schema.json",
   "version": 1,
   "modKey": "CalamityAffixes.esp",
-  "eslFlag": true,
+  "eslFlag": false,
   "loot": {
     "chancePercent": 50.0,
     "runewordFragmentChancePercent": 8.0,
