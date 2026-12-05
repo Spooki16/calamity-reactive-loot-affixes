@@ -63509,6 +63509,30 @@
             }
           ]
         }
+      },
+      {
+        "miscItem": {
+          "editorId": "CAFF_Misc_OrbTransmutation",
+          "name": "Orb of Transmutation",
+          "modelPath": "Clutter\\SoulGem\\SoulGemPiece01.nif"
+        },
+        "type": "MiscItem"
+      },
+      {
+        "miscItem": {
+          "editorId": "CAFF_Misc_OrbRegal",
+          "name": "Regal Orb",
+          "modelPath": "Clutter\\SoulGem\\SoulGemPiece03.nif"
+        },
+        "type": "MiscItem"
+      },
+      {
+        "miscItem": {
+          "editorId": "CAFF_Misc_OrbExalted",
+          "name": "Exalted Orb",
+          "modelPath": "Clutter\\SoulGem\\SoulGemPiece04.nif"
+        },
+        "type": "MiscItem"
       }
     ]
   }
