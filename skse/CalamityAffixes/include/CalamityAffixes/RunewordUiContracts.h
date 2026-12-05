@@ -16,7 +16,7 @@ namespace CalamityAffixes
 		bool selected{ false };
 		// Itemization phase 3b: the list shows every carried item, not only
 		// worn ones. A stack row stands for identical plain copies with no
-		// extra data; it is listed but cannot be selected yet.
+		// extra data; picking it splits one copy off as its own instance.
 		bool equipped{ false };
 		bool stack{ false };
 		std::uint32_t count{ 1 };

@@ -75,20 +75,17 @@ function resolveInventoryListViewModel() {
 }
 
 // Phase 3b: the list holds everything carried. Worn gear carries an
-// "Equipped" tag; a stack of plain copies shows its count and cannot be
-// picked until one copy has its own data (equipping one does that).
+// "Equipped" tag; a stack of plain copies shows its count, and picking it
+// splits one copy off to work on.
 function resolveBaseListItemView(item, name) {
   const equipped = Boolean(item?.equipped);
   const stack = Boolean(item?.stack);
   const count = Number.isFinite(Number(item?.count)) ? Math.max(1, Math.floor(Number(item.count))) : 1;
-  if (stack) {
-    const reason = t(
-      "Identical plain copies. Equip one to work on it.",
-      "똑같은 일반 사본입니다. 하나를 착용하면 작업할 수 있습니다."
-    );
+  if (stack && count > 1) {
+    const reason = t("Picking this takes one copy from the stack.", "선택하면 묶음에서 하나를 떼어 냅니다.");
     const tag = `\u00d7${count}`;
     return {
-      selectable: false,
+      selectable: true,
       stateClass: "wbBaseStack",
       tag,
       label: `${name} ${tag}`,

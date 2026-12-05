@@ -1237,8 +1237,8 @@
   opacity: 1;
 }
 
-/* Phase 3b: carried-item list. Worn gear gets a gold edge and tag; plain
-   stacks are dimmed and cannot be picked. */
+/* Phase 3b: carried-item list. Worn gear gets a gold edge and tag; a
+   stack shows its count. */
 .wbBaseList .wbBaseItemName {
   display: block;
 }
@@ -1261,15 +1261,6 @@
   color: rgba(var(--accent-rgb), 0.95);
 }
 
-.wbBaseList .cpListItem.wbBaseStack {
-  opacity: 0.55;
-  cursor: default;
-}
-
-.wbBaseList .cpListItem.wbBaseStack:hover {
-  border-color: rgba(var(--text-rgb), 0.2);
-  background: rgba(var(--text-rgb), 0.05);
-}
 
 .wbChooserOverlay #runewordBaseListHint {
   display: block;

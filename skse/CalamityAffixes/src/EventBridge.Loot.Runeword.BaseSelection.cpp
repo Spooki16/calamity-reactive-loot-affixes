@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <optional>
 #include <string>
 #include <utility>
@@ -79,6 +80,31 @@ namespace CalamityAffixes
 		[[nodiscard]] std::int32_t ListCount(const RE::ExtraDataList* a_xList)
 		{
 			return a_xList ? std::max<std::int32_t>(a_xList->GetCount(), 1) : 0;
+		}
+
+		// CommonLibSSE-NG declares ExtraDataList() but does not define it, and
+		// on 1.6.629+ the list starts with a vtable pointer. Build an empty
+		// list on the game heap the way the game lays it out: zeroed, the
+		// vtable copied from a live list, and a presence bitfield.
+		RE::ExtraDataList* CreateEmptyExtraDataList(const RE::ExtraDataList& a_liveTemplate)
+		{
+			const bool virtualList =
+				REL::Module::get().version().compare(SKSE::RUNTIME_SSE_1_6_629) != std::strong_ordering::less;
+			const std::size_t size = virtualList ? 0x20u : 0x18u;
+			void* raw = RE::calloc(1, size);
+			if (!raw) {
+				return nullptr;
+			}
+			if (virtualList) {
+				std::memcpy(raw, &a_liveTemplate, sizeof(void*));
+			}
+			auto* presence = RE::calloc<RE::BaseExtraList::PresenceBitfield>(1);
+			if (!presence) {
+				RE::free(raw);
+				return nullptr;
+			}
+			reinterpret_cast<RE::BaseExtraList*>(raw)->GetPresence() = presence;
+			return static_cast<RE::ExtraDataList*>(raw);
 		}
 
 		RE::ExtraUniqueID* EnsureUniqueId(RE::ExtraDataList* a_xList, RE::PlayerCharacter* a_player, RE::InventoryChanges* a_changes)
@@ -171,6 +197,53 @@ namespace CalamityAffixes
 		return out;
 	}
 
+	std::optional<std::uint64_t> EventBridge::SplitCarriedStackInstance(RE::FormID a_objectFormID)
+	{
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* changes = player ? player->GetInventoryChanges() : nullptr;
+		if (!changes || !changes->entryList) {
+			return std::nullopt;
+		}
+
+		const auto totals = player->GetInventoryCounts();
+		for (auto* entry : *changes->entryList) {
+			if (!entry || !entry->object || entry->object->GetFormID() != a_objectFormID) {
+				continue;
+			}
+			if (!IsCraftingBaseEligible(entry->object)) {
+				return std::nullopt;
+			}
+
+			std::int32_t total = entry->countDelta;
+			if (const auto it = totals.find(entry->object); it != totals.end()) {
+				total = it->second;
+			}
+			std::int32_t inLists = 0;
+			if (entry->extraLists) {
+				for (auto* xList : *entry->extraLists) {
+					inLists += ListCount(xList);
+				}
+			}
+			if (total - inLists <= 0) {
+				return std::nullopt;
+			}
+
+			// A new list holding only a unique ID takes one plain copy out of
+			// the stack; the entry's total count does not change.
+			auto* xList = CreateEmptyExtraDataList(player->extraList);
+			if (!xList) {
+				return std::nullopt;
+			}
+			auto* uid = EnsureUniqueId(xList, player, changes);
+			entry->AddExtraList(xList);
+			SKSE::log::info("CalamityAffixes: split one {:08X} off a plain stack as instance {:08X}:{}",
+				a_objectFormID, uid->baseID, uid->uniqueID);
+			return MakeInstanceKey(uid->baseID, uid->uniqueID);
+		}
+
+		return std::nullopt;
+	}
+
 	const EventBridge::RunewordRecipe* EventBridge::ResolveCompletedRunewordRecipe(const InstanceAffixSlots& a_slots) const
 	{
 		const auto cappedCount = std::min<std::uint8_t>(a_slots.count, static_cast<std::uint8_t>(kMaxAffixesPerItem));
@@ -215,10 +288,13 @@ namespace CalamityAffixes
 
 		SanitizeRunewordState();
 
-		// A stack row (unique ID 0) is shown but not selectable yet: plain
-		// copies have no extra data to hold an instance (see phase 4).
+		// A stack row (unique ID 0) names an object: split one copy off first.
 		if ((a_instanceKey & 0xFFFFu) == 0u) {
-			return false;
+			const auto split = SplitCarriedStackInstance(static_cast<RE::FormID>(a_instanceKey >> 16));
+			if (!split) {
+				return false;
+			}
+			a_instanceKey = *split;
 		}
 
 		RE::InventoryEntryData* entry = nullptr;
@@ -326,14 +402,10 @@ namespace CalamityAffixes
 			});
 		}
 
-		// Worn gear first, plain stacks (not selectable) last, then by name;
-		// the view keeps this order.
+		// Worn gear first, then by name; the view keeps this order.
 		std::stable_sort(entries.begin(), entries.end(), [](const RunewordBaseInventoryEntry& a, const RunewordBaseInventoryEntry& b) {
 			if (a.equipped != b.equipped) {
 				return a.equipped;
-			}
-			if (a.stack != b.stack) {
-				return b.stack;
 			}
 			return a.baseName < b.baseName;
 		});

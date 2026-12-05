@@ -9,7 +9,7 @@
 
 ### Itemization rework, phase 3b: carried-item list and passive weapon implicits
 
-- The panel's item chooser lists every weapon, armour piece and piece of jewellery you carry, not only worn gear. Worn items come first with a gold edge and an "Equipped" tag. Stacks of identical plain copies show their count and cannot be picked yet; equipping one copy makes it selectable.
+- The panel's item chooser lists every weapon, armour piece and piece of jewellery you carry, not only worn gear. Worn items come first with a gold edge and an "Equipped" tag. Stacks of identical plain copies show their count; picking one splits a single copy off the stack to work on.
 - New implicits: staves reduce spell cost for all five schools (5–15%), circlets reduce spell cost (3–8%), bows draw faster (5–15%). They scale with material and quality like the phase 3a implicits.
 - `gen_implicits.py` supports shared magic effects (one effect used by several implicits) and multi-effect spells. New records go after the phase 3a block, so no existing FormID moves.
 - Implicits show on unidentified items too.

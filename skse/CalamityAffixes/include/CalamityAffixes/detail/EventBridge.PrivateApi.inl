@@ -156,8 +156,10 @@
 		};
 		// Every eligible item the player carries. Single copies get a unique ID
 		// so they can be worked on; plain copies with no extra data are one
-		// read-only stack row keyed MakeInstanceKey(objectFormID, 0).
+		// stack row keyed MakeInstanceKey(objectFormID, 0).
 		[[nodiscard]] std::vector<CarriedBaseCandidate> CollectCarriedRunewordBaseCandidates(bool a_ensureUniqueId);
+		// Splits one plain copy off a stack row's object; returns its new key.
+		[[nodiscard]] std::optional<std::uint64_t> SplitCarriedStackInstance(RE::FormID a_objectFormID);
 		[[nodiscard]] bool ResolveSelectedRunewordBaseInstance(
 			std::uint64_t& a_outInstanceKey,
 			RE::InventoryEntryData*& a_outEntry,
