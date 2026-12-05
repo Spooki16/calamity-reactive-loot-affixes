@@ -212,7 +212,7 @@ namespace CalamityAffixes
 					return;
 				}
 				if (auto menu = ui->GetMenu<RE::ContainerMenu>()) {
-					if (auto* itemList = menu->GetItemList()) {
+					if (auto* itemList = menu->GetRuntimeData().itemList) {
 						itemList->Update();
 					}
 				}
