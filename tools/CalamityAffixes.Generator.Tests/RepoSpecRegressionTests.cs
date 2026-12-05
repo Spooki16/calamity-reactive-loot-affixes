@@ -1725,13 +1725,16 @@ public sealed class RepoSpecRegressionTests
     }
 
     // Itemization phase 3a appends generated implicit records (editor IDs
-    // containing "_IMPLICIT_") after every pinned record. They must form one
-    // contiguous block at the very end, starting at the old NextFormID; the
-    // stable allocation before them is what the pins above check.
+    // containing "_IMPLICIT_") after every pinned record, and phase 3d appends
+    // tiered mod records (CAFF_MGEF_MOD_*, CAFF_SPEL_MOD_*) after those. They
+    // must form one contiguous block at the very end, starting at the old
+    // NextFormID; the stable allocation before them is what the pins check.
     private static AllocationRecord[] StableAllocation(AllocationRecord[] allocation)
     {
         static bool IsImplicit(AllocationRecord record) =>
-            record.EditorId.Contains("_IMPLICIT_", StringComparison.Ordinal);
+            record.EditorId.Contains("_IMPLICIT_", StringComparison.Ordinal) ||
+            record.EditorId.StartsWith("CAFF_MGEF_MOD_", StringComparison.Ordinal) ||
+            record.EditorId.StartsWith("CAFF_SPEL_MOD_", StringComparison.Ordinal);
 
         var tail = Enumerable.Reverse(allocation).TakeWhile(IsImplicit).Count();
         Assert.Equal(tail, allocation.Count(IsImplicit));
