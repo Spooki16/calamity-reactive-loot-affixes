@@ -111,9 +111,8 @@ namespace CalamityAffixes
 		return nullptr;
 	}
 
-	// Which implicit an item gets. Swords, axes, maces, greatswords,
-	// warhammers and crossbows get theirs in phase 3c (they need the on-hit
-	// engine, not an actor value).
+	// Which implicit an item gets. Weapon implicits marked onHit (phase 3c)
+	// are applied in the damage hook (ImplicitHitPolicy.h), not as a spell.
 	// Rings and amulets pick one of three by FormID so a given base is stable.
 	[[nodiscard]] constexpr ImplicitKey ImplicitKeyFor(const ItemClassification& a_class, std::uint32_t a_formId) noexcept
 	{
@@ -126,6 +125,20 @@ namespace CalamityAffixes
 				return ImplicitKey::k_staff_spell_cost;
 			case WeaponKind::kBow:
 				return ImplicitKey::k_bow_draw_speed;
+			case WeaponKind::kSword:
+				return ImplicitKey::k_sword_power_damage;
+			case WeaponKind::kWarAxe:
+				return ImplicitKey::k_war_axe_bleed;
+			case WeaponKind::kMace:
+				return ImplicitKey::k_mace_armor_pen;
+			case WeaponKind::kGreatsword:
+				return ImplicitKey::k_greatsword_power_stamina;
+			case WeaponKind::kBattleaxe:
+				return ImplicitKey::k_battleaxe_bleed;
+			case WeaponKind::kWarhammer:
+				return ImplicitKey::k_warhammer_stagger;
+			case WeaponKind::kCrossbow:
+				return ImplicitKey::k_crossbow_armor_pen;
 			default:
 				return ImplicitKey::kNone;
 			}

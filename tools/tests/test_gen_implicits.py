@@ -30,11 +30,27 @@ class GenImplicitsTests(unittest.TestCase):
         source = json.loads(gen_implicits.SOURCE.read_text(encoding="utf-8"))
         ids = {entry["id"] for entry in gen_implicits.build_module(source)}
         for implicit in source["implicits"]:
+            if implicit.get("onHit"):
+                continue
             for rung in range(source["materialRungs"]):
                 base = gen_implicits.rung_value(implicit["low"], implicit["high"], rung, source["materialRungs"])
                 for quality in source["qualitySteps"]:
                     value = gen_implicits.apply_quality(base, quality)
                     self.assertIn(gen_implicits.affix_id(implicit["key"], value), ids)
+
+    def test_on_hit_implicits_get_no_entries_and_one_shared_bleed(self) -> None:
+        source = json.loads(gen_implicits.SOURCE.read_text(encoding="utf-8"))
+        on_hit = [implicit["key"] for implicit in source["implicits"] if implicit.get("onHit")]
+        self.assertTrue(on_hit)
+        ids = {entry["id"] for entry in gen_implicits.build_module(source)}
+        for key in on_hit:
+            self.assertFalse(any(i.startswith(f"internal_implicit_{key}_") for i in ids), key)
+        appended = gen_implicits.build_appended(source)
+        bleed = [r for r in appended if r["type"] == "Spell" and r["spell"]["editorId"] == "CAFF_SPEL_IMPLICIT_ONHIT_BLEED"]
+        self.assertEqual(len(bleed), 1)
+        self.assertEqual(bleed[0]["spell"]["delivery"], "TargetActor")
+        header = gen_implicits.build_header(source)
+        self.assertIn('kImplicitOnHitSpell_BLEED = "CAFF_SPEL_IMPLICIT_ONHIT_BLEED"', header)
 
     def test_entries_stay_out_of_loot(self) -> None:
         source = json.loads(gen_implicits.SOURCE.read_text(encoding="utf-8"))

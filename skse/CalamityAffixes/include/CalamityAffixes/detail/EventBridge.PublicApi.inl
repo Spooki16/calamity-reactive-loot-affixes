@@ -150,6 +150,18 @@
 			const RE::HitData* a_hitData,
 			bool a_allowResync = true);
 
+		// Phase 3c on-hit implicits. Evaluate runs in the damage hook; Apply
+		// runs the stagger and stamina refund later on the main thread.
+		[[nodiscard]] ImplicitHitEffects EvaluateImplicitHit(
+			RE::Actor* a_attacker,
+			const RE::HitData* a_hitData,
+			float a_damage);
+		void ApplyImplicitHitSideEffects(
+			RE::Actor* a_attacker,
+			RE::Actor* a_target,
+			bool a_stagger,
+			float a_staminaRefund);
+
 		[[nodiscard]] float GetCritDamageMultiplier(
 			RE::Actor* a_attacker,
 			const RE::HitData* a_hitData) const;

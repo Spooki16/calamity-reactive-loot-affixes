@@ -23,6 +23,7 @@
 #include <SKSE/Events.h>
 #include <SKSE/SKSE.h>
 
+#include "CalamityAffixes/ImplicitTable.generated.h"
 #include "CalamityAffixes/ItemSubtypePolicy.h"
 #include "CalamityAffixes/AffixCraftingPolicy.h"
 #include "CalamityAffixes/TrapCellPolicy.h"
@@ -81,6 +82,17 @@ namespace CalamityAffixes
 		};
 
 		static constexpr std::size_t kMaxConversionsPerHit = 3;
+
+		// Itemization phase 3c: what the hitting weapon's implicit adds to a hit.
+		struct ImplicitHitEffects
+		{
+			float damageMult{ 1.0f };
+			float damageAdd{ 0.0f };
+			RE::FormID bleedSpellFormID{ 0u };
+			float bleedPerSecond{ 0.0f };
+			bool stagger{ false };
+			float staminaRefund{ 0.0f };
+		};
 		struct ConversionResults
 		{
 			std::array<ConversionResult, kMaxConversionsPerHit> entries{};
@@ -184,6 +196,18 @@ namespace CalamityAffixes
 		// Mirrors !activeLowHealthTriggerAffixIndices.empty() for the damage
 		// hook, which must not read the index cache without _stateMutex.
 		std::atomic_bool _lowHealthAffixesActiveHint{ false };
+		// Phase 3c: on-hit implicits of the worn weapons, [0] right hand,
+		// [1] left hand. Written by RebuildActiveCounts, read by the damage
+		// hook; both under _stateMutex.
+		struct WornWeaponImplicit
+		{
+			RE::FormID weaponFormID{ 0u };
+			ImplicitKey key{ ImplicitKey::kNone };
+			std::int32_t value{ 0 };
+		};
+		std::array<WornWeaponImplicit, 2> _wornWeaponImplicits{};
+		std::chrono::steady_clock::time_point _lastImplicitStaminaRefund{};
+		RE::SpellItem* _implicitBleedSpell{ nullptr };
 		static std::mt19937::result_type MakeRngSeed() noexcept
 		{
 			auto rd = std::random_device{}();

@@ -503,6 +503,17 @@ namespace CalamityAffixes::Hooks::detail
 		if (!std::isfinite(result.adjustedDamage)) {
 			result.adjustedDamage = std::abs(a_damage);
 		}
+
+		// Itemization phase 3c: the hitting weapon's on-hit implicit.
+		const auto implicitHit = a_bridge->EvaluateImplicitHit(a_attacker, a_preHitData, result.adjustedDamage);
+		{
+			const float boosted = result.adjustedDamage * implicitHit.damageMult + implicitHit.damageAdd;
+			if (std::isfinite(boosted) && boosted >= 0.0f) {
+				result.adjustedDamage = boosted;
+			}
+		}
+		result.implicitStagger = implicitHit.stagger;
+		result.implicitStaminaRefund = implicitHit.staminaRefund;
 		result.originalDamage = result.adjustedDamage;
 
 		// Convert the crit-boosted physical part too: the affix converts X% of
@@ -522,6 +533,15 @@ namespace CalamityAffixes::Hooks::detail
 				dc.noHitEffectArt = cr.noHitEffectArt;
 				dc.magnitudeOverride = cr.convertedDamage;
 			}
+		}
+
+		if (implicitHit.bleedSpellFormID != 0u && implicitHit.bleedPerSecond > 0.0f &&
+			a_attacker && a_target && result.conversionCount < result.conversions.size()) {
+			auto& dc = result.conversions[result.conversionCount++];
+			dc.spellFormID = implicitHit.bleedSpellFormID;
+			dc.effectiveness = 1.0f;
+			dc.noHitEffectArt = false;
+			dc.magnitudeOverride = implicitHit.bleedPerSecond;
 		}
 
 		return result;
@@ -547,7 +567,9 @@ namespace CalamityAffixes::Hooks::detail
 			const auto conversionCount = a_adjustment.conversionCount;
 			const float adjustedDamage = a_adjustment.adjustedDamage;
 			const float originalDamage = a_adjustment.originalDamage;
-			tasks->AddTask([targetFormID, attackerFormID, runtimeGeneration, adjustedDamage, originalDamage, deferredConversions, conversionCount, a_now, capturedHitData]() {
+			const bool implicitStagger = a_adjustment.implicitStagger;
+			const float implicitStaminaRefund = a_adjustment.implicitStaminaRefund;
+			tasks->AddTask([targetFormID, attackerFormID, runtimeGeneration, adjustedDamage, originalDamage, deferredConversions, conversionCount, a_now, capturedHitData, implicitStagger, implicitStaminaRefund]() {
 				if (s_runtimeGeneration.load(std::memory_order_acquire) != runtimeGeneration) {
 					return;
 				}
@@ -555,6 +577,11 @@ namespace CalamityAffixes::Hooks::detail
 				auto* attacker = attackerFormID != 0u ?
 					                 RE::TESForm::LookupByID<RE::Actor>(attackerFormID) :
 					                 nullptr;
+				if (implicitStagger || implicitStaminaRefund > 0.0f) {
+					if (auto* bridge = CalamityAffixes::EventBridge::GetSingleton()) {
+						bridge->ApplyImplicitHitSideEffects(attacker, target, implicitStagger, implicitStaminaRefund);
+					}
+				}
 				const RE::HitData* hitDataPtr = capturedHitData->has_value() ? &capturedHitData->value() : nullptr;
 				ExecutePostHealthDamageActions(
 					target,
@@ -567,6 +594,13 @@ namespace CalamityAffixes::Hooks::detail
 					hitDataPtr);
 			});
 			return;
+		}
+
+		if (a_adjustment.implicitStagger || a_adjustment.implicitStaminaRefund > 0.0f) {
+			if (auto* bridge = CalamityAffixes::EventBridge::GetSingleton()) {
+				bridge->ApplyImplicitHitSideEffects(
+					a_attacker, a_target, a_adjustment.implicitStagger, a_adjustment.implicitStaminaRefund);
+			}
 		}
 
 		ExecutePostHealthDamageActions(

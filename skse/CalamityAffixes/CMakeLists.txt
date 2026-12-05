@@ -130,6 +130,7 @@ find_package(nlohmann_json CONFIG REQUIRED)
 	    src/EventBridge.Actions.EchoStrike.cpp
 	    src/EventBridge.Actions.Status.cpp
 	    src/EventBridge.BowDrawSpeed.cpp
+	    src/EventBridge.ImplicitHit.cpp
 	    src/EventBridge.Traps.cpp
 	    src/EventBridge.Serialization.Save.cpp
 	    src/EventBridge.Serialization.Load.cpp
@@ -261,6 +262,7 @@ if (BUILD_TESTING)
             tests/test_item_rarity.cpp
             tests/test_item_classification.cpp
             tests/test_implicit_policy.cpp
+            tests/test_implicit_hit_policy.cpp
             tests/test_item_subtype_policy.cpp
             tests/test_effective_loot_weight.cpp
             tests/test_pointer_safety.cpp

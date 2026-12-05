@@ -22,9 +22,12 @@ namespace CalamityAffixes::Hooks::detail
 	{
 		float adjustedDamage{ 0.0f };
 		float originalDamage{ 0.0f };
-		static constexpr std::size_t kMaxConversions = CalamityAffixes::EventBridge::kMaxConversionsPerHit;
+		// One extra slot for the phase 3c bleed implicit.
+		static constexpr std::size_t kMaxConversions = CalamityAffixes::EventBridge::kMaxConversionsPerHit + 1u;
 		std::array<DeferredConversionCast, kMaxConversions> conversions{};
 		std::size_t conversionCount{ 0 };
+		bool implicitStagger{ false };
+		float implicitStaminaRefund{ 0.0f };
 	};
 
 	[[nodiscard]] bool IsInProcDispatchGuard() noexcept;

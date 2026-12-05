@@ -30,6 +30,13 @@ namespace CalamityAffixes
 		k_staff_spell_cost,
 		k_circlet_spell_cost,
 		k_bow_draw_speed,
+		k_sword_power_damage,
+		k_war_axe_bleed,
+		k_mace_armor_pen,
+		k_greatsword_power_stamina,
+		k_battleaxe_bleed,
+		k_warhammer_stagger,
+		k_crossbow_armor_pen,
 	};
 
 	struct ImplicitDefinition
@@ -40,29 +47,39 @@ namespace CalamityAffixes
 		std::int32_t high;
 		std::string_view textEn;
 		std::string_view textKo;
+		bool onHit;
 	};
 
 	inline constexpr std::uint8_t kImplicitMaterialRungs = 8u;
 	inline constexpr std::array<std::uint8_t, 7> kImplicitQualitySteps{ 0u, 4u, 8u, 12u, 16u, 18u, 20u };
 
-	inline constexpr std::array<ImplicitDefinition, 18> kImplicitDefinitions{
-		ImplicitDefinition{ ImplicitKey::k_dagger_crit, "dagger_crit", 5, 15, "+{v}% Critical Chance", "치명타 확률 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_heavy_body, "heavy_body", 10, 60, "+{v} Armor Rating", "방어도 +{v}" },
-		ImplicitDefinition{ ImplicitKey::k_light_body, "light_body", 10, 30, "+{v}% Stamina Regeneration", "스태미나 재생 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_clothes_body, "clothes_body", 10, 40, "+{v} Magicka", "매지카 +{v}" },
-		ImplicitDefinition{ ImplicitKey::k_robes_body, "robes_body", 10, 40, "+{v}% Magicka Regeneration", "매지카 재생 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_helmet, "helmet", 3, 10, "+{v}% Magic Resistance", "마법 저항 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_gauntlets, "gauntlets", 3, 10, "+{v}% One-Handed Damage", "한손 무기 피해 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_boots, "boots", 2, 6, "+{v}% Movement Speed", "이동 속도 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_shield, "shield", 5, 15, "+{v}% Block Effectiveness", "막기 효율 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_ring_fire, "ring_fire", 5, 15, "+{v}% Fire Resistance", "화염 저항 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_ring_frost, "ring_frost", 5, 15, "+{v}% Frost Resistance", "냉기 저항 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_ring_shock, "ring_shock", 5, 15, "+{v}% Shock Resistance", "전기 저항 +{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_amulet_health, "amulet_health", 10, 40, "+{v} Health", "체력 +{v}" },
-		ImplicitDefinition{ ImplicitKey::k_amulet_stamina, "amulet_stamina", 10, 40, "+{v} Stamina", "스태미나 +{v}" },
-		ImplicitDefinition{ ImplicitKey::k_amulet_magicka, "amulet_magicka", 10, 40, "+{v} Magicka", "매지카 +{v}" },
-		ImplicitDefinition{ ImplicitKey::k_staff_spell_cost, "staff_spell_cost", 5, 15, "-{v}% Spell Cost", "주문 비용 -{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_circlet_spell_cost, "circlet_spell_cost", 3, 8, "-{v}% Spell Cost", "주문 비용 -{v}%" },
-		ImplicitDefinition{ ImplicitKey::k_bow_draw_speed, "bow_draw_speed", 5, 15, "+{v}% Draw Speed", "활 당기기 속도 +{v}%" },
+	inline constexpr std::array<ImplicitDefinition, 25> kImplicitDefinitions{
+		ImplicitDefinition{ ImplicitKey::k_dagger_crit, "dagger_crit", 5, 15, "+{v}% Critical Chance", "치명타 확률 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_heavy_body, "heavy_body", 10, 60, "+{v} Armor Rating", "방어도 +{v}", false },
+		ImplicitDefinition{ ImplicitKey::k_light_body, "light_body", 10, 30, "+{v}% Stamina Regeneration", "스태미나 재생 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_clothes_body, "clothes_body", 10, 40, "+{v} Magicka", "매지카 +{v}", false },
+		ImplicitDefinition{ ImplicitKey::k_robes_body, "robes_body", 10, 40, "+{v}% Magicka Regeneration", "매지카 재생 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_helmet, "helmet", 3, 10, "+{v}% Magic Resistance", "마법 저항 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_gauntlets, "gauntlets", 3, 10, "+{v}% One-Handed Damage", "한손 무기 피해 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_boots, "boots", 2, 6, "+{v}% Movement Speed", "이동 속도 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_shield, "shield", 5, 15, "+{v}% Block Effectiveness", "막기 효율 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_ring_fire, "ring_fire", 5, 15, "+{v}% Fire Resistance", "화염 저항 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_ring_frost, "ring_frost", 5, 15, "+{v}% Frost Resistance", "냉기 저항 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_ring_shock, "ring_shock", 5, 15, "+{v}% Shock Resistance", "전기 저항 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_amulet_health, "amulet_health", 10, 40, "+{v} Health", "체력 +{v}", false },
+		ImplicitDefinition{ ImplicitKey::k_amulet_stamina, "amulet_stamina", 10, 40, "+{v} Stamina", "스태미나 +{v}", false },
+		ImplicitDefinition{ ImplicitKey::k_amulet_magicka, "amulet_magicka", 10, 40, "+{v} Magicka", "매지카 +{v}", false },
+		ImplicitDefinition{ ImplicitKey::k_staff_spell_cost, "staff_spell_cost", 5, 15, "-{v}% Spell Cost", "주문 비용 -{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_circlet_spell_cost, "circlet_spell_cost", 3, 8, "-{v}% Spell Cost", "주문 비용 -{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_bow_draw_speed, "bow_draw_speed", 5, 15, "+{v}% Draw Speed", "활 당기기 속도 +{v}%", false },
+		ImplicitDefinition{ ImplicitKey::k_sword_power_damage, "sword_power_damage", 10, 25, "+{v}% Power Attack Damage", "강공격 피해 +{v}%", true },
+		ImplicitDefinition{ ImplicitKey::k_war_axe_bleed, "war_axe_bleed", 5, 15, "{v}% Chance to Bleed on Hit", "적중 시 {v}% 확률로 출혈", true },
+		ImplicitDefinition{ ImplicitKey::k_mace_armor_pen, "mace_armor_pen", 10, 25, "Hits ignore {v}% of Armor", "적중 시 방어도 {v}% 무시", true },
+		ImplicitDefinition{ ImplicitKey::k_greatsword_power_stamina, "greatsword_power_stamina", 10, 25, "Power attacks that hit refund {v}% of their Stamina", "강공격 적중 시 스태미나 {v}% 환급", true },
+		ImplicitDefinition{ ImplicitKey::k_battleaxe_bleed, "battleaxe_bleed", 8, 20, "{v}% Chance to Bleed on Hit", "적중 시 {v}% 확률로 출혈", true },
+		ImplicitDefinition{ ImplicitKey::k_warhammer_stagger, "warhammer_stagger", 10, 30, "{v}% Chance to Stagger on Power Attack", "강공격 시 {v}% 확률로 비틀거림", true },
+		ImplicitDefinition{ ImplicitKey::k_crossbow_armor_pen, "crossbow_armor_pen", 15, 35, "Hits ignore {v}% of Armor", "적중 시 방어도 {v}% 무시", true },
 	};
+
+	inline constexpr std::string_view kImplicitOnHitSpell_BLEED = "CAFF_SPEL_IMPLICIT_ONHIT_BLEED";
 }

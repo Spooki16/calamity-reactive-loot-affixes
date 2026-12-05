@@ -168,6 +168,64 @@
       "high": 15,
       "textEn": "+{v}% Draw Speed",
       "textKo": "활 당기기 속도 +{v}%"
+    },
+    {
+      "key": "sword_power_damage",
+      "onHit": true,
+      "low": 10,
+      "high": 25,
+      "textEn": "+{v}% Power Attack Damage",
+      "textKo": "강공격 피해 +{v}%"
+    },
+    {
+      "key": "war_axe_bleed",
+      "onHit": true,
+      "low": 5,
+      "high": 15,
+      "textEn": "{v}% Chance to Bleed on Hit",
+      "textKo": "적중 시 {v}% 확률로 출혈",
+      "onHitSpell": "BLEED"
+    },
+    {
+      "key": "mace_armor_pen",
+      "onHit": true,
+      "low": 10,
+      "high": 25,
+      "textEn": "Hits ignore {v}% of Armor",
+      "textKo": "적중 시 방어도 {v}% 무시"
+    },
+    {
+      "key": "greatsword_power_stamina",
+      "onHit": true,
+      "low": 10,
+      "high": 25,
+      "textEn": "Power attacks that hit refund {v}% of their Stamina",
+      "textKo": "강공격 적중 시 스태미나 {v}% 환급"
+    },
+    {
+      "key": "battleaxe_bleed",
+      "onHit": true,
+      "low": 8,
+      "high": 20,
+      "textEn": "{v}% Chance to Bleed on Hit",
+      "textKo": "적중 시 {v}% 확률로 출혈",
+      "onHitSpell": "BLEED"
+    },
+    {
+      "key": "warhammer_stagger",
+      "onHit": true,
+      "low": 10,
+      "high": 30,
+      "textEn": "{v}% Chance to Stagger on Power Attack",
+      "textKo": "강공격 시 {v}% 확률로 비틀거림"
+    },
+    {
+      "key": "crossbow_armor_pen",
+      "onHit": true,
+      "low": 15,
+      "high": 35,
+      "textEn": "Hits ignore {v}% of Armor",
+      "textKo": "적중 시 방어도 {v}% 무시"
     }
   ],
   "sharedMagicEffects": [
@@ -207,6 +265,17 @@
       "archetype": "Script",
       "nameEn": "Bow Draw Speed",
       "nameKo": "활 당기기 속도"
+    }
+  ],
+  "onHitRecords": [
+    {
+      "key": "BLEED",
+      "nameEn": "Bleed",
+      "nameKo": "출혈",
+      "actorValue": "Health",
+      "magicSkill": "Destruction",
+      "magnitude": 1,
+      "duration": 5
     }
   ]
 }

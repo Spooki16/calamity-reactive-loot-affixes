@@ -11,6 +11,11 @@ The records go in an appendedRecords module, not in the affix entries, so the
 generator allocates them after every existing record: Calamity's FormIDs are
 an append-only contract (RepoSpecRegressionTests, plugin_editor_id_tests).
 
+Phase 3c adds on-hit implicits ("onHit": true): the plugin applies them in its
+damage hook, so they need no affix entry and no per-value records. An on-hit
+implicit may name an "onHitSpell" from "onHitRecords" (the bleed); that shared
+MGEF and SPEL are emitted once, just before the first implicit that uses them.
+
 Outputs:
   affixes/modules/keywords.affixes.implicits.json   (the affix entries, no records)
   affixes/modules/keywords.appended.implicits.json  (their KYWD, MGEF and SPEL, append-only)
@@ -63,6 +68,8 @@ def build_module(source: dict) -> list[dict]:
     quality_steps = source["qualitySteps"]
     out: list[dict] = []
     for entry in source["implicits"]:
+        if entry.get("onHit"):
+            continue
         key = entry["key"]
         upper = key.upper()
         for value in implicit_values(entry, rungs, quality_steps):
@@ -100,6 +107,45 @@ def shared_mgef_id(key: str) -> str:
     return f"CAFF_MGEF_IMPLICIT_SHARED_{key}"
 
 
+def on_hit_mgef_id(key: str) -> str:
+    return f"CAFF_MGEF_IMPLICIT_ONHIT_{key}"
+
+
+def on_hit_spell_id(key: str) -> str:
+    return f"CAFF_SPEL_IMPLICIT_ONHIT_{key}"
+
+
+def build_on_hit_records(record: dict) -> list[dict]:
+    name = f"Calamity Implicit: {record['nameEn']} / {record['nameKo']}"
+    return [
+        {
+            "type": "MagicEffect",
+            "magicEffect": {
+                "editorId": on_hit_mgef_id(record["key"]),
+                "name": name,
+                "actorValue": record["actorValue"],
+                "hostile": True,
+                "recover": False,
+                "magicSkill": record["magicSkill"],
+            },
+        },
+        {
+            "type": "Spell",
+            "spell": {
+                "editorId": on_hit_spell_id(record["key"]),
+                "name": name,
+                "delivery": "TargetActor",
+                "effect": {
+                    "magicEffectEditorId": on_hit_mgef_id(record["key"]),
+                    "magnitude": record["magnitude"],
+                    "duration": record["duration"],
+                    "area": 0,
+                },
+            },
+        },
+    ]
+
+
 def build_appended(source: dict) -> list[dict]:
     """KYWD, MGEF and SPEL for each implicit entry, in a stable order.
 
@@ -111,8 +157,16 @@ def build_appended(source: dict) -> list[dict]:
     quality_steps = source["qualitySteps"]
     shared = {effect["key"]: effect for effect in source.get("sharedMagicEffects", [])}
     emitted_shared: set[str] = set()
+    on_hit_records = {record["key"]: record for record in source.get("onHitRecords", [])}
+    emitted_on_hit: set[str] = set()
     out: list[dict] = []
     for entry in source["implicits"]:
+        if entry.get("onHit"):
+            spell_key = entry.get("onHitSpell")
+            if spell_key and spell_key not in emitted_on_hit:
+                out.extend(build_on_hit_records(on_hit_records[spell_key]))
+                emitted_on_hit.add(spell_key)
+            continue
         upper = entry["key"].upper()
         shared_keys = entry.get("sharedEffects")
         if shared_keys:
@@ -218,6 +272,7 @@ def build_header(source: dict) -> str:
         "\t\tstd::int32_t high;",
         "\t\tstd::string_view textEn;",
         "\t\tstd::string_view textKo;",
+        "\t\tbool onHit;",
         "\t};",
         "",
         f"\tinline constexpr std::uint8_t kImplicitMaterialRungs = {rungs}u;",
@@ -231,9 +286,16 @@ def build_header(source: dict) -> str:
         lines.append(
             "\t\tImplicitDefinition{ "
             f"ImplicitKey::k_{entry['key']}, {cpp_string(entry['key'])}, {entry['low']}, {entry['high']}, "
-            f"{cpp_string(entry['textEn'])}, {cpp_string(entry['textKo'])} }},"
+            f"{cpp_string(entry['textEn'])}, {cpp_string(entry['textKo'])}, "
+            f"{'true' if entry.get('onHit') else 'false'} }},"
         )
-    lines += ["\t};", "}", ""]
+    lines.append("\t};")
+    for record in source.get("onHitRecords", []):
+        lines += [
+            "",
+            f"\tinline constexpr std::string_view kImplicitOnHitSpell_{record['key']} = {cpp_string(on_hit_spell_id(record['key']))};",
+        ]
+    lines += ["}", ""]
     return "\n".join(lines)
 
 

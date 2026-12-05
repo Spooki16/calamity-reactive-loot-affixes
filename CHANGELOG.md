@@ -7,13 +7,22 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3c: on-hit weapon implicits
+
+- Swords: +10–25% power attack damage.
+- War axes (5–15%) and battleaxes (8–20%): chance on hit to bleed, dealing 30% of the hit's damage over 5 seconds.
+- Maces (10–25%) and crossbows (15–35%): hits ignore part of the target's armour. The bonus is that share of the damage the armour stopped on this hit.
+- Greatswords: power attacks that hit refund 10–25% of their stamina cost (vanilla cost formula from the game settings; once per swing).
+- Warhammers: 10–30% chance for a power attack to stagger the target.
+- These apply only for the weapon that hit, are evaluated in the damage hook (`ImplicitHitPolicy.h`, `EventBridge.ImplicitHit.cpp`), and need no per-value records; the bleed adds one shared spell after the phase 3b records.
+- The bleed uses a spare conversion slot, so it never displaces an affix conversion.
+
 ### Itemization rework, phase 3b: carried-item list and passive weapon implicits
 
 - The panel's item chooser lists every weapon, armour piece and piece of jewellery you carry, not only worn gear. Worn items come first with a gold edge and an "Equipped" tag. Stacks of identical plain copies show their count; picking one splits a single copy off the stack to work on.
 - New implicits: staves reduce spell cost for all five schools (5–15%), circlets reduce spell cost (3–8%), bows draw faster (5–15%). They scale with material and quality like the phase 3a implicits.
 - `gen_implicits.py` supports shared magic effects (one effect used by several implicits) and multi-effect spells. New records go after the phase 3a block, so no existing FormID moves.
 - Implicits show on unidentified items too.
-- The on-hit weapon implicits (swords, axes, maces, greatswords, warhammers, crossbows) move to phase 3c.
 
 ### Itemization rework, phase 3a: implicits
 

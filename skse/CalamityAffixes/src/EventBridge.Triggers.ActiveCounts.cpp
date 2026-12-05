@@ -124,6 +124,20 @@ namespace CalamityAffixes
 		if (!implicit) {
 			return;
 		}
+		if (implicit->definition->onHit) {
+			// Phase 3c: on-hit implicits have no spell; the damage hook looks
+			// them up by the weapon that hit.
+			if (a_entry->object->As<RE::TESObjectWEAP>()) {
+				const std::size_t hand = a_xList->HasType<RE::ExtraWornLeft>() ? 1u : 0u;
+				const std::scoped_lock lock(_stateMutex);
+				_wornWeaponImplicits[hand] = WornWeaponImplicit{
+					.weaponFormID = a_entry->object->GetFormID(),
+					.key = implicit->definition->key,
+					.value = implicit->value,
+				};
+			}
+			return;
+		}
 		const auto id = ImplicitAffixId(*implicit);
 		const auto it = _affixRuntimeState.affixRegistry.affixIndexById.find(id);
 		if (it == _affixRuntimeState.affixRegistry.affixIndexById.end() || it->second >= _affixRuntimeState.affixes.size()) {
@@ -423,6 +437,10 @@ namespace CalamityAffixes
 
 		ResetActiveCountsStateForRebuild();
 		std::unordered_set<RE::SpellItem*> desiredPassives;
+		{
+			const std::scoped_lock lock(_stateMutex);
+			_wornWeaponImplicits = {};
+		}
 
 		auto* player = RE::PlayerCharacter::GetSingleton();
 		if (!player) {
