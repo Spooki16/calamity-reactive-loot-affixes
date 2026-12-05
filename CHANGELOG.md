@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3d: tiered mods for weapons and body armour
+
+- `tools/mods.source.json` + `tools/gen_mods.py`: each mod has 10 tiers (T1 best), values interpolated from T10 to T1. Each tier is an internal affix entry `mod_<key>_t<n>` (never in loot); stat mods carry an ability, the rest are applied by the plugin. Records are appended after the implicits.
+- Body armour: prefixes maximum Health, Magicka, Stamina (5–50), Health regeneration (0.5–5/s), Armor (5–65); suffixes fire, frost and shock resistance (2–30%), reduced shout cooldown (2–20%), reduced sprinting stamina cost (3–30%).
+- Weapons (all but staves): prefixes added physical damage (1–12), added fire, frost and shock damage (2–24), increased physical damage (5–50%); suffixes attack speed (5–45%), critical chance (1–10%), block effectiveness (5–45%), chance to bleed (5–45%), chance to stagger (5–30%).
+- Tier gating (`ModPolicy.h`): the material window, cut by player level (T1 needs level 45 … T10 level 1); when the level allows nothing in the window, its worst tier is the floor. Worse tiers are more common. Magic rolls 1–2 mods (max 1 prefix, 1 suffix), Rare 3–6 (max 3 and 3).
+- Debug panel: Roll Mods (uses the item's rarity; Normal becomes Rare) and Clear Mods.
+- On-hit weapon mods stack with the weapon's implicit in the damage hook; health regeneration and the sprint refund run on the 250 ms tick. Attack speed sets WeaponSpeedMult's base to 1 when it is 0.
+
 ### Itemization rework, phase 3c: on-hit weapon implicits
 
 - Swords: +10–25% power attack damage.

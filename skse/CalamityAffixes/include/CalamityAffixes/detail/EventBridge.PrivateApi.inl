@@ -78,6 +78,10 @@
 		void HarvestSharedRecordDisplayNames(const nlohmann::json& a_configRoot, RE::TESDataHandler* a_handler);
 		void GrantTrapAffixToSelectedBase();
 		void DebugAdjustSelectedItemState(int a_operation);
+		// Phase 3d: the worn item's tiered mods the plugin applies itself.
+		void AccumulateWornMods(
+			RE::InventoryEntryData* a_entry,
+			RE::ExtraDataList* a_xList);
 		void AccumulateWornImplicit(
 			RE::InventoryEntryData* a_entry,
 			RE::ExtraDataList* a_xList,

@@ -1,11 +1,14 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/AffixToken.h"
 #include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/LootSlotSanitizer.h"
 #include "CalamityAffixes/LootUiGuards.h"
+#include "CalamityAffixes/ModPolicy.h"
 
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <mutex>
 #include <string>
 #include <string_view>
 
@@ -505,6 +508,71 @@ namespace CalamityAffixes
 			if (const auto it = _instanceTrackingState.itemStates.find(instanceKey);
 				it != _instanceTrackingState.itemStates.end()) {
 				state = it->second;
+			}
+
+			// Phase 3d: roll tiered mods for the item's rarity (a Normal item is
+			// made Rare), or clear them. Replaces every affix on the item.
+			if (a_operation == 8 || a_operation == 9) {
+				const auto* object = entry ? entry->object : nullptr;
+				const auto classification = ClassifyItemForm(object);
+				const auto pool = ModPoolFor(classification);
+				InstanceAffixSlots slots{};
+				std::string note = "Calamity: ";
+				if (a_operation == 8) {
+					if (!pool) {
+						EmitHudNotification("Calamity: no mod pool for this item yet (weapons and body armour only)");
+						return;
+					}
+					if (state.rarity == ItemRarity::kNormal) {
+						state.rarity = ItemRarity::kRare;
+					}
+					state.flags &= static_cast<std::uint8_t>(~kItemStateFlagUnidentified);
+					auto* player = RE::PlayerCharacter::GetSingleton();
+					const std::uint16_t level = player ? player->GetLevel() : 1u;
+					const auto allowed = ModAllowedTiers(classification.tiers, level);
+					ModRng rng{};
+					{
+						std::lock_guard<std::mutex> rngLock(_rngMutex);
+						rng.state = (static_cast<std::uint64_t>(_rng()) << 32) ^ _rng();
+					}
+					const auto rolled = RollItemMods(*pool, state.rarity, allowed, rng);
+					for (std::uint8_t i = 0; i < rolled.count; ++i) {
+						if (const auto* mod = FindModDefinition(rolled.mods[i].key)) {
+							slots.AddToken(MakeAffixToken(ModAffixId(*mod, rolled.mods[i].tier)));
+						}
+					}
+					note.append("rolled ");
+					note.append(std::to_string(rolled.count));
+					note.append(" mods (tiers T");
+					note.append(std::to_string(allowed.best));
+					note.append("-T");
+					note.append(std::to_string(allowed.worst));
+					note.append(", level ");
+					note.append(std::to_string(level));
+					note.append(")");
+				} else {
+					note.append("mods cleared");
+				}
+				EraseInstanceRuntimeStates(instanceKey);
+				_runewordState.instanceStates.erase(instanceKey);
+				ForgetLootPreviewSlots(instanceKey);
+				if (slots.count > 0u) {
+					_instanceTrackingState.instanceAffixes[instanceKey] = slots;
+				} else {
+					_instanceTrackingState.instanceAffixes.erase(instanceKey);
+				}
+				MarkLootEvaluatedInstance(instanceKey);
+				state = SanitizeItemState(static_cast<std::uint8_t>(state.rarity), state.flags, state.socketCount);
+				if (state.IsDefault()) {
+					_instanceTrackingState.itemStates.erase(instanceKey);
+				} else {
+					_instanceTrackingState.itemStates[instanceKey] = state;
+				}
+				EnsureMultiAffixDisplayName(entry, xList, slots);
+				RebuildActiveCounts();
+				SKSE::log::info("{}", note);
+				EmitHudNotification(note.c_str());
+				return;
 			}
 
 			switch (a_operation) {

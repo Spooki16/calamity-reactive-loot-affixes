@@ -442,6 +442,10 @@
 						code = 6.0f;
 					} else if (op == "classifyall") {
 						code = 7.0f;
+					} else if (op == "rollmods") {
+						code = 8.0f;
+					} else if (op == "clearmods") {
+						code = 9.0f;
 					} else {
 						return false;
 					}

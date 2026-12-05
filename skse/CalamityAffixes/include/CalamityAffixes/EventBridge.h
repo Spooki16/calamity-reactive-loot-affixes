@@ -24,6 +24,7 @@
 #include <SKSE/SKSE.h>
 
 #include "CalamityAffixes/ImplicitTable.generated.h"
+#include "CalamityAffixes/ModPolicy.h"
 #include "CalamityAffixes/ItemSubtypePolicy.h"
 #include "CalamityAffixes/AffixCraftingPolicy.h"
 #include "CalamityAffixes/TrapCellPolicy.h"
@@ -92,6 +93,9 @@ namespace CalamityAffixes
 			float bleedPerSecond{ 0.0f };
 			bool stagger{ false };
 			float staminaRefund{ 0.0f };
+			// Phase 3d: flat elemental damage mods, cast as fire, frost, shock.
+			std::array<RE::FormID, 3> elementalSpellFormIDs{};
+			std::array<float, 3> elementalMagnitudes{};
 		};
 		struct ConversionResults
 		{
@@ -204,8 +208,17 @@ namespace CalamityAffixes
 			RE::FormID weaponFormID{ 0u };
 			ImplicitKey key{ ImplicitKey::kNone };
 			std::int32_t value{ 0 };
+			WeaponModTotals mods{};  // phase 3d: the weapon's own on-hit mods
 		};
 		std::array<WornWeaponImplicit, 2> _wornWeaponImplicits{};
+		// Phase 3d: worn mods the 250 ms tick applies (health regen, sprint
+		// stamina). Written by RebuildActiveCounts under _stateMutex.
+		PlayerModTotals _playerModTotals{};
+		std::atomic_bool _modTickWanted{ false };
+		std::chrono::steady_clock::time_point _modTickLast{};
+		float _modTickLastStamina{ 0.0f };
+		bool _modTickPrimed{ false };
+		std::array<RE::SpellItem*, 3> _modElementalSpells{};
 		std::chrono::steady_clock::time_point _lastImplicitStaminaRefund{};
 		RE::SpellItem* _implicitBleedSpell{ nullptr };
 		static std::mt19937::result_type MakeRngSeed() noexcept

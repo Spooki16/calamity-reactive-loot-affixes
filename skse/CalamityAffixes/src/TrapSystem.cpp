@@ -41,6 +41,9 @@ namespace CalamityAffixes::TrapSystem
 			if (bridge->WantsBowDrawSpeedSync()) {
 				bridge->SyncBowDrawSpeed();
 			}
+			if (bridge->WantsModTick()) {
+				bridge->TickMods();
+			}
 		}
 	}
 
@@ -60,7 +63,7 @@ namespace CalamityAffixes::TrapSystem
 					continue;
 				}
 				// The same game-thread tick also keeps the bow draw speed in sync.
-				if (!bridge->HasActiveTraps() && !bridge->WantsBowDrawSpeedSync()) {
+				if (!bridge->HasActiveTraps() && !bridge->WantsBowDrawSpeedSync() && !bridge->WantsModTick()) {
 					continue;
 				}
 

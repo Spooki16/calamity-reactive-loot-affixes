@@ -67,7 +67,8 @@ class GenImplicitsTests(unittest.TestCase):
 
     def test_records_are_appended_after_the_root_tail(self) -> None:
         manifest = json.loads((REPO / "affixes" / "affixes.modules.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["keywords"].get("appendedRecords"), ["modules/keywords.appended.implicits.json"])
+        # The implicits come first; later phases append after them (3d: mods).
+        self.assertEqual(manifest["keywords"].get("appendedRecords")[0], "modules/keywords.appended.implicits.json")
         composed = json.loads((REPO / "affixes" / "affixes.json").read_text(encoding="utf-8"))
         root = json.loads((REPO / "affixes" / "modules" / "spec.root.json").read_text(encoding="utf-8"))
         root_tail = root["keywords"]["appendedRecords"]

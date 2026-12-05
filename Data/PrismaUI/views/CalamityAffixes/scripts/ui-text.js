@@ -293,6 +293,12 @@ function initUiText() {
   if (debugItemClassifyAllButton) {
     debugItemClassifyAllButton.textContent = t("Classify Inventory to Log", "인벤토리 분류를 로그로");
   }
+  if (debugItemRollModsButton) {
+    debugItemRollModsButton.textContent = t("Roll Mods", "모드 굴리기");
+  }
+  if (debugItemClearModsButton) {
+    debugItemClearModsButton.textContent = t("Clear Mods", "모드 지우기");
+  }
   if (currencyRecoverButton) {
     currencyRecoverButton.textContent = t("Recover Currency", "재료 복구");
   }

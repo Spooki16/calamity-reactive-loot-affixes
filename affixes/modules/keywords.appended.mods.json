@@ -1,0 +1,3292 @@
+[
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_LIFE",
+      "name": "Calamity Mod: +# to maximum Health / 최대 체력 +#",
+      "actorValue": "Health",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T1",
+      "name": "Calamity Mod: +50 to maximum Health / 최대 체력 +50",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 50.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T2",
+      "name": "Calamity Mod: +45 to maximum Health / 최대 체력 +45",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 45.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T3",
+      "name": "Calamity Mod: +40 to maximum Health / 최대 체력 +40",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 40.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T4",
+      "name": "Calamity Mod: +35 to maximum Health / 최대 체력 +35",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 35.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T5",
+      "name": "Calamity Mod: +30 to maximum Health / 최대 체력 +30",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 30.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T6",
+      "name": "Calamity Mod: +25 to maximum Health / 최대 체력 +25",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 25.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T7",
+      "name": "Calamity Mod: +20 to maximum Health / 최대 체력 +20",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 20.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T8",
+      "name": "Calamity Mod: +15 to maximum Health / 최대 체력 +15",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 15.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T9",
+      "name": "Calamity Mod: +10 to maximum Health / 최대 체력 +10",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 10.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_LIFE_T10",
+      "name": "Calamity Mod: +5 to maximum Health / 최대 체력 +5",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+      "name": "Calamity Mod: +# to maximum Magicka / 최대 매지카 +#",
+      "actorValue": "Magicka",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T1",
+      "name": "Calamity Mod: +50 to maximum Magicka / 최대 매지카 +50",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 50.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T2",
+      "name": "Calamity Mod: +45 to maximum Magicka / 최대 매지카 +45",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 45.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T3",
+      "name": "Calamity Mod: +40 to maximum Magicka / 최대 매지카 +40",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 40.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T4",
+      "name": "Calamity Mod: +35 to maximum Magicka / 최대 매지카 +35",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 35.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T5",
+      "name": "Calamity Mod: +30 to maximum Magicka / 최대 매지카 +30",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 30.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T6",
+      "name": "Calamity Mod: +25 to maximum Magicka / 최대 매지카 +25",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 25.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T7",
+      "name": "Calamity Mod: +20 to maximum Magicka / 최대 매지카 +20",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 20.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T8",
+      "name": "Calamity Mod: +15 to maximum Magicka / 최대 매지카 +15",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 15.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T9",
+      "name": "Calamity Mod: +10 to maximum Magicka / 최대 매지카 +10",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 10.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA_T10",
+      "name": "Calamity Mod: +5 to maximum Magicka / 최대 매지카 +5",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+      "name": "Calamity Mod: +# to maximum Stamina / 최대 스태미나 +#",
+      "actorValue": "Stamina",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T1",
+      "name": "Calamity Mod: +50 to maximum Stamina / 최대 스태미나 +50",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 50.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T2",
+      "name": "Calamity Mod: +45 to maximum Stamina / 최대 스태미나 +45",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 45.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T3",
+      "name": "Calamity Mod: +40 to maximum Stamina / 최대 스태미나 +40",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 40.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T4",
+      "name": "Calamity Mod: +35 to maximum Stamina / 최대 스태미나 +35",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 35.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T5",
+      "name": "Calamity Mod: +30 to maximum Stamina / 최대 스태미나 +30",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 30.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T6",
+      "name": "Calamity Mod: +25 to maximum Stamina / 최대 스태미나 +25",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 25.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T7",
+      "name": "Calamity Mod: +20 to maximum Stamina / 최대 스태미나 +20",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 20.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T8",
+      "name": "Calamity Mod: +15 to maximum Stamina / 최대 스태미나 +15",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 15.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T9",
+      "name": "Calamity Mod: +10 to maximum Stamina / 최대 스태미나 +10",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 10.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_STAMINA_T10",
+      "name": "Calamity Mod: +5 to maximum Stamina / 최대 스태미나 +5",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T10"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+      "name": "Calamity Mod: +# to Armor / 방어도 +#",
+      "actorValue": "DamageResist",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T1",
+      "name": "Calamity Mod: +65 to Armor / 방어도 +65",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 65.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T2",
+      "name": "Calamity Mod: +58 to Armor / 방어도 +58",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 58.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T3",
+      "name": "Calamity Mod: +52 to Armor / 방어도 +52",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 52.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T4",
+      "name": "Calamity Mod: +45 to Armor / 방어도 +45",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 45.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T5",
+      "name": "Calamity Mod: +38 to Armor / 방어도 +38",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 38.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T6",
+      "name": "Calamity Mod: +32 to Armor / 방어도 +32",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 32.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T7",
+      "name": "Calamity Mod: +25 to Armor / 방어도 +25",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 25.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T8",
+      "name": "Calamity Mod: +18 to Armor / 방어도 +18",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 18.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T9",
+      "name": "Calamity Mod: +12 to Armor / 방어도 +12",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 12.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR_T10",
+      "name": "Calamity Mod: +5 to Armor / 방어도 +5",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+      "name": "Calamity Mod: +#% Fire Resistance / 화염 저항 +#%",
+      "actorValue": "ResistFire",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T1",
+      "name": "Calamity Mod: +30% Fire Resistance / 화염 저항 +30%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 30.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T2",
+      "name": "Calamity Mod: +27% Fire Resistance / 화염 저항 +27%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 27.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T3",
+      "name": "Calamity Mod: +24% Fire Resistance / 화염 저항 +24%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 24.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T4",
+      "name": "Calamity Mod: +21% Fire Resistance / 화염 저항 +21%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 21.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T5",
+      "name": "Calamity Mod: +18% Fire Resistance / 화염 저항 +18%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 18.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T6",
+      "name": "Calamity Mod: +14% Fire Resistance / 화염 저항 +14%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 14.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T7",
+      "name": "Calamity Mod: +11% Fire Resistance / 화염 저항 +11%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 11.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T8",
+      "name": "Calamity Mod: +8% Fire Resistance / 화염 저항 +8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 8.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T9",
+      "name": "Calamity Mod: +5% Fire Resistance / 화염 저항 +5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES_T10",
+      "name": "Calamity Mod: +2% Fire Resistance / 화염 저항 +2%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "magnitude": 2.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+      "name": "Calamity Mod: +#% Frost Resistance / 냉기 저항 +#%",
+      "actorValue": "ResistFrost",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T1",
+      "name": "Calamity Mod: +30% Frost Resistance / 냉기 저항 +30%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 30.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T2",
+      "name": "Calamity Mod: +27% Frost Resistance / 냉기 저항 +27%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 27.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T3",
+      "name": "Calamity Mod: +24% Frost Resistance / 냉기 저항 +24%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 24.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T4",
+      "name": "Calamity Mod: +21% Frost Resistance / 냉기 저항 +21%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 21.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T5",
+      "name": "Calamity Mod: +18% Frost Resistance / 냉기 저항 +18%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 18.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T6",
+      "name": "Calamity Mod: +14% Frost Resistance / 냉기 저항 +14%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 14.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T7",
+      "name": "Calamity Mod: +11% Frost Resistance / 냉기 저항 +11%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 11.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T8",
+      "name": "Calamity Mod: +8% Frost Resistance / 냉기 저항 +8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 8.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T9",
+      "name": "Calamity Mod: +5% Frost Resistance / 냉기 저항 +5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES_T10",
+      "name": "Calamity Mod: +2% Frost Resistance / 냉기 저항 +2%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "magnitude": 2.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+      "name": "Calamity Mod: +#% Shock Resistance / 전기 저항 +#%",
+      "actorValue": "ResistShock",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T1",
+      "name": "Calamity Mod: +30% Shock Resistance / 전기 저항 +30%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 30.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T2",
+      "name": "Calamity Mod: +27% Shock Resistance / 전기 저항 +27%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 27.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T3",
+      "name": "Calamity Mod: +24% Shock Resistance / 전기 저항 +24%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 24.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T4",
+      "name": "Calamity Mod: +21% Shock Resistance / 전기 저항 +21%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 21.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T5",
+      "name": "Calamity Mod: +18% Shock Resistance / 전기 저항 +18%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 18.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T6",
+      "name": "Calamity Mod: +14% Shock Resistance / 전기 저항 +14%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 14.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T7",
+      "name": "Calamity Mod: +11% Shock Resistance / 전기 저항 +11%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 11.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T8",
+      "name": "Calamity Mod: +8% Shock Resistance / 전기 저항 +8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 8.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T9",
+      "name": "Calamity Mod: +5% Shock Resistance / 전기 저항 +5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES_T10",
+      "name": "Calamity Mod: +2% Shock Resistance / 전기 저항 +2%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "magnitude": 2.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+      "name": "Calamity Mod: #% reduced Shout Cooldown / 용언 재사용 대기시간 #% 감소",
+      "actorValue": "ShoutRecoveryMult",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T1",
+      "name": "Calamity Mod: 20% reduced Shout Cooldown / 용언 재사용 대기시간 20% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.2,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T2",
+      "name": "Calamity Mod: 18% reduced Shout Cooldown / 용언 재사용 대기시간 18% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.18,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T3",
+      "name": "Calamity Mod: 16% reduced Shout Cooldown / 용언 재사용 대기시간 16% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.16,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T4",
+      "name": "Calamity Mod: 14% reduced Shout Cooldown / 용언 재사용 대기시간 14% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.14,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T5",
+      "name": "Calamity Mod: 12% reduced Shout Cooldown / 용언 재사용 대기시간 12% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.12,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T6",
+      "name": "Calamity Mod: 10% reduced Shout Cooldown / 용언 재사용 대기시간 10% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.1,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T7",
+      "name": "Calamity Mod: 8% reduced Shout Cooldown / 용언 재사용 대기시간 8% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.08,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T8",
+      "name": "Calamity Mod: 6% reduced Shout Cooldown / 용언 재사용 대기시간 6% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.06,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T9",
+      "name": "Calamity Mod: 4% reduced Shout Cooldown / 용언 재사용 대기시간 4% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.04,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T10",
+      "name": "Calamity Mod: 2% reduced Shout Cooldown / 용언 재사용 대기시간 2% 감소",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "magnitude": -0.02,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T10"
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+      "name": "Calamity Mod: #% increased Attack Speed / 공격 속도 #% 증가",
+      "actorValue": "WeaponSpeedMult",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T1",
+      "name": "Calamity Mod: 45% increased Attack Speed / 공격 속도 45% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.45,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T2",
+      "name": "Calamity Mod: 41% increased Attack Speed / 공격 속도 41% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.41,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T3",
+      "name": "Calamity Mod: 36% increased Attack Speed / 공격 속도 36% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.36,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T4",
+      "name": "Calamity Mod: 32% increased Attack Speed / 공격 속도 32% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.32,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T5",
+      "name": "Calamity Mod: 27% increased Attack Speed / 공격 속도 27% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.27,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T6",
+      "name": "Calamity Mod: 23% increased Attack Speed / 공격 속도 23% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.23,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T7",
+      "name": "Calamity Mod: 18% increased Attack Speed / 공격 속도 18% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.18,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T8",
+      "name": "Calamity Mod: 14% increased Attack Speed / 공격 속도 14% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.14,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T9",
+      "name": "Calamity Mod: 9% increased Attack Speed / 공격 속도 9% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.09,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED_T10",
+      "name": "Calamity Mod: 5% increased Attack Speed / 공격 속도 5% 증가",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "magnitude": 0.05,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+      "name": "Calamity Mod: +#% Critical Strike Chance / 치명타 확률 +#%",
+      "actorValue": "CriticalChance",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T1",
+      "name": "Calamity Mod: +10% Critical Strike Chance / 치명타 확률 +10%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 10.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T2",
+      "name": "Calamity Mod: +9% Critical Strike Chance / 치명타 확률 +9%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 9.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T3",
+      "name": "Calamity Mod: +8% Critical Strike Chance / 치명타 확률 +8%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 8.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T4",
+      "name": "Calamity Mod: +7% Critical Strike Chance / 치명타 확률 +7%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 7.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T5",
+      "name": "Calamity Mod: +6% Critical Strike Chance / 치명타 확률 +6%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 6.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T6",
+      "name": "Calamity Mod: +5% Critical Strike Chance / 치명타 확률 +5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T7",
+      "name": "Calamity Mod: +4% Critical Strike Chance / 치명타 확률 +4%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 4.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T8",
+      "name": "Calamity Mod: +3% Critical Strike Chance / 치명타 확률 +3%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 3.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T9",
+      "name": "Calamity Mod: +2% Critical Strike Chance / 치명타 확률 +2%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 2.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE_T10",
+      "name": "Calamity Mod: +1% Critical Strike Chance / 치명타 확률 +1%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "magnitude": 1.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "MagicEffect",
+    "magicEffect": {
+      "editorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+      "name": "Calamity Mod: +#% Block Effectiveness / 막기 효율 +#%",
+      "actorValue": "BlockModifier",
+      "hostile": false,
+      "recover": true
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T1"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T1",
+      "name": "Calamity Mod: +45% Block Effectiveness / 막기 효율 +45%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 45.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T2"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T2",
+      "name": "Calamity Mod: +41% Block Effectiveness / 막기 효율 +41%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 41.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T3"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T3",
+      "name": "Calamity Mod: +36% Block Effectiveness / 막기 효율 +36%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 36.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T4"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T4",
+      "name": "Calamity Mod: +32% Block Effectiveness / 막기 효율 +32%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 32.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T5"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T5",
+      "name": "Calamity Mod: +27% Block Effectiveness / 막기 효율 +27%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 27.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T6"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T6",
+      "name": "Calamity Mod: +23% Block Effectiveness / 막기 효율 +23%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 23.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T7"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T7",
+      "name": "Calamity Mod: +18% Block Effectiveness / 막기 효율 +18%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 18.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T8"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T8",
+      "name": "Calamity Mod: +14% Block Effectiveness / 막기 효율 +14%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 14.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T9"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T9",
+      "name": "Calamity Mod: +9% Block Effectiveness / 막기 효율 +9%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 9.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T10"
+    }
+  },
+  {
+    "type": "Spell",
+    "spell": {
+      "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK_T10",
+      "name": "Calamity Mod: +5% Block Effectiveness / 막기 효율 +5%",
+      "delivery": "Self",
+      "spellType": "Ability",
+      "castType": "ConstantEffect",
+      "effects": [
+        {
+          "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "magnitude": 5.0,
+          "duration": 0,
+          "area": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T10"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T1"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T2"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T3"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T4"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T5"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T6"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T7"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T8"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T9"
+    }
+  },
+  {
+    "type": "Keyword",
+    "keyword": {
+      "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T10"
+    }
+  }
+]

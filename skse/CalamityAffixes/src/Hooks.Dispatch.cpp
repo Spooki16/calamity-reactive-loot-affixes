@@ -547,6 +547,17 @@ namespace CalamityAffixes::Hooks::detail
 				a_target->GetFormID(),
 				implicitHit.bleedPerSecond);
 		}
+		for (std::size_t i = 0; i < implicitHit.elementalSpellFormIDs.size(); ++i) {
+			if (implicitHit.elementalSpellFormIDs[i] == 0u || implicitHit.elementalMagnitudes[i] <= 0.0f ||
+				!a_attacker || !a_target || result.conversionCount >= result.conversions.size()) {
+				continue;
+			}
+			auto& dc = result.conversions[result.conversionCount++];
+			dc.spellFormID = implicitHit.elementalSpellFormIDs[i];
+			dc.effectiveness = 1.0f;
+			dc.noHitEffectArt = false;
+			dc.magnitudeOverride = implicitHit.elementalMagnitudes[i];
+		}
 
 		return result;
 	}

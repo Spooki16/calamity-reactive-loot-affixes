@@ -22,8 +22,8 @@ namespace CalamityAffixes::Hooks::detail
 	{
 		float adjustedDamage{ 0.0f };
 		float originalDamage{ 0.0f };
-		// One extra slot for the phase 3c bleed implicit.
-		static constexpr std::size_t kMaxConversions = CalamityAffixes::EventBridge::kMaxConversionsPerHit + 1u;
+		// Extra slots: the bleed (phase 3c) and fire, frost and shock mods (3d).
+		static constexpr std::size_t kMaxConversions = CalamityAffixes::EventBridge::kMaxConversionsPerHit + 4u;
 		std::array<DeferredConversionCast, kMaxConversions> conversions{};
 		std::size_t conversionCount{ 0 };
 		bool implicitStagger{ false };

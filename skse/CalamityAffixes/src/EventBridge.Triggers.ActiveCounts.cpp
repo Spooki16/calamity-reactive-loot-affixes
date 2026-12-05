@@ -1,4 +1,6 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/ModPolicy.h"
+#include "CalamityAffixes/AffixToken.h"
 #include "CalamityAffixes/ItemClassificationRuntime.h"
 #include "CalamityAffixes/Hooks.h"
 #include "CalamityAffixes/ProcChancePolicy.h"
@@ -146,6 +148,65 @@ namespace CalamityAffixes
 		}
 		if (auto* spell = _affixRuntimeState.affixes[it->second].passiveSpell) {
 			a_desiredPassives.insert(spell);
+		}
+	}
+
+	namespace
+	{
+		struct ModTokenEntry
+		{
+			const ModDefinition* mod{ nullptr };
+			std::uint8_t tier{ 0u };
+		};
+
+		// Token of every mod tier's entry -> the mod and tier (built once).
+		[[nodiscard]] const std::unordered_map<std::uint64_t, ModTokenEntry>& ModTokenTable()
+		{
+			static const auto table = [] {
+				std::unordered_map<std::uint64_t, ModTokenEntry> out;
+				for (const auto& mod : kModDefinitions) {
+					for (std::uint8_t tier = 1u; tier <= kModTierCount; ++tier) {
+						out.emplace(MakeAffixToken(ModAffixId(mod, tier)), ModTokenEntry{ &mod, tier });
+					}
+				}
+				return out;
+			}();
+			return table;
+		}
+	}
+
+	void EventBridge::AccumulateWornMods(
+		RE::InventoryEntryData* a_entry,
+		RE::ExtraDataList* a_xList)
+	{
+		if (!a_entry || !a_xList || !a_entry->object) {
+			return;
+		}
+		if (!a_xList->HasType<RE::ExtraWorn>() && !a_xList->HasType<RE::ExtraWornLeft>()) {
+			return;
+		}
+		const auto* uid = a_xList->GetByType<RE::ExtraUniqueID>();
+		if (!uid) {
+			return;
+		}
+		const std::scoped_lock lock(_stateMutex);
+		const auto slotsIt = _instanceTrackingState.instanceAffixes.find(MakeInstanceKey(uid->baseID, uid->uniqueID));
+		if (slotsIt == _instanceTrackingState.instanceAffixes.end()) {
+			return;
+		}
+		const auto& table = ModTokenTable();
+		WeaponModTotals weapon{};
+		for (const auto token : slotsIt->second) {
+			const auto it = table.find(token);
+			if (it != table.end()) {
+				AccumulateMod(*it->second.mod, it->second.tier, weapon, _playerModTotals);
+			}
+		}
+		if (weapon.Any() && a_entry->object->As<RE::TESObjectWEAP>()) {
+			const std::size_t hand = a_xList->HasType<RE::ExtraWornLeft>() ? 1u : 0u;
+			auto& slot = _wornWeaponImplicits[hand];
+			slot.weaponFormID = a_entry->object->GetFormID();
+			slot.mods = weapon;
 		}
 	}
 
@@ -440,6 +501,7 @@ namespace CalamityAffixes
 		{
 			const std::scoped_lock lock(_stateMutex);
 			_wornWeaponImplicits = {};
+			_playerModTotals = {};
 		}
 
 		auto* player = RE::PlayerCharacter::GetSingleton();
@@ -460,6 +522,24 @@ namespace CalamityAffixes
 			for (auto* xList : *entry->extraLists) {
 				RefreshInventoryInstanceActiveState(entry, xList, desiredPassives);
 				AccumulateWornImplicit(entry, xList, desiredPassives);
+				AccumulateWornMods(entry, xList);
+			}
+		}
+
+		{
+			const std::scoped_lock lock(_stateMutex);
+			_modTickWanted.store(_playerModTotals.WantsTick(), std::memory_order_relaxed);
+			_modTickPrimed = false;
+			// Attack speed mods add to WeaponSpeedMult, which the engine reads
+			// as 1 when it is 0: a base of 0 would turn +0.2 into 0.2 (five
+			// times slower). A base of 1 changes nothing on its own.
+			if (_playerModTotals.attackSpeed) {
+				if (auto* avOwner = player->AsActorValueOwner()) {
+					if (avOwner->GetBaseActorValue(RE::ActorValue::kWeaponSpeedMult) <= 0.0f) {
+						avOwner->SetBaseActorValue(RE::ActorValue::kWeaponSpeedMult, 1.0f);
+						SKSE::log::info("CalamityAffixes: WeaponSpeedMult base was 0; set to 1 for attack speed mods.");
+					}
+				}
 			}
 		}
 

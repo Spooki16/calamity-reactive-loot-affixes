@@ -157,6 +157,10 @@
 			RE::Actor* a_target,
 			const RE::HitData* a_hitData,
 			float a_damage);
+		// Phase 3d: the 250 ms tick for health regen and sprint stamina mods.
+		[[nodiscard]] bool WantsModTick() const noexcept { return _modTickWanted.load(std::memory_order_relaxed); }
+		void TickMods();
+
 		void ApplyImplicitHitSideEffects(
 			RE::Actor* a_attacker,
 			RE::Actor* a_target,

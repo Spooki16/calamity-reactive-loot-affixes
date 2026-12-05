@@ -10,7 +10,8 @@
       "modules/keywords.affixes.runewords.json",
       "modules/keywords.affixes.suffixes.json",
       "modules/keywords.affixes.status.json",
-      "modules/keywords.affixes.implicits.json"
+      "modules/keywords.affixes.implicits.json",
+      "modules/keywords.affixes.mods.json"
     ],
     "kidRules": [
       "modules/keywords.kidRules.json"
@@ -19,7 +20,8 @@
       "modules/keywords.spidRules.json"
     ],
     "appendedRecords": [
-      "modules/keywords.appended.implicits.json"
+      "modules/keywords.appended.implicits.json",
+      "modules/keywords.appended.mods.json"
     ]
   }
 }
