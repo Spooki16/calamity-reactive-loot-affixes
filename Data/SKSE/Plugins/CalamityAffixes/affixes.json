@@ -26360,6 +26360,666 @@
             "type": "DebugNotify"
           }
         }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T1",
+        "name": "\uD654\uC5FC \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "nameEn": "50% increased Fire Damage (T1)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T2",
+        "name": "\uD654\uC5FC \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "nameEn": "45% increased Fire Damage (T2)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T3",
+        "name": "\uD654\uC5FC \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "nameEn": "40% increased Fire Damage (T3)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T4",
+        "name": "\uD654\uC5FC \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "nameEn": "35% increased Fire Damage (T4)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T5",
+        "name": "\uD654\uC5FC \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "nameEn": "30% increased Fire Damage (T5)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T6",
+        "name": "\uD654\uC5FC \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "nameEn": "25% increased Fire Damage (T6)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T7",
+        "name": "\uD654\uC5FC \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "nameEn": "20% increased Fire Damage (T7)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T8",
+        "name": "\uD654\uC5FC \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "nameEn": "15% increased Fire Damage (T8)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T9",
+        "name": "\uD654\uC5FC \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "nameEn": "10% increased Fire Damage (T9)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_fire_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T10",
+        "name": "\uD654\uC5FC \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "nameEn": "5% increased Fire Damage (T10)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T1",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "nameEn": "50% increased Frost Damage (T1)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T2",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "nameEn": "45% increased Frost Damage (T2)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T3",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "nameEn": "40% increased Frost Damage (T3)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T4",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "nameEn": "35% increased Frost Damage (T4)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T5",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "nameEn": "30% increased Frost Damage (T5)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T6",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "nameEn": "25% increased Frost Damage (T6)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T7",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "nameEn": "20% increased Frost Damage (T7)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T8",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "nameEn": "15% increased Frost Damage (T8)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T9",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "nameEn": "10% increased Frost Damage (T9)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_cold_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T10",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "nameEn": "5% increased Frost Damage (T10)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T1",
+        "name": "\uC804\uAE30 \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "nameEn": "50% increased Shock Damage (T1)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T2",
+        "name": "\uC804\uAE30 \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "nameEn": "45% increased Shock Damage (T2)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T3",
+        "name": "\uC804\uAE30 \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "nameEn": "40% increased Shock Damage (T3)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T4",
+        "name": "\uC804\uAE30 \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "nameEn": "35% increased Shock Damage (T4)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T5",
+        "name": "\uC804\uAE30 \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "nameEn": "30% increased Shock Damage (T5)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T6",
+        "name": "\uC804\uAE30 \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "nameEn": "25% increased Shock Damage (T6)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T7",
+        "name": "\uC804\uAE30 \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "nameEn": "20% increased Shock Damage (T7)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T8",
+        "name": "\uC804\uAE30 \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "nameEn": "15% increased Shock Damage (T8)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T9",
+        "name": "\uC804\uAE30 \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "nameEn": "10% increased Shock Damage (T9)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_shock_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T10",
+        "name": "\uC804\uAE30 \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "nameEn": "5% increased Shock Damage (T10)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
       }
     ],
     "kidRules": [
@@ -43228,6 +43888,186 @@
         "type": "Keyword",
         "keyword": {
           "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T10"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T1"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T2"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T3"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T4"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T5"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T6"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T7"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T8"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T9"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_FIRE_T10"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T1"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T2"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T3"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T4"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T5"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T6"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T7"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T8"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T9"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_COLD_T10"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T1"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T2"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T3"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T4"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T5"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T6"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T7"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T8"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T9"
+        }
+      },
+      {
+        "type": "Keyword",
+        "keyword": {
+          "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_SHOCK_T10"
         }
       }
     ]
