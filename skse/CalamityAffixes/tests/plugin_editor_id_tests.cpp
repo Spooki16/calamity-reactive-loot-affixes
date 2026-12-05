@@ -111,6 +111,9 @@ namespace
 		// Phase 3d appends tiered mod records ("_MOD_") after the implicits.
 		std::size_t implicitRecords = 0;
 		std::size_t modRecords = 0;
+		std::size_t orbRecords = 0;
+		std::uint32_t firstOrbFormId = 0xFFFFFFFFu;
+		std::uint32_t lastModFormId = 0u;
 		std::uint32_t firstImplicitFormId = 0xFFFFFFFFu;
 		std::uint32_t lastImplicitFormId = 0u;
 		std::uint32_t firstModFormId = 0xFFFFFFFFu;
@@ -126,15 +129,22 @@ namespace
 				entry.editorId.starts_with("CAFF_SPEL_MOD_")) {
 				++modRecords;
 				firstModFormId = std::min(firstModFormId, entry.localFormId);
+				lastModFormId = std::max(lastModFormId, entry.localFormId);
+			} else if (entry.editorId.starts_with("CAFF_Misc_Orb")) {
+				// Phase 5 appends the new currency orbs after the mods.
+				++orbRecords;
+				firstOrbFormId = std::min(firstOrbFormId, entry.localFormId);
 			} else {
 				lastStableFormId = std::max(lastStableFormId, entry.localFormId);
 			}
 		}
-		Expect(parsed.entries.size() - implicitRecords - modRecords == 846, "all 846 stable records are indexed");
+		Expect(parsed.entries.size() - implicitRecords - modRecords - orbRecords == 846, "all 846 stable records are indexed");
 		Expect(implicitRecords == 0 || firstImplicitFormId > lastStableFormId,
 			"implicit records are allocated after every stable record");
 		Expect(modRecords == 0 || firstModFormId > std::max(lastStableFormId, lastImplicitFormId),
 			"mod records are allocated after the implicits");
+		Expect(orbRecords == 0 || firstOrbFormId > std::max({ lastStableFormId, lastImplicitFormId, lastModFormId }),
+			"currency orb records are allocated after the mods");
 		// Phase 3d made CalamityAffixes.esp a full plugin (the light range,
 		// 0x800-0xFFF, ran out): object IDs are 24-bit.
 		Expect(highestFormId <= 0xFFFFFFu, "every record fits a full plugin's FormID range");

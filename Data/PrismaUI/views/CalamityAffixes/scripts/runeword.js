@@ -861,6 +861,83 @@ function renderReforgeLockOptions(actionState) {
   }
 }
 
+// Phase 5: which orbs the selected item can take. Order matches the
+// plugin's CurrencyOrb (Transmutation, Regal, Exalted, Chaos, Scouring).
+const orbDefinitions = [
+  { en: "Transmutation", ko: "변환", hintEn: "Normal → Magic with 1–2 mods.", hintKo: "일반 → 마법, 모드 1~2개." },
+  { en: "Regal", ko: "제왕", hintEn: "Magic → Rare: keeps its mods and adds 1–4.", hintKo: "마법 → 희귀: 모드를 유지하고 1~4개 추가." },
+  { en: "Exalted", ko: "고귀", hintEn: "Adds one mod to a Rare with room.", hintKo: "자리가 있는 희귀 장비에 모드 1개 추가." },
+  { en: "Chaos", ko: "혼돈", hintEn: "Replaces one random mod with a different one.", hintKo: "무작위 모드 하나를 다른 모드로 교체." },
+  { en: "Scouring", ko: "정제", hintEn: "Removes every mod; the item becomes Normal.", hintKo: "모든 모드를 지우고 일반 등급으로 되돌림." },
+];
+
+function resolveOrbActionState(state) {
+  const baseKey = normalizePositiveUint64DecimalString(resolveSelectedRunewordBaseKey());
+  const owned = Array.isArray(state?.orbsOwned) ? state.orbsOwned : [];
+  const rarity = Number.isSafeInteger(state?.selectedRarity) ? state.selectedRarity : 0;
+  const modCount = Number.isSafeInteger(state?.selectedModCount) ? state.selectedModCount : 0;
+  const quality = Number.isSafeInteger(state?.selectedQualityPct) ? state.selectedQualityPct : 0;
+  const canTakeMods = Boolean(baseKey) && state?.selectedCanTakeMods === true;
+  const blocked = state?.selectedUnidentified === true || state?.selectedCorrupted === true;
+  const fits = [
+    rarity === 0,
+    rarity === 1,
+    rarity === 2 && modCount < 6,
+    rarity !== 0 && modCount > 0,
+    rarity !== 0 || modCount > 0,
+  ];
+  const orbs = orbDefinitions.map((definition, index) => {
+    const count = Number.isSafeInteger(owned[index]) ? owned[index] : -1;
+    return {
+      index,
+      count,
+      enabled: canTakeMods && !blocked && fits[index] && count > 0,
+      command: baseKey ? `orb.apply:${index}:${baseKey}` : "",
+      ...definition,
+    };
+  });
+  return { canTakeMods, blocked, quality, modCount, orbs, unidentified: state?.selectedUnidentified === true };
+}
+
+function renderOrbActions(state) {
+  if (!orbActionGrid) {
+    return;
+  }
+  const orbState = resolveOrbActionState(state);
+  orbActionGrid.hidden = !orbState.canTakeMods;
+  const pending = Boolean(affixCraftPendingState);
+  for (const button of orbButtons) {
+    const orb = orbState.orbs[Number(button.getAttribute("data-orb-index"))];
+    if (!orb) {
+      continue;
+    }
+    const countText = orb.count >= 0 ? ` (${orb.count})` : "";
+    button.textContent = t(`${orb.en}${countText}`, `${orb.ko}${countText}`);
+    button.disabled = pending || !orb.enabled;
+    button.setAttribute(panelCommandAttribute, orb.command);
+    button.title = orbState.unidentified
+      ? t("Identify this item first.", "먼저 장비를 확인하세요.")
+      : (state?.selectedCorrupted === true
+        ? t("Corrupted items can't be changed.", "타락한 장비는 바꿀 수 없습니다.")
+        : t(`${orb.hintEn} Shift+${orb.index + 1} in the inventory.`, `${orb.hintKo} 인벤토리에서 Shift+${orb.index + 1}.`));
+  }
+  if (orbQualityMeta) {
+    orbQualityMeta.textContent = orbState.quality > 0
+      ? t(`Quality +${orbState.quality}%: better tiers roll more often.`, `품질 +${orbState.quality}%: 높은 티어가 더 자주 나옵니다.`)
+      : t("Temper or craft the item for quality: better tiers roll more often.", "제련하거나 직접 제작하면 품질이 붙어 높은 티어가 더 자주 나옵니다.");
+  }
+  // The older Reforge and Scour buttons work on the older affixes only.
+  if (runewordReforgeButton) {
+    runewordReforgeButton.hidden = orbState.canTakeMods;
+  }
+  if (runewordReforgeDetails) {
+    runewordReforgeDetails.hidden = orbState.canTakeMods;
+  }
+  if (affixScourButton) {
+    affixScourButton.hidden = orbState.canTakeMods;
+  }
+}
+
 function renderRunewordPanelState() {
   const state = runewordPanelState || {};
   const actionState = resolveRunewordPanelActionState(state);
@@ -888,6 +965,7 @@ function renderRunewordPanelState() {
       )
       : t("Reroll every regular affix at once, keeping the slot count. Runeword preserved.", "슬롯 수를 유지한 채 일반 어픽스 전부를 한 번에 다시 굴립니다. 룬워드는 유지됩니다.");
   }
+  renderOrbActions(state);
   // The runeword holds the item's first slot but is not reforged; show it above
   // the selectable affixes so the list reads as the item's three slots.
   if (runewordReforgeHeadRow) {

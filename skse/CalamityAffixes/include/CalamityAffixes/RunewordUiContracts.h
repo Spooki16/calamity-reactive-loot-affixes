@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -150,6 +151,16 @@ namespace CalamityAffixes
         std::uint32_t identifyScrollsOwned{ 0 };
         // Itemization phase 4: the selected item is an unidentified drop.
         bool selectedUnidentified{ false };
+        // Phase 5: orbs owned, in CurrencyOrb order (Transmutation, Regal,
+        // Exalted, Chaos, Scouring, Identification); -1 when the record is
+        // missing. The selected item's rarity (0 Normal, 1 Magic, 2 Rare),
+        // tiered mod count, quality and corruption gate the orb buttons.
+        std::array<std::int32_t, 6> orbsOwned{ -1, -1, -1, -1, -1, -1 };
+        std::uint32_t selectedRarity{ 0 };
+        std::uint32_t selectedModCount{ 0 };
+        std::uint32_t selectedQualityPct{ 0 };
+        bool selectedCorrupted{ false };
+        bool selectedCanTakeMods{ false };
         bool scouringOrbsKnown{ false };
         std::uint32_t scouringOrbsOwned{ 0 };
         // Identify Scrolls spent per exchanged orb; 0 means exchange is unavailable.

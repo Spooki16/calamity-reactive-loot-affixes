@@ -126,6 +126,81 @@
 		}
 	}
 
+	// Phase 5: Shift+1-6 uses an orb on the inventory row under the cursor
+	// (1 Transmutation, 2 Regal, 3 Exalted, 4 Chaos, 5 Scouring, 6 Identify).
+	std::atomic<bool> g_leftShiftDown{ false };
+	std::atomic<bool> g_rightShiftDown{ false };
+
+	inline constexpr std::uint32_t kKeyLeftShift = 0x2Au;
+	inline constexpr std::uint32_t kKeyRightShift = 0x36u;
+	inline constexpr std::uint32_t kKeyOne = 0x02u;
+
+	void QueueApplyOrbToHoveredItem(CalamityAffixes::CurrencyOrb a_orb)
+	{
+		QueueTask([a_orb]() {
+			auto* ui = RE::UI::GetSingleton();
+			auto* bridge = CalamityAffixes::EventBridge::GetSingleton();
+			if (!ui || !bridge || !ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME)) {
+				return;
+			}
+			auto menu = ui->GetMenu<RE::InventoryMenu>();
+			auto* itemList = menu ? menu->GetRuntimeData().itemList : nullptr;
+			auto* item = itemList ? itemList->GetSelectedItem() : nullptr;
+			auto* entry = item ? item->data.objDesc : nullptr;
+			if (!entry || !entry->object) {
+				return;
+			}
+			RE::FormID uidOwner = 0u;
+			std::uint16_t uniqueID = 0u;
+			bool hasPlainList = false;
+			if (entry->extraLists) {
+				for (auto* xList : *entry->extraLists) {
+					if (!xList) {
+						continue;
+					}
+					if (const auto* uid = xList->GetByType<RE::ExtraUniqueID>()) {
+						uidOwner = uid->baseID;
+						uniqueID = uid->uniqueID;
+					} else {
+						hasPlainList = true;
+					}
+					break;
+				}
+			}
+			const auto outcome = bridge->ApplyCurrencyOrbToInventoryItem(
+				a_orb, entry->object->GetFormID(), uidOwner, uniqueID, hasPlainList);
+			if (!outcome.message.empty()) {
+				RE::DebugNotification(outcome.message.c_str());
+			}
+		});
+	}
+
+	// True when the event was an orb hotkey (and so is not the panel toggle).
+	bool HandleOrbHotkey(const RE::ButtonEvent* a_event)
+	{
+		if (!a_event || a_event->GetDevice() != RE::INPUT_DEVICE::kKeyboard) {
+			return false;
+		}
+		const auto key = a_event->GetIDCode();
+		if (key == kKeyLeftShift || key == kKeyRightShift) {
+			auto& flag = key == kKeyLeftShift ? g_leftShiftDown : g_rightShiftDown;
+			flag.store(a_event->IsPressed(), std::memory_order_relaxed);
+			return false;
+		}
+		if (!a_event->IsDown() || key < kKeyOne || key >= kKeyOne + CalamityAffixes::kCurrencyOrbCount) {
+			return false;
+		}
+		if (!g_leftShiftDown.load(std::memory_order_relaxed) && !g_rightShiftDown.load(std::memory_order_relaxed)) {
+			return false;
+		}
+		auto* ui = RE::UI::GetSingleton();
+		if (!ui || !ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) || g_panelTextInputFocused.load(std::memory_order_relaxed)) {
+			return false;
+		}
+		QueueApplyOrbToHoveredItem(static_cast<CalamityAffixes::CurrencyOrb>(key - kKeyOne));
+		return true;
+	}
+
 	class PanelHotkeyEventSink final : public RE::BSInputDeviceManager::Sink
 	{
 	public:
@@ -136,14 +211,14 @@
 			RE::BSTEventSource<Event>*) override
 		{
 			const auto configuredHotkey = ResolveConfiguredControlPanelHotkey();
-			if (configuredHotkey == 0u) {
-				return RE::BSEventNotifyControl::kContinue;
-			}
 
 			const auto* inputEvent = a_event ? *a_event : nullptr;
 			for (auto* current = inputEvent; current; current = current->next) {
 				const auto* buttonEvent = current->AsButtonEvent();
-				if (!ShouldToggleControlPanelForButton(buttonEvent, configuredHotkey)) {
+				if (HandleOrbHotkey(buttonEvent)) {
+					continue;
+				}
+				if (configuredHotkey == 0u || !ShouldToggleControlPanelForButton(buttonEvent, configuredHotkey)) {
 					continue;
 				}
 

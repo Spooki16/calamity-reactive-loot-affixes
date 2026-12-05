@@ -202,6 +202,11 @@ const tooltipRunewordHint = document.getElementById("tooltipRunewordHint");
 
 const affixIdentifyButton = document.getElementById("affixIdentifyButton");
 const affixScourButton = document.getElementById("affixScourButton");
+const orbActionGrid = document.getElementById("orbActionGrid");
+const orbButtons = orbActionGrid && typeof orbActionGrid.querySelectorAll === "function"
+  ? Array.from(orbActionGrid.querySelectorAll("[data-orb-index]"))
+  : [];
+const orbQualityMeta = document.getElementById("orbQualityMeta");
 const runewordRemoveButton = document.getElementById("runewordRemoveButton");
 const affixInspectionSummary = document.getElementById("affixInspectionSummary");
 const resourceExchangeGroup = document.getElementById("resourceExchangeGroup");

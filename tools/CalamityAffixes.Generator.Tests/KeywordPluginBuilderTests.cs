@@ -147,7 +147,7 @@ public sealed class KeywordPluginBuilderTests
         var mod = KeywordPluginBuilder.Build(spec);
 
         var orb = Assert.Single(mod.MiscItems, item => item.EditorID == "CAFF_Misc_ReforgeOrb");
-        Assert.Equal("Reforge Orb", orb.Name?.String);
+        Assert.Equal("Chaos Orb", orb.Name?.String);
         Assert.NotNull(orb.Model);
         Assert.Equal(
             NormalizeModelPath(@"Clutter\SoulGem\SoulGemPiece01.nif"),

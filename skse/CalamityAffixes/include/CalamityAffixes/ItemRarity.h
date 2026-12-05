@@ -36,7 +36,10 @@ namespace CalamityAffixes
 	// Flag bits as stored in the co-save. Unknown bits are dropped on load.
 	inline constexpr std::uint8_t kItemStateFlagUnidentified = 1u << 0u;
 	inline constexpr std::uint8_t kItemStateFlagCorrupted = 1u << 1u;
-	inline constexpr std::uint8_t kItemStateKnownFlags = kItemStateFlagUnidentified | kItemStateFlagCorrupted;
+	// Phase 5: made by the player at a forge (20% more mod quality).
+	inline constexpr std::uint8_t kItemStateFlagCrafted = 1u << 2u;
+	inline constexpr std::uint8_t kItemStateKnownFlags =
+		kItemStateFlagUnidentified | kItemStateFlagCorrupted | kItemStateFlagCrafted;
 
 	struct ItemState
 	{
@@ -56,6 +59,11 @@ namespace CalamityAffixes
 		[[nodiscard]] constexpr bool IsCorrupted() const noexcept
 		{
 			return (flags & kItemStateFlagCorrupted) != 0u;
+		}
+
+		[[nodiscard]] constexpr bool IsCrafted() const noexcept
+		{
+			return (flags & kItemStateFlagCrafted) != 0u;
 		}
 
 		// True when the entry carries nothing beyond the Normal default and so
@@ -211,6 +219,9 @@ namespace CalamityAffixes
 			std::string text(a_korean ? ItemRarityNameKo(a_state.rarity) : ItemRarityNameEn(a_state.rarity));
 			if (!a_state.IsIdentified()) {
 				text.append(a_korean ? " · 미확인" : " · Unidentified");
+			}
+			if (a_state.IsCrafted()) {
+				text.append(a_korean ? " · 제작" : " · Crafted");
 			}
 			if (a_includeCorrupted && a_state.IsCorrupted()) {
 				text.append(a_korean ? " · 타락" : " · Corrupted");

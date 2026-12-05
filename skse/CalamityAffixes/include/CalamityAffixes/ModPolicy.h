@@ -142,7 +142,19 @@ namespace CalamityAffixes
 		std::uint8_t best{ 1u };
 		std::uint8_t worst{ kModTierCount };
 		std::uint8_t target{ kModTierCount };
+		// Item quality (phase 5): each 1% adds 1% weight to tiers better than
+		// the target. Tempering gives 0-20%, crafted items 20% more (max 40%).
+		std::uint8_t qualityPct{ 0u };
 	};
+
+	inline constexpr std::uint8_t kCraftedQualityBonusPct = 20u;
+	inline constexpr std::uint8_t kMaxModQualityPct = 40u;
+
+	[[nodiscard]] constexpr std::uint8_t ModQualityPct(std::uint8_t a_temperingQualityPct, bool a_crafted) noexcept
+	{
+		const std::uint32_t total = static_cast<std::uint32_t>(a_temperingQualityPct) + (a_crafted ? kCraftedQualityBonusPct : 0u);
+		return static_cast<std::uint8_t>(total > kMaxModQualityPct ? kMaxModQualityPct : total);
+	}
 
 	inline constexpr std::uint8_t kModTierRangeBetter = 4u;
 
@@ -206,15 +218,27 @@ namespace CalamityAffixes
 		}
 	};
 
+	// The weight a roll uses: the curve above, with quality boosting the
+	// better side. Without quality it is the curve unchanged.
+	[[nodiscard]] constexpr std::uint32_t ModTierRollWeight(const ModTierRange& a_range, std::uint8_t a_tier) noexcept
+	{
+		const auto weight = ModTierWeight(a_range, a_tier);
+		if (a_range.qualityPct == 0u) {
+			return weight;
+		}
+		const std::uint32_t scale = a_tier < a_range.target ? 100u + a_range.qualityPct : 100u;
+		return weight * scale;
+	}
+
 	[[nodiscard]] constexpr std::uint8_t RollModTier(const ModTierRange& a_range, ModRng& a_rng) noexcept
 	{
 		std::uint32_t total = 0u;
 		for (std::uint8_t tier = a_range.best; tier <= a_range.worst; ++tier) {
-			total += ModTierWeight(a_range, tier);
+			total += ModTierRollWeight(a_range, tier);
 		}
 		std::uint32_t pick = a_rng.Below(total);
 		for (std::uint8_t tier = a_range.best; tier <= a_range.worst; ++tier) {
-			const auto weight = ModTierWeight(a_range, tier);
+			const auto weight = ModTierRollWeight(a_range, tier);
 			if (pick < weight) {
 				return tier;
 			}
@@ -235,6 +259,88 @@ namespace CalamityAffixes
 		std::uint8_t count{ 0u };
 	};
 
+	[[nodiscard]] constexpr bool HasMod(const RolledMods& a_mods, ModKey a_key) noexcept
+	{
+		for (std::uint8_t i = 0; i < a_mods.count; ++i) {
+			if (a_mods.mods[i].key == a_key) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	[[nodiscard]] constexpr std::uint32_t CountModSide(const RolledMods& a_mods, bool a_prefix) noexcept
+	{
+		std::uint32_t n = 0u;
+		for (std::uint8_t i = 0; i < a_mods.count; ++i) {
+			if (const auto* mod = FindModDefinition(a_mods.mods[i].key); mod && mod->prefix == a_prefix) {
+				++n;
+			}
+		}
+		return n;
+	}
+
+	// Adds one random mod the item can take: a side with room (picked evenly
+	// when both have room), then a mod of that side it does not have yet
+	// (and not a_exclude), at a rolled tier. False when nothing fits.
+	constexpr bool AddRandomMod(
+		RolledMods& a_mods,
+		ModPool a_pool,
+		std::uint8_t a_classBit,
+		std::uint32_t a_maxPerSide,
+		const ModTierRange& a_allowed,
+		ModRng& a_rng,
+		ModKey a_exclude = ModKey::kNone) noexcept
+	{
+		if (a_mods.count >= a_mods.mods.size()) {
+			return false;
+		}
+		auto fits = [&](const ModDefinition& a_mod, bool a_prefix) {
+			return ModFitsItem(a_mod, a_pool, a_classBit) && a_mod.prefix == a_prefix && a_mod.key != a_exclude &&
+			       !HasMod(a_mods, a_mod.key);
+		};
+		auto available = [&](bool a_prefix) {
+			std::uint32_t n = 0u;
+			for (const auto& mod : kModDefinitions) {
+				if (fits(mod, a_prefix)) {
+					++n;
+				}
+			}
+			return n;
+		};
+		const bool prefixOpen = CountModSide(a_mods, true) < a_maxPerSide && available(true) > 0u;
+		const bool suffixOpen = CountModSide(a_mods, false) < a_maxPerSide && available(false) > 0u;
+		if (!prefixOpen && !suffixOpen) {
+			return false;
+		}
+		const bool prefix = prefixOpen && (!suffixOpen || a_rng.Below(2u) == 0u);
+		std::uint32_t pick = a_rng.Below(available(prefix));
+		for (const auto& mod : kModDefinitions) {
+			if (!fits(mod, prefix)) {
+				continue;
+			}
+			if (pick == 0u) {
+				a_mods.mods[a_mods.count++] = RolledMod{ mod.key, RollModTier(a_allowed, a_rng) };
+				return true;
+			}
+			--pick;
+		}
+		return false;
+	}
+
+	[[nodiscard]] constexpr std::uint32_t MaxModsPerSide(ItemRarity a_rarity) noexcept
+	{
+		switch (a_rarity) {
+		case ItemRarity::kMagic:
+			return 1u;
+		case ItemRarity::kRare:
+			return 3u;
+		case ItemRarity::kNormal:
+		default:
+			return 0u;
+		}
+	}
+
 	// Magic: one or two mods, at most one prefix and one suffix. Rare: three to
 	// six, at most three of each. Normal: none. A mod never appears twice.
 	[[nodiscard]] constexpr RolledMods RollItemMods(
@@ -246,66 +352,148 @@ namespace CalamityAffixes
 	{
 		RolledMods out{};
 		std::uint32_t wanted = 0u;
-		std::uint32_t maxPerSide = 0u;
 		switch (a_rarity) {
 		case ItemRarity::kMagic:
 			wanted = 1u + a_rng.Below(2u);
-			maxPerSide = 1u;
 			break;
 		case ItemRarity::kRare:
 			wanted = 3u + a_rng.Below(4u);
-			maxPerSide = 3u;
 			break;
 		case ItemRarity::kNormal:
 		default:
 			return out;
 		}
-
-		std::uint32_t prefixes = 0u;
-		std::uint32_t suffixes = 0u;
-		auto taken = [&](ModKey a_key) {
-			for (std::uint8_t i = 0; i < out.count; ++i) {
-				if (out.mods[i].key == a_key) {
-					return true;
-				}
-			}
-			return false;
-		};
-		auto available = [&](bool a_prefix) {
-			std::uint32_t n = 0u;
-			for (const auto& mod : kModDefinitions) {
-				if (ModFitsItem(mod, a_pool, a_classBit) && mod.prefix == a_prefix && !taken(mod.key)) {
-					++n;
-				}
-			}
-			return n;
-		};
-
-		while (out.count < wanted && out.count < out.mods.size()) {
-			const bool prefixOpen = prefixes < maxPerSide && available(true) > 0u;
-			const bool suffixOpen = suffixes < maxPerSide && available(false) > 0u;
-			if (!prefixOpen && !suffixOpen) {
-				break;
-			}
-			const bool prefix = prefixOpen && (!suffixOpen || a_rng.Below(2u) == 0u);
-			std::uint32_t pick = a_rng.Below(available(prefix));
-			for (const auto& mod : kModDefinitions) {
-				if (!ModFitsItem(mod, a_pool, a_classBit) || mod.prefix != prefix || taken(mod.key)) {
-					continue;
-				}
-				if (pick == 0u) {
-					out.mods[out.count++] = RolledMod{ mod.key, RollModTier(a_allowed, a_rng) };
-					break;
-				}
-				--pick;
-			}
-			if (prefix) {
-				++prefixes;
-			} else {
-				++suffixes;
-			}
+		while (out.count < wanted && AddRandomMod(out, a_pool, a_classBit, MaxModsPerSide(a_rarity), a_allowed, a_rng)) {
 		}
 		return out;
+	}
+
+	// Phase 5 currency. Each returns what happened; on anything but kApplied
+	// the item is unchanged and the orb is not spent.
+	enum class CurrencyOrb : std::uint8_t
+	{
+		kTransmutation,
+		kRegal,
+		kExalted,
+		kChaos,
+		kScouring,
+		kIdentify,
+	};
+	inline constexpr std::uint8_t kCurrencyOrbCount = 6u;
+
+	enum class OrbOutcome : std::uint8_t
+	{
+		kApplied,
+		kWrongRarity,   // e.g. Transmutation on a Magic item
+		kNoRoom,        // Exalted on a full Rare
+		kNoMods,        // Chaos or Scouring with nothing to change
+		kNothingFits,   // the pool has no mod left to add
+		kNotModOrb,     // Identify is handled by the caller
+	};
+
+	// Phase 5: fire, frost and shock resistance fall 1% per player level, with
+	// no floor (-50% at level 50). The runtime applies it and keeps it out of
+	// saves.
+	inline constexpr float kResistancePenaltyPerLevel = 1.0f;
+
+	[[nodiscard]] constexpr float LevelResistancePenalty(std::uint16_t a_level) noexcept
+	{
+		return -kResistancePenaltyPerLevel * static_cast<float>(a_level);
+	}
+
+	// The MISC record each orb is (runtime, EventBridge.Currency.cpp).
+	[[nodiscard]] const char* CurrencyOrbEditorId(CurrencyOrb a_orb) noexcept;
+
+	struct OrbItem
+	{
+		ItemRarity rarity{ ItemRarity::kNormal };
+		RolledMods mods{};
+	};
+
+	[[nodiscard]] constexpr OrbOutcome ApplyModOrb(
+		CurrencyOrb a_orb,
+		OrbItem& a_item,
+		ModPool a_pool,
+		std::uint8_t a_classBit,
+		const ModTierRange& a_allowed,
+		ModRng& a_rng) noexcept
+	{
+		OrbItem next = a_item;
+		switch (a_orb) {
+		case CurrencyOrb::kTransmutation:
+			if (next.rarity != ItemRarity::kNormal) {
+				return OrbOutcome::kWrongRarity;
+			}
+			next.rarity = ItemRarity::kMagic;
+			next.mods = RollItemMods(a_pool, a_classBit, ItemRarity::kMagic, a_allowed, a_rng);
+			if (next.mods.count == 0u) {
+				return OrbOutcome::kNothingFits;
+			}
+			break;
+		case CurrencyOrb::kRegal: {
+			if (next.rarity != ItemRarity::kMagic) {
+				return OrbOutcome::kWrongRarity;
+			}
+			next.rarity = ItemRarity::kRare;
+			// Keeps its mods, adds one to four, and is topped up to the
+			// three a Rare always has.
+			const std::uint32_t adds = 1u + a_rng.Below(4u);
+			std::uint32_t added = 0u;
+			while (added < adds &&
+				   AddRandomMod(next.mods, a_pool, a_classBit, MaxModsPerSide(ItemRarity::kRare), a_allowed, a_rng)) {
+				++added;
+			}
+			while (next.mods.count < MinModsForRarity(ItemRarity::kRare) &&
+				   AddRandomMod(next.mods, a_pool, a_classBit, MaxModsPerSide(ItemRarity::kRare), a_allowed, a_rng)) {
+				++added;
+			}
+			if (added == 0u) {
+				return OrbOutcome::kNothingFits;
+			}
+			break;
+		}
+		case CurrencyOrb::kExalted:
+			if (next.rarity != ItemRarity::kRare) {
+				return OrbOutcome::kWrongRarity;
+			}
+			if (next.mods.count >= MaxModsForRarity(ItemRarity::kRare)) {
+				return OrbOutcome::kNoRoom;
+			}
+			if (!AddRandomMod(next.mods, a_pool, a_classBit, MaxModsPerSide(ItemRarity::kRare), a_allowed, a_rng)) {
+				return OrbOutcome::kNothingFits;
+			}
+			break;
+		case CurrencyOrb::kChaos: {
+			if (next.rarity == ItemRarity::kNormal) {
+				return OrbOutcome::kWrongRarity;
+			}
+			if (next.mods.count == 0u) {
+				return OrbOutcome::kNoMods;
+			}
+			// One random mod is replaced by a different one (either side).
+			const auto index = static_cast<std::uint8_t>(a_rng.Below(next.mods.count));
+			const auto removed = next.mods.mods[index].key;
+			for (std::uint8_t i = index; i + 1u < next.mods.count; ++i) {
+				next.mods.mods[i] = next.mods.mods[i + 1u];
+			}
+			next.mods.mods[--next.mods.count] = RolledMod{};
+			if (!AddRandomMod(next.mods, a_pool, a_classBit, MaxModsPerSide(next.rarity), a_allowed, a_rng, removed)) {
+				return OrbOutcome::kNothingFits;
+			}
+			break;
+		}
+		case CurrencyOrb::kScouring:
+			if (next.rarity == ItemRarity::kNormal && next.mods.count == 0u) {
+				return OrbOutcome::kNoMods;
+			}
+			next = OrbItem{};
+			break;
+		case CurrencyOrb::kIdentify:
+		default:
+			return OrbOutcome::kNotModOrb;
+		}
+		a_item = next;
+		return OrbOutcome::kApplied;
 	}
 
 	// The affix id gen_mods.py gave a mod tier's entry.

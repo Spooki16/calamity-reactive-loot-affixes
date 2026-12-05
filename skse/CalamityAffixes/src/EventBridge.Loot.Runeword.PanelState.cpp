@@ -1,5 +1,7 @@
 #include "CalamityAffixes/AffixCraftingPolicy.h"
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/ItemClassificationRuntime.h"
+#include "CalamityAffixes/ModTokens.h"
 #include "CalamityAffixes/EquippedBuildSummaryPolicy.h"
 #include "CalamityAffixes/LootRollSelection.h"
 #include "CalamityAffixes/PluginEditorIds.h"
@@ -326,6 +328,31 @@ namespace CalamityAffixes
             }
             if (_runewordState.selectedBaseKey) {
                 panelState.selectedUnidentified = IsInstanceUnidentified(*_runewordState.selectedBaseKey);
+                // Phase 5: what the orb buttons need to know.
+                const auto key = *_runewordState.selectedBaseKey;
+                if (const auto it = _instanceTrackingState.itemStates.find(key); it != _instanceTrackingState.itemStates.end()) {
+                    panelState.selectedRarity = static_cast<std::uint32_t>(it->second.rarity);
+                    panelState.selectedCorrupted = it->second.IsCorrupted();
+                }
+                if (const auto it = _instanceTrackingState.instanceAffixes.find(key); it != _instanceTrackingState.instanceAffixes.end()) {
+                    const auto& table = ModTokenTable();
+                    for (const auto token : it->second) {
+                        if (table.contains(token)) {
+                            ++panelState.selectedModCount;
+                        }
+                    }
+                }
+                RE::InventoryEntryData* selectedEntry = nullptr;
+                RE::ExtraDataList* selectedXList = nullptr;
+                if (ResolvePlayerInventoryInstance(key, selectedEntry, selectedXList) && selectedEntry && selectedEntry->object) {
+                    panelState.selectedCanTakeMods = ModPoolFor(ClassifyItemForm(selectedEntry->object)).has_value();
+                    panelState.selectedQualityPct = ResolveInstanceModQuality(key, selectedXList);
+                }
+            }
+            for (std::uint8_t orb = 0u; orb < kCurrencyOrbCount; ++orb) {
+                if (auto* item = PluginEditorIds::Lookup<RE::TESObjectMISC>(CurrencyOrbEditorId(static_cast<CurrencyOrb>(orb)))) {
+                    panelState.orbsOwned[orb] = std::max(0, player->GetItemCount(item));
+                }
             }
             if (auto* item = PluginEditorIds::Lookup<RE::TESObjectMISC>("CAFF_Misc_ScouringOrb")) {
                 panelState.scouringOrbsKnown = true;

@@ -1728,7 +1728,8 @@ public sealed class RepoSpecRegressionTests
 
     // Itemization phase 3a appends generated implicit records (editor IDs
     // containing "_IMPLICIT_") after every pinned record, and phase 3d appends
-    // tiered mod records (CAFF_*_MOD_*) after those. They
+    // tiered mod records (CAFF_*_MOD_*) after those, and phase 5 appends the
+    // new currency orbs (CAFF_Misc_Orb*) after the mods. They
     // must form one contiguous block at the very end, starting at the old
     // NextFormID; the stable allocation before them is what the pins check.
     private static AllocationRecord[] StableAllocation(AllocationRecord[] allocation)
@@ -1737,7 +1738,8 @@ public sealed class RepoSpecRegressionTests
             record.EditorId.Contains("_IMPLICIT_", StringComparison.Ordinal) ||
             record.EditorId.StartsWith("CAFF_INTERNAL_MOD_", StringComparison.Ordinal) ||
             record.EditorId.StartsWith("CAFF_MGEF_MOD_", StringComparison.Ordinal) ||
-            record.EditorId.StartsWith("CAFF_SPEL_MOD_", StringComparison.Ordinal);
+            record.EditorId.StartsWith("CAFF_SPEL_MOD_", StringComparison.Ordinal) ||
+            record.EditorId.StartsWith("CAFF_Misc_Orb", StringComparison.Ordinal);
 
         var tail = Enumerable.Reverse(allocation).TakeWhile(IsImplicit).Count();
         Assert.Equal(tail, allocation.Count(IsImplicit));

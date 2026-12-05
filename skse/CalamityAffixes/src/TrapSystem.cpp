@@ -44,6 +44,7 @@ namespace CalamityAffixes::TrapSystem
 			if (bridge->WantsModTick()) {
 				bridge->TickMods();
 			}
+			bridge->SyncLevelResistancePenalty();
 		}
 	}
 
@@ -63,9 +64,7 @@ namespace CalamityAffixes::TrapSystem
 					continue;
 				}
 				// The same game-thread tick also keeps the bow draw speed in sync.
-				if (!bridge->HasActiveTraps() && !bridge->WantsBowDrawSpeedSync() && !bridge->WantsModTick()) {
-					continue;
-				}
+				// The level resistance penalty is synced every tick (it is cheap).
 
 				auto* tasks = SKSE::GetTaskInterface();
 				if (!tasks) {

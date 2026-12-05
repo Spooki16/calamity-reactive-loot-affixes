@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 5: currency orbs, quality, level resistance penalty
+
+- New currency: Orb of Transmutation (Normal → Magic, 1–2 mods), Regal Orb (Magic → Rare, keeps its mods and adds 1–4, at least 3 in all), Exalted Orb (adds a mod to a Rare with fewer than 6). The Reforge Orb is now the Chaos Orb: on tiered mods it replaces one random mod with a different one. The Scouring Orb removes every mod (and older Calamity affixes, never a runeword) and makes the item Normal. Orbs refuse unidentified and corrupted items and are only spent when they change the item. Rules in `ApplyModOrb` (`ModPolicy.h`); runtime in `src/EventBridge.Currency.cpp`.
+- Corpse drops: Transmutation 15%, Regal 4%, Exalted 1% (`DropPolicy.h`), times the loot source multiplier; Chaos keeps the Reforge Orb's rate. The three new orbs are appended records after the mods (`keywords.appended.currency.json`), so no existing FormID moves.
+- Panel: an orb row (Transmutation, Regal, Exalted, Chaos, Scouring) with counts, shown for items that take mods; the older Reforge and Scour controls stay for items that don't. Scouring asks twice.
+- Inventory hotkeys: with an item hovered, Shift+1 Transmutation, Shift+2 Regal, Shift+3 Exalted, Shift+4 Chaos, Shift+5 Scouring, Shift+6 Identify. A copy is split off a plain stack first.
+- Quality: tempering gives 0–20% (Fine 4% … Legendary 20%); weapons and armour crafted at a forge are marked Crafted and get 20% more, up to 40%. Each 1% adds 1% weight to tiers better than the item's target tier in every roll an orb makes. The tooltip header shows "Crafted"; the panel shows the item's quality.
+- Fire, frost and shock resistance fall 1% per player level, with no floor (−50% at level 50). The runtime applies it on its tick, takes it off before every save and forgets it on load, like the bow draw speed.
+
 ### Itemization rework, phase 4c: rarity in item names
 
 - Magic and Rare items carry a rarity tag at the end of their name ("Iron Sword** [Rare]"), so the rarity shows in every menu, including the vanilla and SkyUI inventory. Unidentified items show the tag but not the affix-count stars. The tag is added when the item drops and refreshed on identify and debug rarity changes; returning an item to Normal takes it off. Inventory Interface Information Injector cannot colour item names per instance, hence the tag.

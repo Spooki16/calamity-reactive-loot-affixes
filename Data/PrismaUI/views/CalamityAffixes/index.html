@@ -406,6 +406,15 @@
                       >Cost: 2 Reforge Orbs / 비용: 재련 오브 2개</div>
                     </div>
                   </details>
+                  <!-- Phase 5 currency orbs on tiered mods; Shift+1-6 in the inventory does the same. -->
+                  <div id="orbActionGrid" class="rwItemActionGrid orbActionGrid" hidden>
+                    <button class="cpButton orbButton" type="button" data-orb-index="0" disabled>Transmutation / 변환</button>
+                    <button class="cpButton orbButton" type="button" data-orb-index="1" disabled>Regal / 제왕</button>
+                    <button class="cpButton orbButton" type="button" data-orb-index="2" disabled>Exalted / 고귀</button>
+                    <button class="cpButton orbButton" type="button" data-orb-index="3" disabled>Chaos / 혼돈</button>
+                    <button class="cpButton cpDangerButton orbButton" type="button" data-orb-index="4" disabled>Scouring / 정제</button>
+                    <div id="orbQualityMeta" class="cpContextMeta orbQualityMeta"></div>
+                  </div>
                   <!-- Reading order follows the crafting flow: identify, refine, grow, full reroll. -->
                   <div class="rwItemActionGrid affixMutationGrid">
                     <button id="affixIdentifyButton" class="cpButton" type="button" disabled>Identify / 확인</button>

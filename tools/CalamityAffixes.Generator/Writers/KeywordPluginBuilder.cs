@@ -337,7 +337,7 @@ public static class KeywordPluginBuilder
         const string sharedFragmentModel = @"Clutter\SoulGem\SoulGemPiece01.nif";
         var item = mod.MiscItems.AddNew();
         item.EditorID = "CAFF_Misc_ReforgeOrb";
-        item.Name = "Reforge Orb";
+        item.Name = "Chaos Orb";
         item.Weight = 0.0f;
         item.Value = 0;
         item.Model = new Model { File = sharedFragmentModel };

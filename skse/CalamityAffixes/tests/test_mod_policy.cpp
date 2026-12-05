@@ -186,3 +186,148 @@ static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{ .flatFire = 4
 static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{ .increasedFirePct = 50.0f }).fire, 0.0f));
 static_assert(Near(ApplyWeaponModsToDamage(10.0f, WeaponModTotals{}).physical, 10.0f));
 static_assert(Near(SprintStaminaRefund(-1.0f, 30.0f), 0.0f));
+
+// Phase 5: quality weights the better tiers; crafted items get 20% more.
+static_assert(ModQualityPct(0u, false) == 0u);
+static_assert(ModQualityPct(20u, false) == 20u);
+static_assert(ModQualityPct(0u, true) == 20u);
+static_assert(ModQualityPct(20u, true) == kMaxModQualityPct);
+static_assert(ModQualityPct(40u, true) == kMaxModQualityPct, "never above 40%");
+namespace
+{
+	constexpr ModTierRange WithQuality(ModTierRange a_range, std::uint8_t a_quality)
+	{
+		a_range.qualityPct = a_quality;
+		return a_range;
+	}
+}
+// No quality: the curve unchanged. 40%: one tier better weighs 10 * 140 against
+// the target's 20 * 100.
+static_assert(ModTierRollWeight(ModAllowedTiers(kTiersIron, 60u), 7u) == 10u);
+static_assert(ModTierRollWeight(WithQuality(ModAllowedTiers(kTiersIron, 60u), 40u), 7u) == 1400u);
+static_assert(ModTierRollWeight(WithQuality(ModAllowedTiers(kTiersIron, 60u), 40u), 8u) == 2000u);
+static_assert(ModTierRollWeight(WithQuality(ModAllowedTiers(kTiersIron, 60u), 40u), 10u) == 1600u);
+namespace
+{
+	constexpr int BetterRolls(std::uint8_t a_quality)
+	{
+		ModRng rng{ 99u };
+		const auto range = WithQuality(ModAllowedTiers(kTiersIron, 60u), a_quality);
+		int better = 0;
+		for (int i = 0; i < 400; ++i) {
+			better += RollModTier(range, rng) < range.target ? 1 : 0;
+		}
+		return better;
+	}
+}
+static_assert(BetterRolls(40u) > BetterRolls(0u), "quality makes better tiers more common");
+
+// Phase 5: orbs.
+namespace
+{
+	constexpr auto kSteelRange = ModAllowedTiers(kTiersSteel, 60u);
+
+	constexpr bool SidesWithinCaps(const OrbItem& a_item)
+	{
+		const auto cap = MaxModsPerSide(a_item.rarity);
+		return CountModSide(a_item.mods, true) <= cap && CountModSide(a_item.mods, false) <= cap;
+	}
+
+	constexpr bool NoDuplicates(const RolledMods& a_mods)
+	{
+		for (std::uint8_t i = 0; i < a_mods.count; ++i) {
+			for (std::uint8_t j = i + 1u; j < a_mods.count; ++j) {
+				if (a_mods.mods[i].key == a_mods.mods[j].key) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	constexpr bool OrbLadder()
+	{
+		for (std::uint64_t seed = 1u; seed <= 20u; ++seed) {
+			ModRng rng{ seed };
+			OrbItem item{};
+			// Only Transmutation works on Normal.
+			if (ApplyModOrb(CurrencyOrb::kRegal, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kWrongRarity ||
+				ApplyModOrb(CurrencyOrb::kExalted, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kWrongRarity ||
+				ApplyModOrb(CurrencyOrb::kChaos, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kWrongRarity ||
+				ApplyModOrb(CurrencyOrb::kScouring, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kNoMods) {
+				return false;
+			}
+			if (ApplyModOrb(CurrencyOrb::kTransmutation, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kApplied ||
+				item.rarity != ItemRarity::kMagic || item.mods.count < 1u || item.mods.count > 2u || !SidesWithinCaps(item)) {
+				return false;
+			}
+			const auto magicMods = item.mods;
+			if (ApplyModOrb(CurrencyOrb::kRegal, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kApplied ||
+				item.rarity != ItemRarity::kRare || item.mods.count < 3u || !SidesWithinCaps(item) || !NoDuplicates(item.mods)) {
+				return false;
+			}
+			// Regal keeps the Magic mods.
+			for (std::uint8_t i = 0; i < magicMods.count; ++i) {
+				if (!HasMod(item.mods, magicMods.mods[i].key)) {
+					return false;
+				}
+			}
+			// Exalt until full, then it refuses and leaves the item alone.
+			while (item.mods.count < 6u) {
+				const auto before = item.mods.count;
+				if (ApplyModOrb(CurrencyOrb::kExalted, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kApplied ||
+					item.mods.count != before + 1u || !SidesWithinCaps(item) || !NoDuplicates(item.mods)) {
+					return false;
+				}
+			}
+			const auto full = item.mods;
+			if (ApplyModOrb(CurrencyOrb::kExalted, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kNoRoom ||
+				item.mods.count != full.count) {
+				return false;
+			}
+			// Chaos changes exactly one mod and keeps the count.
+			if (ApplyModOrb(CurrencyOrb::kChaos, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kApplied ||
+				item.mods.count != full.count || !SidesWithinCaps(item) || !NoDuplicates(item.mods)) {
+				return false;
+			}
+			std::uint32_t kept = 0u;
+			for (std::uint8_t i = 0; i < full.count; ++i) {
+				kept += HasMod(item.mods, full.mods[i].key) ? 1u : 0u;
+			}
+			if (kept != full.count - 1u) {
+				return false;
+			}
+			// Scouring returns a Normal item without mods.
+			if (ApplyModOrb(CurrencyOrb::kScouring, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kApplied ||
+				item.rarity != ItemRarity::kNormal || item.mods.count != 0u) {
+				return false;
+			}
+			if (ApplyModOrb(CurrencyOrb::kIdentify, item, ModPool::kWeapon, 0u, kSteelRange, rng) != OrbOutcome::kNotModOrb) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	constexpr bool ChaosOnMagicStaysMagic()
+	{
+		for (std::uint64_t seed = 1u; seed <= 20u; ++seed) {
+			ModRng rng{ seed };
+			OrbItem item{};
+			(void)ApplyModOrb(CurrencyOrb::kTransmutation, item, ModPool::kRing, 0u, kSteelRange, rng);
+			const auto count = item.mods.count;
+			if (ApplyModOrb(CurrencyOrb::kChaos, item, ModPool::kRing, 0u, kSteelRange, rng) != OrbOutcome::kApplied ||
+				item.rarity != ItemRarity::kMagic || item.mods.count != count || !SidesWithinCaps(item)) {
+				return false;
+			}
+		}
+		return true;
+	}
+}
+static_assert(OrbLadder());
+static_assert(ChaosOnMagicStaysMagic());
+
+// Phase 5: -1% fire, frost and shock resistance per level, no floor.
+static_assert(Near(LevelResistancePenalty(1u), -1.0f));
+static_assert(Near(LevelResistancePenalty(50u), -50.0f));
+static_assert(Near(LevelResistancePenalty(120u), -120.0f));

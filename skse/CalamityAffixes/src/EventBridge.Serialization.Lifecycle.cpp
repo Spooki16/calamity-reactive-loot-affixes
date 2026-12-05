@@ -25,6 +25,7 @@ namespace CalamityAffixes
 		}
 		_instanceTrackingState.appliedPassiveSpells.clear();
 		ForgetBowDrawSpeed();
+		ForgetLevelResistancePenalty();
 		_bowDrawSpeed.wanted.store(false, std::memory_order_relaxed);
 		_instanceTrackingState.instanceAffixes.clear();
 		_instanceTrackingState.selectedReforgeCounts.clear();
@@ -59,6 +60,7 @@ namespace CalamityAffixes
 
 	void EventBridge::OnPostLoadGame()
 	{
+		_levelResistReady.store(true, std::memory_order_relaxed);
 		const std::scoped_lock lock(_stateMutex);
 		// Also discard events captured during world restoration, not just tasks
 		// already pending when PreLoad/serialization started.
@@ -77,6 +79,7 @@ namespace CalamityAffixes
 
 	void EventBridge::OnNewGame()
 	{
+		_levelResistReady.store(true, std::memory_order_relaxed);
 		const std::scoped_lock lock(_stateMutex);
 		// A new game only ever has the current effects.
 		_staleStatModifiersMigrated = true;
@@ -90,6 +93,8 @@ namespace CalamityAffixes
 		_combatState.echoStrike.Reset();
 		_combatState.ResetStatusState();
 		ForgetBowDrawSpeed();
+		ForgetLevelResistancePenalty();
+		_levelResistReady.store(false, std::memory_order_relaxed);
 		Hooks::InvalidateDeferredTasks();
 		Hooks::ClearRuntimeState();
 	}
@@ -106,6 +111,7 @@ namespace CalamityAffixes
 		ClearTrapRuntimeState("pre-save");
 		// The trap worker puts the bow draw speed back on its next tick.
 		RemoveBowDrawSpeed();
+		RemoveLevelResistancePenalty();
 		SweepAbandonedWorldItemTransits();
 		if (_loot.debugLog) {
 			SKSE::log::debug(

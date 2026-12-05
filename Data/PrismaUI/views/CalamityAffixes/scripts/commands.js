@@ -333,7 +333,34 @@ function dispatchPanelCommand(button) {
     runewordConfirmation = null;
   }
 
-  if (command.startsWith("affix.identify:") || command.startsWith("affix.reforge:") || command.startsWith("affix.scour:") ||
+  // Phase 5: currency orbs. Scouring removes every mod, so it asks twice.
+  if (command.startsWith("orb.apply:")) {
+    const orbState = resolveOrbActionState(runewordPanelState);
+    const orb = orbState.orbs.find((entry) => entry.command === command);
+    if (!orb || !orb.enabled || affixCraftPendingState) return true;
+    if (orb.index === 4) {
+      const signature = `${command}:${orbState.modCount}`;
+      if (!scourConfirmation || scourConfirmation.signature !== signature || Date.now() > scourConfirmation.until) {
+        scourConfirmation = { signature, until: Date.now() + 6000 };
+        showActionFeedback(t(
+          "Click Scouring again within 6 seconds to remove every mod. The item becomes Normal.",
+          "6초 안에 정제를 다시 누르면 모든 모드가 사라지고 일반 등급이 됩니다."
+        ));
+        return true;
+      }
+    }
+    scourConfirmation = null;
+    const pending = { command };
+    affixCraftPendingState = pending;
+    schedulePanelRender(panelRenderSection.runewordPanelState);
+    window.setTimeout(() => {
+      if (affixCraftPendingState !== pending) return;
+      affixCraftPendingState = null;
+      showActionFeedback(t("No response from crafting. Check the item and try again.", "제작 응답이 없습니다. 장비를 확인한 뒤 다시 시도하세요."));
+      schedulePanelRender(panelRenderSection.runewordPanelState);
+    }, 8000);
+    // Falls through to the shared send below.
+  } else if (command.startsWith("affix.identify:") || command.startsWith("affix.reforge:") || command.startsWith("affix.scour:") ||
     command.startsWith("runeword.remove:") || command.startsWith("currency.exchange:")) {
     const action = resolveRunewordPanelActionState(runewordPanelState);
     const allowed = (action.identifyEnabled && command === action.identifyCommand) ||

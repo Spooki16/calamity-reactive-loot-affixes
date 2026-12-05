@@ -16,6 +16,11 @@ namespace CalamityAffixes
 	inline constexpr std::uint32_t kDropMagicPct = 35u;
 	inline constexpr std::uint32_t kDropRarePct = 100u - kDropNormalPct - kDropMagicPct;
 	static_assert(kDropNormalPct >= 25u && kDropMagicPct >= 25u);
+	// Phase 5: chance per corpse for each new orb (before the loot source
+	// multiplier). Chaos keeps the Reforge Orb's rate.
+	inline constexpr float kDropTransmutationOrbPct = 15.0f;
+	inline constexpr float kDropRegalOrbPct = 4.0f;
+	inline constexpr float kDropExaltedOrbPct = 1.0f;
 
 	// a_roll is uniform in [0, 100).
 	[[nodiscard]] constexpr ItemRarity DropRarityForRoll(std::uint32_t a_roll) noexcept

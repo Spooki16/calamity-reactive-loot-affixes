@@ -302,6 +302,32 @@
                     return true;
                 }
 
+                // Phase 5: orb.apply:<orb 0-5>:<selected instance key>
+                if (a_command.starts_with("orb.apply:")) {
+                    const auto payload = a_command.substr(std::string_view("orb.apply:").size());
+                    const auto separator = payload.find(':');
+                    auto* bridge = CalamityAffixes::EventBridge::GetSingleton();
+                    const auto orbIndex = separator == std::string_view::npos ? std::nullopt :
+                        ParseUiCommandUint64(payload.substr(0, separator));
+                    const auto baseKey = separator == std::string_view::npos ? std::nullopt :
+                        ParseUiCommandUint64(payload.substr(separator + 1u));
+                    if (!bridge || !orbIndex || *orbIndex >= CalamityAffixes::kCurrencyOrbCount || !baseKey || *baseKey == 0u) {
+                        if (bridge) {
+                            g_runewordCache.panelStateJson.clear();
+                            RefreshRunewordPanelBindings(*bridge, false);
+                        }
+                        PushUiFeedback("Invalid crafting selection. Select the base again.");
+                        return true;
+                    }
+                    const auto outcome = bridge->ApplyCurrencyOrbToSelected(
+                        static_cast<CalamityAffixes::CurrencyOrb>(*orbIndex), *baseKey);
+                    g_runewordCache.panelStateJson.clear();
+                    RefreshRunewordPanelBindings(*bridge, false);
+                    PushSelectedTooltipSnapshot(true);
+                    PushUiFeedback(outcome.message);
+                    return true;
+                }
+
                 if (a_command == "currency.exchange:reforge" || a_command == "currency.exchange:scour") {
                     auto* bridge = CalamityAffixes::EventBridge::GetSingleton();
                     if (!bridge) {

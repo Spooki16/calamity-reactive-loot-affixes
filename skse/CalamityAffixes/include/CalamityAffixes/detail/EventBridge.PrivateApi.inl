@@ -92,6 +92,9 @@
 			std::uint64_t a_instanceKey,
 			RE::InventoryEntryData* a_entry,
 			RE::ExtraDataList* a_xList);
+		// Phase 5: currency orbs (EventBridge.Currency.cpp). Lock held.
+		[[nodiscard]] OperationResult ApplyCurrencyOrbToInstance(CurrencyOrb a_orb, std::uint64_t a_instanceKey);
+		[[nodiscard]] std::uint8_t ResolveInstanceModQuality(std::uint64_t a_instanceKey, const RE::ExtraDataList* a_xList) const;
 		// Phase 3e: redraw the open inventory's numbers after stat changes.
 		static void RequestInventoryMenuRefresh();
 		// Phase 3d: the worn item's tiered mods the plugin applies itself.

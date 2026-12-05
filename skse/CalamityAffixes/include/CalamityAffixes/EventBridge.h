@@ -167,6 +167,11 @@ namespace CalamityAffixes
 			std::atomic_bool active{ false };
 		};
 		BowDrawSpeedState _bowDrawSpeed{};
+		// Phase 5: the level resistance penalty the runtime added to fire,
+		// frost and shock resistance (removed before every save).
+		float _levelResistApplied{ 0.0f };
+		// Set once a save is loaded or a new game starts; cleared on pre-load.
+		std::atomic_bool _levelResistReady{ false };
 		// Debug test plan: set while a low-health check runs for unrouted damage.
 		bool _lowHealthFromUnroutedDamage{ false };
 

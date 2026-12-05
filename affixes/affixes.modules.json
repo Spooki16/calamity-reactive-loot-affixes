@@ -21,7 +21,8 @@
     ],
     "appendedRecords": [
       "modules/keywords.appended.implicits.json",
-      "modules/keywords.appended.mods.json"
+      "modules/keywords.appended.mods.json",
+      "modules/keywords.appended.currency.json"
     ]
   }
 }

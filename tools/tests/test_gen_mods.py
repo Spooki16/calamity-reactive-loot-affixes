@@ -63,7 +63,8 @@ class GenModsTests(unittest.TestCase):
     def test_mod_records_come_after_the_implicits(self) -> None:
         manifest = json.loads((gen_mods.REPO / "affixes" / "affixes.modules.json").read_text(encoding="utf-8"))
         appended = manifest["keywords"]["appendedRecords"]
-        self.assertEqual(appended[-1], "modules/keywords.appended.mods.json")
+        # Phase 5 appends the currency orbs after the mods.
+        self.assertEqual(appended[-1], "modules/keywords.appended.currency.json")
         self.assertLess(appended.index("modules/keywords.appended.implicits.json"), appended.index("modules/keywords.appended.mods.json"))
 
 

@@ -75,6 +75,26 @@ namespace CalamityAffixes
 		};
 
 		ItemizationMenuSink g_itemizationMenuSink;
+
+		// Phase 5: a weapon or armour made at a forge is marked crafted (+20%
+		// mod quality). Enchanting also sends this event; it is skipped.
+		class ItemCraftedSink final : public RE::BSTEventSink<RE::ItemCrafted::Event>
+		{
+		public:
+			RE::BSEventNotifyControl ProcessEvent(
+				const RE::ItemCrafted::Event* a_event,
+				RE::BSTEventSource<RE::ItemCrafted::Event>*) override
+			{
+				if (a_event && a_event->item && !a_event->unk09) {
+					if (auto* object = a_event->item->As<RE::TESBoundObject>()) {
+						EventBridge::GetSingleton()->NoteItemCrafted(object);
+					}
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		};
+
+		ItemCraftedSink g_itemCraftedSink;
 	}
 
 	EventBridge* EventBridge::GetSingleton()
@@ -107,6 +127,9 @@ namespace CalamityAffixes
 		if (auto* ui = RE::UI::GetSingleton()) {
 			ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_statusPauseMenuSink);
 			ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_itemizationMenuSink);
+		}
+		if (auto* crafted = RE::ItemCrafted::GetEventSource()) {
+			crafted->AddEventSink(&g_itemCraftedSink);
 		}
 		SKSE::log::info("CalamityAffixes: event ingress uses nonblocking state admission and generation-scoped FIFO deferral (combat-lock test).");
 	}

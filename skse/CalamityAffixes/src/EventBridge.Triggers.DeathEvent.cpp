@@ -1,4 +1,5 @@
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/DropPolicy.h"
 
 #include "CalamityAffixes/ActorTierQueries.h"
 #include "CalamityAffixes/CorpseCurrencyRewardPolicy.h"
@@ -211,11 +212,29 @@ namespace CalamityAffixes
                 const auto multiplier = ResolveLootCurrencySourceChanceMultiplier(detail::LootCurrencySourceTier::kCorpse);
                 bool identifyDrop = false;
                 bool scourDrop = false;
+                bool transmuteDrop = false;
+                bool regalDrop = false;
+                bool exaltDrop = false;
                 {
                     std::lock_guard<std::mutex> rngLock(_rngMutex);
                     std::uniform_real_distribution<float> roll(0.0f, 100.0f);
                     identifyDrop = roll(_rng) < _loot.identifyScrollChancePercent * multiplier;
                     scourDrop = roll(_rng) < _loot.scouringOrbChancePercent * multiplier;
+                    // Phase 5 orbs (Chaos is the Reforge Orb, rolled above).
+                    transmuteDrop = roll(_rng) < kDropTransmutationOrbPct * multiplier;
+                    regalDrop = roll(_rng) < kDropRegalOrbPct * multiplier;
+                    exaltDrop = roll(_rng) < kDropExaltedOrbPct * multiplier;
+                }
+                const std::pair<bool, CurrencyOrb> orbDrops[]{
+                    { transmuteDrop, CurrencyOrb::kTransmutation },
+                    { regalDrop, CurrencyOrb::kRegal },
+                    { exaltDrop, CurrencyOrb::kExalted },
+                };
+                for (const auto& [dropped, orb] : orbDrops) {
+                    if (dropped) {
+                        if (auto* item = PluginEditorIds::Lookup<RE::TESObjectMISC>(CurrencyOrbEditorId(orb)))
+                            TryAddLootCurrencyToCorpseInventory(item, dying);
+                    }
                 }
                 if (identifyDrop) {
                     if (auto* item = PluginEditorIds::Lookup<RE::TESObjectMISC>("CAFF_Misc_IdentifyScroll"))

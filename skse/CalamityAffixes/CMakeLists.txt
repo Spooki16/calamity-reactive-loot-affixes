@@ -132,6 +132,8 @@ find_package(nlohmann_json CONFIG REQUIRED)
 	    src/EventBridge.BowDrawSpeed.cpp
 	    src/EventBridge.ImplicitHit.cpp
 	    src/EventBridge.Drops.cpp
+	    src/EventBridge.Currency.cpp
+	    src/EventBridge.LevelResistance.cpp
 	    src/EventBridge.Traps.cpp
 	    src/EventBridge.Serialization.Save.cpp
 	    src/EventBridge.Serialization.Load.cpp

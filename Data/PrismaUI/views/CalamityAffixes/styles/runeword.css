@@ -1266,3 +1266,31 @@
   display: block;
   margin-top: calc(7px * var(--panel-ui-scale));
 }
+
+/* Phase 5: the orb row. Three across; the quality line spans it. */
+.affixWorkingActions .orbActionGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.orbActionGrid[hidden] {
+  display: none;
+}
+
+.orbActionGrid .cpButton {
+  min-width: 0;
+  min-height: calc(38px * var(--panel-ui-scale));
+  padding-right: calc(6px * var(--panel-ui-scale));
+  padding-left: calc(6px * var(--panel-ui-scale));
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.orbActionGrid .orbQualityMeta {
+  grid-column: 1 / -1;
+}
+
+/* Phase 5 hides the older Reforge and Scour on items that take orbs. */
+.affixMutationGrid .cpButton[hidden],
+.rwReforgeDetails[hidden] {
+  display: none;
+}

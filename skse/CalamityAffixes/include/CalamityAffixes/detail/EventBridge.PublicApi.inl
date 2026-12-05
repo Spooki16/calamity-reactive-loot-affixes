@@ -83,6 +83,16 @@
             AffixCraftAction a_action, std::uint64_t a_expectedInstanceKey,
             std::uint64_t a_selectedToken = 0u);
         [[nodiscard]] OperationResult ExchangeCraftingCurrency(CurrencyExchange a_exchange);
+		// Phase 5: an orb on the panel's selected item, or on the inventory row
+		// under the cursor (Shift+1-6).
+		[[nodiscard]] OperationResult ApplyCurrencyOrbToSelected(CurrencyOrb a_orb, std::uint64_t a_expectedInstanceKey);
+		[[nodiscard]] OperationResult ApplyCurrencyOrbToInventoryItem(
+			CurrencyOrb a_orb,
+			RE::FormID a_baseObject,
+			RE::FormID a_uidOwner,
+			std::uint16_t a_uniqueID,
+			bool a_hasPlainList);
+		void NoteItemCrafted(RE::TESBoundObject* a_object);
 		[[nodiscard]] OperationResult ExpandSelectedRunewordBaseAffixes(
 			std::uint64_t a_expectedInstanceKey,
 			std::uint8_t a_expectedRegularAffixCount);
@@ -165,6 +175,10 @@
 		// Phase 3d: the 250 ms tick for health regen and sprint stamina mods.
 		[[nodiscard]] bool WantsModTick() const noexcept { return _modTickWanted.load(std::memory_order_relaxed); }
 		void TickMods();
+		// Phase 5: keeps the -1%/level elemental resistance penalty current.
+		void SyncLevelResistancePenalty();
+		void RemoveLevelResistancePenalty();
+		void ForgetLevelResistancePenalty() noexcept;
 
 		void ApplyImplicitHitSideEffects(
 			RE::Actor* a_attacker,
