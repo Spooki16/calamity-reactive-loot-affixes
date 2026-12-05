@@ -74,6 +74,11 @@ namespace CalamityAffixes
 				if (!effect || !effect->baseEffect) {
 					continue;
 				}
+				// Effects flagged hidden (helper "dummy" effects other mods use
+				// to drive scripts) are not shown, as in the vanilla menus.
+				if (effect->baseEffect->data.flags.any(RE::EffectSetting::EffectSettingData::Flag::kHideInUI)) {
+					continue;
+				}
 				const char* name = effect->baseEffect->GetFullName();
 				if (!name || !*name) {
 					continue;
