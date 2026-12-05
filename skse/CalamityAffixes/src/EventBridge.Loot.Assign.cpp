@@ -520,7 +520,7 @@ namespace CalamityAffixes
 				std::string note = "Calamity: ";
 				if (a_operation == 8) {
 					if (!pool) {
-						EmitHudNotification("Calamity: no mod pool for this item yet (weapons and body armour only)");
+						EmitHudNotification("Calamity: no mod pool for this item (staves have none yet)");
 						return;
 					}
 					if (state.rarity == ItemRarity::kNormal) {
@@ -535,7 +535,7 @@ namespace CalamityAffixes
 						std::lock_guard<std::mutex> rngLock(_rngMutex);
 						rng.state = (static_cast<std::uint64_t>(_rng()) << 32) ^ _rng();
 					}
-					const auto rolled = RollItemMods(*pool, state.rarity, allowed, rng);
+					const auto rolled = RollItemMods(*pool, ModClassBit(classification), state.rarity, allowed, rng);
 					for (std::uint8_t i = 0; i < rolled.count; ++i) {
 						if (const auto* mod = FindModDefinition(rolled.mods[i].key)) {
 							slots.AddToken(MakeAffixToken(ModAffixId(*mod, rolled.mods[i].tier)));

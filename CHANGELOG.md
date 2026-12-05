@@ -7,6 +7,14 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3g: mod pools for every slot
+
+- Pools: weapon; heavy, light, clothes and robes body armour; helmet; circlet; gauntlets; boots; shield; ring; amulet. A mod lists the pools it rolls in (`pools`) and may be limited to armour classes (`classes`); staves still have no pool.
+- Body armour split by class: heavy (Health, Armor, Health regen; reduced physical damage taken), light (Stamina, Armor, Stamina regen; movement speed), clothes (Magicka, Magicka regen; better trade prices), robes (Magicka, Magicka regen, Destruction power; magic resist, spell cost). All keep the three resistances, shout cooldown and sprint stamina cost.
+- Every piece and jewellery item: Health, Magicka, Stamina (+3–30) and fire, frost, shock resistance (2–25%), plus its own mods: helmet (Armor, Magicka regen; magic resist, spell cost), circlet (Magicka regen, Destruction power; magic resist, spell cost), gauntlets (Armor, one-handed, two-handed, archery damage; attack speed, crit chance), boots (Armor, Stamina regen; movement speed, sprint cost, Sneak on light boots only), shield (Armor, block; reflect, bash stagger, spell absorb), ring (Health regen, Magicka regen; crit chance, carry weight), amulet (Destruction, Conjuration, Restoration power; magic resist, shout cooldown).
+- New effects: reduced physical damage taken (damage hook, capped at 75%) and a chance for shield bashes to stagger.
+- Values are proposals (`proposed` in `tools/mods.source.json`).
+
 ### Itemization rework, phase 3f: tier curve, level gates, tooltip layout
 
 - Tier chances: the user's daedric curve (T1 20, T2 20, T3 16, T4 14, T5 10, T6 8, T7 5, T8 3, T9 2, T10 2 %), applied to every material by distance worse than its target tier, plus a steep better side (10, 5, 2, 1). Every material can roll down to T10; the better side still stops four tiers above the target (iron's best is T4).

@@ -35,11 +35,31 @@ namespace CalamityAffixes
 		float a_damage)
 	{
 		ImplicitHitEffects out{};
-		if (!a_attacker || !a_attacker->IsPlayerRef() || !a_hitData || !a_hitData->weapon) {
+		if (!a_attacker || !a_attacker->IsPlayerRef() || !a_hitData) {
 			return out;
 		}
-		// A bash hits with the weapon but is not a swing.
+		// A bash is not a swing: weapon mods and implicits skip it. Phase 3f:
+		// shields can roll a chance for bashes to stagger.
 		if (a_hitData->flags.any(RE::HitData::Flag::kBash)) {
+			float chance = 0.0f;
+			{
+				const std::scoped_lock lock(_stateMutex);
+				if (_configLoaded && _runtimeSettings.enabled.load(std::memory_order_relaxed)) {
+					chance = _playerModTotals.bashStaggerChancePct;
+				}
+			}
+			if (chance > 0.0f) {
+				float roll = 100.0f;
+				{
+					std::lock_guard<std::mutex> lock(_rngMutex);
+					std::uniform_real_distribution<float> dist(0.0f, 100.0f);
+					roll = dist(_rng);
+				}
+				out.stagger = roll < chance;
+			}
+			return out;
+		}
+		if (!a_hitData->weapon) {
 			return out;
 		}
 
@@ -156,6 +176,29 @@ namespace CalamityAffixes
 				out.elementalMagnitudes[2]);
 		}
 		return out;
+	}
+
+	float EventBridge::IncomingPhysicalDamageMult(RE::Actor* a_target, const RE::HitData* a_hitData)
+	{
+		// Phase 3f: heavy body armour can roll reduced physical damage taken.
+		// A weapon or unarmed hit carries HitData with physical damage; spells
+		// do not, so they are left alone.
+		if (!a_target || !a_target->IsPlayerRef() || !a_hitData ||
+			(a_hitData->physicalDamage <= 0.0f && !a_hitData->weapon)) {
+			return 1.0f;
+		}
+		const std::scoped_lock lock(_stateMutex);
+		if (!_configLoaded || !_runtimeSettings.enabled.load(std::memory_order_relaxed)) {
+			return 1.0f;
+		}
+		float pct = _playerModTotals.physicalTakenReductionPct;
+		if (pct <= 0.0f) {
+			return 1.0f;
+		}
+		if (pct > 75.0f) {
+			pct = 75.0f;
+		}
+		return 1.0f - pct / 100.0f;
 	}
 
 	void EventBridge::TickMods()

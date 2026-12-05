@@ -100,6 +100,8 @@ _VALID_ACTOR_VALUES: Set[str] = {
     # Skills — magic
     "DestructionModifier", "ConjurationModifier", "RestorationModifier",
     "AlterationModifier", "IllusionModifier", "EnchantingModifier",
+    # Spell magnitude (itemization phase 3f: amulet, robe and circlet mods)
+    "DestructionPowerModifier", "ConjurationPowerModifier", "RestorationPowerModifier",
     # Skills — crafting & social
     "SmithingModifier", "AlchemyModifier",
     "LockpickingModifier", "PickpocketModifier", "SpeechcraftModifier",

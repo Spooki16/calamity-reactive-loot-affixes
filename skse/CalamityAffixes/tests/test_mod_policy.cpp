@@ -3,6 +3,7 @@
 
 #include <array>
 #include <string_view>
+#include <utility>
 
 using namespace CalamityAffixes;
 
@@ -15,8 +16,21 @@ namespace
 static_assert(ModPoolFor(ClassifyItem({ .isWeapon = true, .weaponType = 1u })) == ModPool::kWeapon);
 static_assert(ModPoolFor(ClassifyItem({ .isWeapon = true, .weaponType = 7u })) == ModPool::kWeapon);
 static_assert(!ModPoolFor(ClassifyItem({ .isWeapon = true, .weaponType = 8u })), "staves have no pool yet");
-static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 1u, .bipedSlots = 1u << 2 })) == ModPool::kBodyArmour);
-static_assert(!ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 1u, .bipedSlots = 1u << 7 })), "boots have no pool yet");
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 1u, .bipedSlots = 1u << 2 })) == ModPool::kBodyHeavy);
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 0u, .bipedSlots = 1u << 2 })) == ModPool::kBodyLight);
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 1u, .bipedSlots = 1u << 7 })) == ModPool::kBoots);
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 1u, .bipedSlots = 1u << 1 })) == ModPool::kHelmet);
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 1u, .bipedSlots = 1u << 3 })) == ModPool::kGauntlets);
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 2u, .bipedSlots = 1u << 6 })) == ModPool::kRing);
+static_assert(ModPoolFor(ClassifyItem({ .isArmor = true, .armorType = 2u, .bipedSlots = 1u << 5 })) == ModPool::kAmulet);
+
+// Pools and class filters.
+static_assert(ModFitsItem(*FindModDefinition(ModKey::k_boots_sneak), ModPool::kBoots, 2u), "light boots roll sneak");
+static_assert(!ModFitsItem(*FindModDefinition(ModKey::k_boots_sneak), ModPool::kBoots, 1u), "heavy boots do not");
+static_assert(ModFitsItem(*FindModDefinition(ModKey::k_body_fire_res), ModPool::kBodyRobes, 8u));
+static_assert(!ModFitsItem(*FindModDefinition(ModKey::k_body_life), ModPool::kBodyRobes, 8u));
+static_assert(ModFitsItem(*FindModDefinition(ModKey::k_piece_life), ModPool::kAmulet, 0u));
+static_assert(!ModFitsItem(*FindModDefinition(ModKey::k_piece_life), ModPool::kWeapon, 0u));
 
 // Values: T10 and T1 are the source's ends.
 static_assert(Near(ModValue(*FindModDefinition(ModKey::k_body_life), 10u), 5.0f));
@@ -98,9 +112,18 @@ namespace
 
 	constexpr bool RollsRespectRarity(ItemRarity a_rarity, std::uint32_t a_min, std::uint32_t a_max, std::uint32_t a_maxPerSide)
 	{
+		constexpr std::array<std::pair<ModPool, std::uint8_t>, 6> kItems{ {
+			{ ModPool::kWeapon, 0u },
+			{ ModPool::kBodyHeavy, 1u },
+			{ ModPool::kBodyRobes, 8u },
+			{ ModPool::kBoots, 2u },
+			{ ModPool::kShield, 1u },
+			{ ModPool::kAmulet, 0u },
+		} };
 		ModRng rng{ 1234u };
-		for (int i = 0; i < 40; ++i) {
-			const auto rolled = RollItemMods(i % 2 ? ModPool::kWeapon : ModPool::kBodyArmour, a_rarity, ModTierRange{ 1u, 10u, 5u }, rng);
+		for (int i = 0; i < 30; ++i) {
+			const auto [pool, classBit] = kItems[static_cast<std::size_t>(i) % kItems.size()];
+			const auto rolled = RollItemMods(pool, classBit, a_rarity, ModTierRange{ 1u, 10u, 5u }, rng);
 			if (rolled.count < a_min || rolled.count > a_max) {
 				return false;
 			}
@@ -108,7 +131,7 @@ namespace
 			std::uint32_t suffixes = 0;
 			for (std::uint8_t m = 0; m < rolled.count; ++m) {
 				const auto* def = FindModDefinition(rolled.mods[m].key);
-				if (!def || def->pool != (i % 2 ? ModPool::kWeapon : ModPool::kBodyArmour)) {
+				if (!def || !ModFitsItem(*def, pool, classBit)) {
 					return false;
 				}
 				(def->prefix ? prefixes : suffixes) += 1;

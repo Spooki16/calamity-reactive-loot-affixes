@@ -50,12 +50,31 @@ EFFECT_ENUM = {
     "increasedFire": "kIncreasedFire",
     "increasedFrost": "kIncreasedFrost",
     "increasedShock": "kIncreasedShock",
+    "physicalTaken": "kPhysicalTaken",
+    "bashStagger": "kBashStagger",
     "attackSpeed": "kAttackSpeed",
     "bleedChance": "kBleedChance",
     "staggerChance": "kStaggerChance",
 }
 
-POOL_ENUM = {"body_armour": "kBodyArmour", "weapon": "kWeapon"}
+# Pools, in bit order (ModDefinition::pools is a mask of 1 << enum value).
+POOL_ENUM = {
+    "weapon": "kWeapon",
+    "body_heavy": "kBodyHeavy",
+    "body_light": "kBodyLight",
+    "body_clothes": "kBodyClothes",
+    "body_robes": "kBodyRobes",
+    "helmet": "kHelmet",
+    "circlet": "kCirclet",
+    "gauntlets": "kGauntlets",
+    "boots": "kBoots",
+    "shield": "kShield",
+    "ring": "kRing",
+    "amulet": "kAmulet",
+}
+
+# Optional armour class filter (ModDefinition::classes; 0 means any class).
+CLASS_BITS = {"heavy": 1, "light": 2, "clothes": 4, "robes": 8}
 
 
 def tier_value(mod: dict, tier: int, tiers: int) -> float:
@@ -93,10 +112,23 @@ def mgef_id(key: str, index: int) -> str:
 
 
 def actor_values(mod: dict) -> list[str]:
-    values = [mod["actorValue"]]
-    if mod.get("actorValue2"):
-        values.append(mod["actorValue2"])
-    return values
+    if mod.get("actorValues"):
+        return list(mod["actorValues"])
+    return [mod["actorValue"]]
+
+
+def pool_mask(mod: dict) -> int:
+    mask = 0
+    for pool in mod["pools"]:
+        mask |= 1 << list(POOL_ENUM).index(pool)
+    return mask
+
+
+def class_mask(mod: dict) -> int:
+    mask = 0
+    for name in mod.get("classes", []):
+        mask |= CLASS_BITS[name]
+    return mask
 
 
 def spell_magnitude(mod: dict, value: float) -> float:
@@ -252,7 +284,8 @@ def build_header(source: dict) -> str:
         "\t{",
         "\t\tModKey key;",
         "\t\tstd::string_view id;",
-        "\t\tModPool pool;",
+        "\t\tstd::uint32_t pools;    // mask of 1 << ModPool",
+        "\t\tstd::uint8_t classes;   // armour class mask (1 heavy, 2 light, 4 clothes, 8 robes); 0 = any",
         "\t\tbool prefix;",
         "\t\tModEffect effect;",
         f"\t\tstd::array<float, {tiers}> values;  // index 0 is T1",
@@ -264,7 +297,7 @@ def build_header(source: dict) -> str:
         values = ", ".join(cpp_float(tier_value(mod, tier, tiers)) for tier in range(1, tiers + 1))
         lines.append(
             "\t\tModDefinition{ "
-            f"ModKey::k_{mod['key']}, {cpp_string(mod['key'])}, ModPool::{POOL_ENUM[mod['pool']]}, "
+            f"ModKey::k_{mod['key']}, {cpp_string(mod['key'])}, 0x{pool_mask(mod):X}u, {class_mask(mod)}u, "
             f"{'true' if mod['slot'] == 'prefix' else 'false'}, ModEffect::{EFFECT_ENUM[mod['effect']]}, "
             f"{{ {values} }} }},"
         )
@@ -287,9 +320,10 @@ def main() -> int:
 
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     for mod in source["mods"]:
-        if mod["effect"] not in EFFECT_ENUM or mod["pool"] not in POOL_ENUM or mod["slot"] not in ("prefix", "suffix"):
+        if (mod["effect"] not in EFFECT_ENUM or not mod.get("pools") or any(p not in POOL_ENUM for p in mod["pools"])
+                or any(c not in CLASS_BITS for c in mod.get("classes", [])) or mod["slot"] not in ("prefix", "suffix")):
             raise SystemExit(f"gen_mods: bad effect, pool or slot on {mod['key']}")
-        if mod["effect"] in PASSIVE_EFFECTS and not mod.get("actorValue"):
+        if mod["effect"] in PASSIVE_EFFECTS and not (mod.get("actorValue") or mod.get("actorValues")):
             raise SystemExit(f"gen_mods: {mod['key']} needs an actorValue")
     wanted = {MODULE: module_text(source), APPENDED: appended_text(source), HEADER: build_header(source)}
 

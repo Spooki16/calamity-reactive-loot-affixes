@@ -157,6 +157,8 @@
 			RE::Actor* a_target,
 			const RE::HitData* a_hitData,
 			float a_damage);
+		// Phase 3f: the multiplier on physical damage the player takes.
+		[[nodiscard]] float IncomingPhysicalDamageMult(RE::Actor* a_target, const RE::HitData* a_hitData);
 		// Phase 3d: the 250 ms tick for health regen and sprint stamina mods.
 		[[nodiscard]] bool WantsModTick() const noexcept { return _modTickWanted.load(std::memory_order_relaxed); }
 		void TickMods();

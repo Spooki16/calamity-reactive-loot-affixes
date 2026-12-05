@@ -504,6 +504,14 @@ namespace CalamityAffixes::Hooks::detail
 			result.adjustedDamage = std::abs(a_damage);
 		}
 
+		// Phase 3f: mods on the player's heavy armour reduce physical damage taken.
+		{
+			const float taken = result.adjustedDamage * a_bridge->IncomingPhysicalDamageMult(a_target, a_preHitData);
+			if (std::isfinite(taken) && taken >= 0.0f) {
+				result.adjustedDamage = taken;
+			}
+		}
+
 		// Itemization phase 3c: the hitting weapon's on-hit implicit.
 		const auto implicitHit = a_bridge->EvaluateImplicitHit(a_attacker, a_target, a_preHitData, result.adjustedDamage);
 		{

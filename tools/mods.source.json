@@ -17,13 +17,22 @@
     ]
   },
   "pools": {
-    "body_armour": "Body armour of any class (heavy, light, clothes, robes)",
-    "weapon": "Every weapon except staves"
+    "weapon": "Every weapon except staves",
+    "body_heavy": "Heavy body armour",
+    "body_light": "Light body armour",
+    "body_clothes": "Clothes (body)",
+    "body_robes": "Robes (body)",
+    "helmet": "Helmets and hoods (head armour that is not a circlet)",
+    "circlet": "Circlets",
+    "gauntlets": "Gauntlets and gloves",
+    "boots": "Boots and shoes",
+    "shield": "Shields",
+    "ring": "Rings",
+    "amulet": "Amulets and necklaces"
   },
   "mods": [
     {
       "key": "body_life",
-      "pool": "body_armour",
       "slot": "prefix",
       "effect": "stat",
       "t10": 5,
@@ -31,11 +40,13 @@
       "decimals": 0,
       "textEn": "+{v} to maximum Health",
       "textKo": "최대 체력 +{v}",
-      "actorValue": "Health"
+      "actorValue": "Health",
+      "pools": [
+        "body_heavy"
+      ]
     },
     {
       "key": "body_magicka",
-      "pool": "body_armour",
       "slot": "prefix",
       "effect": "stat",
       "t10": 5,
@@ -43,11 +54,14 @@
       "decimals": 0,
       "textEn": "+{v} to maximum Magicka",
       "textKo": "최대 매지카 +{v}",
-      "actorValue": "Magicka"
+      "actorValue": "Magicka",
+      "pools": [
+        "body_clothes",
+        "body_robes"
+      ]
     },
     {
       "key": "body_stamina",
-      "pool": "body_armour",
       "slot": "prefix",
       "effect": "stat",
       "t10": 5,
@@ -55,22 +69,26 @@
       "decimals": 0,
       "textEn": "+{v} to maximum Stamina",
       "textKo": "최대 스태미나 +{v}",
-      "actorValue": "Stamina"
+      "actorValue": "Stamina",
+      "pools": [
+        "body_light"
+      ]
     },
     {
       "key": "body_life_regen",
-      "pool": "body_armour",
       "slot": "prefix",
       "effect": "healthRegen",
       "t10": 0.5,
       "t1": 5,
       "decimals": 1,
       "textEn": "Regenerate {v} Health per second",
-      "textKo": "초당 체력 {v} 재생"
+      "textKo": "초당 체력 {v} 재생",
+      "pools": [
+        "body_heavy"
+      ]
     },
     {
       "key": "body_armour",
-      "pool": "body_armour",
       "slot": "prefix",
       "effect": "stat",
       "t10": 5,
@@ -78,11 +96,14 @@
       "decimals": 0,
       "textEn": "+{v} to Armor",
       "textKo": "방어도 +{v}",
-      "actorValue": "DamageResist"
+      "actorValue": "DamageResist",
+      "pools": [
+        "body_heavy",
+        "body_light"
+      ]
     },
     {
       "key": "body_fire_res",
-      "pool": "body_armour",
       "slot": "suffix",
       "effect": "stat",
       "t10": 2,
@@ -90,11 +111,16 @@
       "decimals": 0,
       "textEn": "+{v}% Fire Resistance",
       "textKo": "화염 저항 +{v}%",
-      "actorValue": "ResistFire"
+      "actorValue": "ResistFire",
+      "pools": [
+        "body_heavy",
+        "body_light",
+        "body_clothes",
+        "body_robes"
+      ]
     },
     {
       "key": "body_cold_res",
-      "pool": "body_armour",
       "slot": "suffix",
       "effect": "stat",
       "t10": 2,
@@ -102,11 +128,16 @@
       "decimals": 0,
       "textEn": "+{v}% Frost Resistance",
       "textKo": "냉기 저항 +{v}%",
-      "actorValue": "ResistFrost"
+      "actorValue": "ResistFrost",
+      "pools": [
+        "body_heavy",
+        "body_light",
+        "body_clothes",
+        "body_robes"
+      ]
     },
     {
       "key": "body_shock_res",
-      "pool": "body_armour",
       "slot": "suffix",
       "effect": "stat",
       "t10": 2,
@@ -114,11 +145,16 @@
       "decimals": 0,
       "textEn": "+{v}% Shock Resistance",
       "textKo": "전기 저항 +{v}%",
-      "actorValue": "ResistShock"
+      "actorValue": "ResistShock",
+      "pools": [
+        "body_heavy",
+        "body_light",
+        "body_clothes",
+        "body_robes"
+      ]
     },
     {
       "key": "body_shout_cooldown",
-      "pool": "body_armour",
       "slot": "suffix",
       "effect": "shoutCooldown",
       "t10": 2,
@@ -127,11 +163,16 @@
       "textEn": "{v}% reduced Shout Cooldown",
       "textKo": "용언 재사용 대기시간 {v}% 감소",
       "actorValue": "ShoutRecoveryMult",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "body_heavy",
+        "body_light",
+        "body_clothes",
+        "body_robes"
+      ]
     },
     {
       "key": "body_sprint_stamina",
-      "pool": "body_armour",
       "slot": "suffix",
       "effect": "sprintStamina",
       "t10": 3,
@@ -139,11 +180,16 @@
       "decimals": 0,
       "textEn": "{v}% reduced Stamina cost of Sprinting",
       "textKo": "질주 스태미나 소모 {v}% 감소",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "body_heavy",
+        "body_light",
+        "body_clothes",
+        "body_robes"
+      ]
     },
     {
       "key": "weapon_flat_physical",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "flatPhysical",
       "t10": 1,
@@ -151,11 +197,13 @@
       "decimals": 0,
       "textEn": "Adds {v} Physical Damage",
       "textKo": "물리 피해 {v} 추가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_flat_fire",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "flatFire",
       "t10": 2,
@@ -163,11 +211,13 @@
       "decimals": 0,
       "textEn": "Adds {v} Fire Damage",
       "textKo": "화염 피해 {v} 추가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_flat_cold",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "flatFrost",
       "t10": 2,
@@ -175,11 +225,13 @@
       "decimals": 0,
       "textEn": "Adds {v} Frost Damage",
       "textKo": "냉기 피해 {v} 추가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_flat_shock",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "flatShock",
       "t10": 2,
@@ -187,11 +239,13 @@
       "decimals": 0,
       "textEn": "Adds {v} Shock Damage",
       "textKo": "전기 피해 {v} 추가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_increased_physical",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "increasedPhysical",
       "t10": 5,
@@ -199,11 +253,13 @@
       "decimals": 0,
       "textEn": "{v}% increased Physical Damage",
       "textKo": "물리 피해 {v}% 증가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_attack_speed",
-      "pool": "weapon",
       "slot": "suffix",
       "effect": "attackSpeed",
       "t10": 5,
@@ -211,11 +267,13 @@
       "decimals": 0,
       "textEn": "{v}% increased Attack Speed",
       "textKo": "공격 속도 {v}% 증가",
-      "actorValue": "WeaponSpeedMult"
+      "actorValue": "WeaponSpeedMult",
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_crit_chance",
-      "pool": "weapon",
       "slot": "suffix",
       "effect": "stat",
       "t10": 1,
@@ -224,11 +282,13 @@
       "textEn": "+{v}% Critical Strike Chance",
       "textKo": "치명타 확률 +{v}%",
       "actorValue": "CriticalChance",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_block",
-      "pool": "weapon",
       "slot": "suffix",
       "effect": "stat",
       "t10": 5,
@@ -236,33 +296,39 @@
       "decimals": 0,
       "textEn": "+{v}% Block Effectiveness",
       "textKo": "막기 효율 +{v}%",
-      "actorValue": "BlockModifier"
+      "actorValue": "BlockModifier",
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_bleed_chance",
-      "pool": "weapon",
       "slot": "suffix",
       "effect": "bleedChance",
       "t10": 5,
       "t1": 45,
       "decimals": 0,
       "textEn": "{v}% chance to cause Bleeding on Hit",
-      "textKo": "적중 시 {v}% 확률로 출혈"
+      "textKo": "적중 시 {v}% 확률로 출혈",
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_stagger_chance",
-      "pool": "weapon",
       "slot": "suffix",
       "effect": "staggerChance",
       "t10": 5,
       "t1": 30,
       "decimals": 0,
       "textEn": "{v}% chance to Stagger on Hit",
-      "textKo": "적중 시 {v}% 확률로 비틀거림"
+      "textKo": "적중 시 {v}% 확률로 비틀거림",
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_increased_fire",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "increasedFire",
       "t10": 5,
@@ -270,11 +336,13 @@
       "decimals": 0,
       "textEn": "{v}% increased Fire Damage",
       "textKo": "화염 피해 {v}% 증가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_increased_cold",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "increasedFrost",
       "t10": 5,
@@ -282,11 +350,13 @@
       "decimals": 0,
       "textEn": "{v}% increased Frost Damage",
       "textKo": "냉기 피해 {v}% 증가",
-      "proposed": true
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
     },
     {
       "key": "weapon_increased_shock",
-      "pool": "weapon",
       "slot": "prefix",
       "effect": "increasedShock",
       "t10": 5,
@@ -294,7 +364,688 @@
       "decimals": 0,
       "textEn": "{v}% increased Shock Damage",
       "textKo": "전기 피해 {v}% 증가",
+      "proposed": true,
+      "pools": [
+        "weapon"
+      ]
+    },
+    {
+      "key": "body_stamina_regen",
+      "pools": [
+        "body_light"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "{v}% increased Stamina Regeneration",
+      "textKo": "스태미나 재생 {v}% 증가",
+      "proposed": true,
+      "actorValue": "StaminaRateMult"
+    },
+    {
+      "key": "body_magicka_regen",
+      "pools": [
+        "body_clothes",
+        "body_robes"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "{v}% increased Magicka Regeneration",
+      "textKo": "매지카 재생 {v}% 증가",
+      "proposed": true,
+      "actorValue": "MagickaRateMult"
+    },
+    {
+      "key": "body_destruction",
+      "pools": [
+        "body_robes"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "Destruction spells are {v}% stronger",
+      "textKo": "파괴 마법 위력 {v}% 증가",
+      "proposed": true,
+      "actorValue": "DestructionPowerModifier"
+    },
+    {
+      "key": "body_move_speed",
+      "pools": [
+        "body_light"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 8,
+      "decimals": 0,
+      "textEn": "{v}% increased Movement Speed",
+      "textKo": "이동 속도 {v}% 증가",
+      "proposed": true,
+      "actorValue": "SpeedMult"
+    },
+    {
+      "key": "body_barter",
+      "pools": [
+        "body_clothes"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "{v}% better prices when trading",
+      "textKo": "거래 가격 {v}% 유리",
+      "proposed": true,
+      "actorValue": "SpeechcraftModifier"
+    },
+    {
+      "key": "body_magic_resist",
+      "pools": [
+        "body_robes"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "+{v}% Magic Resistance",
+      "textKo": "마법 저항 +{v}%",
+      "proposed": true,
+      "actorValue": "ResistMagic"
+    },
+    {
+      "key": "body_spell_cost",
+      "pools": [
+        "body_robes"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 12,
+      "decimals": 0,
+      "textEn": "{v}% reduced Spell Cost",
+      "textKo": "마법 비용 {v}% 감소",
+      "proposed": true,
+      "actorValues": [
+        "AlterationModifier",
+        "ConjurationModifier",
+        "DestructionModifier",
+        "IllusionModifier",
+        "RestorationModifier"
+      ]
+    },
+    {
+      "key": "body_physical_taken",
+      "pools": [
+        "body_heavy"
+      ],
+      "slot": "suffix",
+      "effect": "physicalTaken",
+      "t10": 2,
+      "t1": 12,
+      "decimals": 0,
+      "textEn": "{v}% reduced Physical Damage taken",
+      "textKo": "받는 물리 피해 {v}% 감소",
       "proposed": true
+    },
+    {
+      "key": "piece_life",
+      "pools": [
+        "helmet",
+        "circlet",
+        "gauntlets",
+        "boots",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 30,
+      "decimals": 0,
+      "textEn": "+{v} to maximum Health",
+      "textKo": "최대 체력 +{v}",
+      "proposed": true,
+      "actorValue": "Health"
+    },
+    {
+      "key": "piece_magicka",
+      "pools": [
+        "helmet",
+        "circlet",
+        "gauntlets",
+        "boots",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 30,
+      "decimals": 0,
+      "textEn": "+{v} to maximum Magicka",
+      "textKo": "최대 매지카 +{v}",
+      "proposed": true,
+      "actorValue": "Magicka"
+    },
+    {
+      "key": "piece_stamina",
+      "pools": [
+        "helmet",
+        "circlet",
+        "gauntlets",
+        "boots",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 30,
+      "decimals": 0,
+      "textEn": "+{v} to maximum Stamina",
+      "textKo": "최대 스태미나 +{v}",
+      "proposed": true,
+      "actorValue": "Stamina"
+    },
+    {
+      "key": "piece_fire_res",
+      "pools": [
+        "helmet",
+        "circlet",
+        "gauntlets",
+        "boots",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 25,
+      "decimals": 0,
+      "textEn": "+{v}% Fire Resistance",
+      "textKo": "화염 저항 +{v}%",
+      "proposed": true,
+      "actorValue": "ResistFire"
+    },
+    {
+      "key": "piece_cold_res",
+      "pools": [
+        "helmet",
+        "circlet",
+        "gauntlets",
+        "boots",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 25,
+      "decimals": 0,
+      "textEn": "+{v}% Frost Resistance",
+      "textKo": "냉기 저항 +{v}%",
+      "proposed": true,
+      "actorValue": "ResistFrost"
+    },
+    {
+      "key": "piece_shock_res",
+      "pools": [
+        "helmet",
+        "circlet",
+        "gauntlets",
+        "boots",
+        "shield",
+        "ring",
+        "amulet"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 25,
+      "decimals": 0,
+      "textEn": "+{v}% Shock Resistance",
+      "textKo": "전기 저항 +{v}%",
+      "proposed": true,
+      "actorValue": "ResistShock"
+    },
+    {
+      "key": "piece_armour",
+      "pools": [
+        "helmet",
+        "gauntlets",
+        "boots"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "+{v} to Armor",
+      "textKo": "방어도 +{v}",
+      "proposed": true,
+      "actorValue": "DamageResist"
+    },
+    {
+      "key": "piece_magicka_regen",
+      "pools": [
+        "helmet",
+        "circlet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "{v}% increased Magicka Regeneration",
+      "textKo": "매지카 재생 {v}% 증가",
+      "proposed": true,
+      "actorValue": "MagickaRateMult"
+    },
+    {
+      "key": "piece_magic_resist",
+      "pools": [
+        "helmet",
+        "circlet",
+        "amulet"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "+{v}% Magic Resistance",
+      "textKo": "마법 저항 +{v}%",
+      "proposed": true,
+      "actorValue": "ResistMagic"
+    },
+    {
+      "key": "piece_spell_cost",
+      "pools": [
+        "helmet",
+        "circlet"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 12,
+      "decimals": 0,
+      "textEn": "{v}% reduced Spell Cost",
+      "textKo": "마법 비용 {v}% 감소",
+      "proposed": true,
+      "actorValues": [
+        "AlterationModifier",
+        "ConjurationModifier",
+        "DestructionModifier",
+        "IllusionModifier",
+        "RestorationModifier"
+      ]
+    },
+    {
+      "key": "circlet_destruction",
+      "pools": [
+        "circlet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "Destruction spells are {v}% stronger",
+      "textKo": "파괴 마법 위력 {v}% 증가",
+      "proposed": true,
+      "actorValue": "DestructionPowerModifier"
+    },
+    {
+      "key": "gauntlet_one_handed",
+      "pools": [
+        "gauntlets"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 20,
+      "decimals": 0,
+      "textEn": "{v}% increased One-Handed Damage",
+      "textKo": "한손 무기 피해 {v}% 증가",
+      "proposed": true,
+      "actorValue": "OneHandedModifier"
+    },
+    {
+      "key": "gauntlet_two_handed",
+      "pools": [
+        "gauntlets"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 20,
+      "decimals": 0,
+      "textEn": "{v}% increased Two-Handed Damage",
+      "textKo": "양손 무기 피해 {v}% 증가",
+      "proposed": true,
+      "actorValue": "TwoHandedModifier"
+    },
+    {
+      "key": "gauntlet_archery",
+      "pools": [
+        "gauntlets"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 3,
+      "t1": 20,
+      "decimals": 0,
+      "textEn": "{v}% increased Archery Damage",
+      "textKo": "활/석궁 피해 {v}% 증가",
+      "proposed": true,
+      "actorValue": "MarksmanModifier"
+    },
+    {
+      "key": "gauntlet_attack_speed",
+      "pools": [
+        "gauntlets"
+      ],
+      "slot": "suffix",
+      "effect": "attackSpeed",
+      "t10": 3,
+      "t1": 20,
+      "decimals": 0,
+      "textEn": "{v}% increased Attack Speed",
+      "textKo": "공격 속도 {v}% 증가",
+      "proposed": true,
+      "actorValue": "WeaponSpeedMult"
+    },
+    {
+      "key": "gauntlet_crit",
+      "pools": [
+        "gauntlets"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 1,
+      "t1": 6,
+      "decimals": 0,
+      "textEn": "+{v}% Critical Strike Chance",
+      "textKo": "치명타 확률 +{v}%",
+      "proposed": true,
+      "actorValue": "CriticalChance"
+    },
+    {
+      "key": "boots_stamina_regen",
+      "pools": [
+        "boots"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "{v}% increased Stamina Regeneration",
+      "textKo": "스태미나 재생 {v}% 증가",
+      "proposed": true,
+      "actorValue": "StaminaRateMult"
+    },
+    {
+      "key": "boots_move_speed",
+      "pools": [
+        "boots"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 10,
+      "decimals": 0,
+      "textEn": "{v}% increased Movement Speed",
+      "textKo": "이동 속도 {v}% 증가",
+      "proposed": true,
+      "actorValue": "SpeedMult"
+    },
+    {
+      "key": "boots_sprint",
+      "pools": [
+        "boots"
+      ],
+      "slot": "suffix",
+      "effect": "sprintStamina",
+      "t10": 3,
+      "t1": 25,
+      "decimals": 0,
+      "textEn": "{v}% reduced Stamina cost of Sprinting",
+      "textKo": "질주 스태미나 소모 {v}% 감소",
+      "proposed": true
+    },
+    {
+      "key": "boots_sneak",
+      "pools": [
+        "boots"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 30,
+      "decimals": 0,
+      "textEn": "{v}% increased Sneak effectiveness",
+      "textKo": "은신 {v}% 증가",
+      "proposed": true,
+      "actorValue": "SneakingModifier",
+      "classes": [
+        "light"
+      ]
+    },
+    {
+      "key": "shield_armour",
+      "pools": [
+        "shield"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 50,
+      "decimals": 0,
+      "textEn": "+{v} to Armor",
+      "textKo": "방어도 +{v}",
+      "proposed": true,
+      "actorValue": "DamageResist"
+    },
+    {
+      "key": "shield_block",
+      "pools": [
+        "shield"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "+{v}% Block Effectiveness",
+      "textKo": "막기 효율 +{v}%",
+      "proposed": true,
+      "actorValue": "BlockModifier"
+    },
+    {
+      "key": "shield_reflect",
+      "pools": [
+        "shield"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "Reflect {v}% of melee damage",
+      "textKo": "근접 피해 {v}% 반사",
+      "proposed": true,
+      "actorValue": "ReflectDamage"
+    },
+    {
+      "key": "shield_bash_stagger",
+      "pools": [
+        "shield"
+      ],
+      "slot": "suffix",
+      "effect": "bashStagger",
+      "t10": 5,
+      "t1": 30,
+      "decimals": 0,
+      "textEn": "{v}% chance for Bashes to Stagger",
+      "textKo": "방패 강타 시 {v}% 확률로 비틀거림",
+      "proposed": true
+    },
+    {
+      "key": "shield_absorb",
+      "pools": [
+        "shield"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "{v}% chance to Absorb Spells",
+      "textKo": "주문 흡수 확률 {v}%",
+      "proposed": true,
+      "actorValue": "AbsorbChance"
+    },
+    {
+      "key": "ring_life_regen",
+      "pools": [
+        "ring"
+      ],
+      "slot": "prefix",
+      "effect": "healthRegen",
+      "t10": 0.3,
+      "t1": 3,
+      "decimals": 1,
+      "textEn": "Regenerate {v} Health per second",
+      "textKo": "초당 체력 {v} 재생",
+      "proposed": true
+    },
+    {
+      "key": "ring_magicka_regen",
+      "pools": [
+        "ring"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 30,
+      "decimals": 0,
+      "textEn": "{v}% increased Magicka Regeneration",
+      "textKo": "매지카 재생 {v}% 증가",
+      "proposed": true,
+      "actorValue": "MagickaRateMult"
+    },
+    {
+      "key": "ring_crit",
+      "pools": [
+        "ring"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 1,
+      "t1": 5,
+      "decimals": 0,
+      "textEn": "+{v}% Critical Strike Chance",
+      "textKo": "치명타 확률 +{v}%",
+      "proposed": true,
+      "actorValue": "CriticalChance"
+    },
+    {
+      "key": "ring_carry",
+      "pools": [
+        "ring"
+      ],
+      "slot": "suffix",
+      "effect": "stat",
+      "t10": 5,
+      "t1": 40,
+      "decimals": 0,
+      "textEn": "+{v} Carry Weight",
+      "textKo": "소지 무게 +{v}",
+      "proposed": true,
+      "actorValue": "CarryWeight"
+    },
+    {
+      "key": "amulet_destruction",
+      "pools": [
+        "amulet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "Destruction spells are {v}% stronger",
+      "textKo": "파괴 마법 위력 {v}% 증가",
+      "proposed": true,
+      "actorValue": "DestructionPowerModifier"
+    },
+    {
+      "key": "amulet_conjuration",
+      "pools": [
+        "amulet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "Conjuration spells are {v}% stronger",
+      "textKo": "소환 마법 위력 {v}% 증가",
+      "proposed": true,
+      "actorValue": "ConjurationPowerModifier"
+    },
+    {
+      "key": "amulet_restoration",
+      "pools": [
+        "amulet"
+      ],
+      "slot": "prefix",
+      "effect": "stat",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "Restoration spells are {v}% stronger",
+      "textKo": "회복 마법 위력 {v}% 증가",
+      "proposed": true,
+      "actorValue": "RestorationPowerModifier"
+    },
+    {
+      "key": "amulet_shout",
+      "pools": [
+        "amulet"
+      ],
+      "slot": "suffix",
+      "effect": "shoutCooldown",
+      "t10": 2,
+      "t1": 15,
+      "decimals": 0,
+      "textEn": "{v}% reduced Shout Cooldown",
+      "textKo": "용언 재사용 대기시간 {v}% 감소",
+      "proposed": true,
+      "actorValue": "ShoutRecoveryMult"
     }
-  ]
+  ],
+  "classes": {
+    "$comment": "optional per-mod armour class filter",
+    "values": [
+      "heavy",
+      "light",
+      "clothes",
+      "robes"
+    ]
+  }
 }

@@ -16,16 +16,87 @@
 
 namespace CalamityAffixes
 {
+	// Which pool an item rolls from. Staves have none yet; body armour splits
+	// by class; head armour is a helmet unless it is a circlet (jewellery).
 	[[nodiscard]] constexpr std::optional<ModPool> ModPoolFor(const ItemClassification& a_class) noexcept
 	{
-		if (a_class.itemClass == ItemClass::kWeapon && a_class.weapon != WeaponKind::kNone &&
-			a_class.weapon != WeaponKind::kStaff) {
+		switch (a_class.itemClass) {
+		case ItemClass::kWeapon:
+			if (a_class.weapon == WeaponKind::kNone || a_class.weapon == WeaponKind::kStaff) {
+				return std::nullopt;
+			}
 			return ModPool::kWeapon;
+		case ItemClass::kArmor:
+			switch (a_class.armorSlot) {
+			case ArmorSlot::kBody:
+				switch (a_class.armorClass) {
+				case ArmorClass::kHeavy:
+					return ModPool::kBodyHeavy;
+				case ArmorClass::kLight:
+					return ModPool::kBodyLight;
+				case ArmorClass::kClothes:
+					return ModPool::kBodyClothes;
+				case ArmorClass::kRobes:
+					return ModPool::kBodyRobes;
+				case ArmorClass::kNone:
+				default:
+					return std::nullopt;
+				}
+			case ArmorSlot::kHelmet:
+				return ModPool::kHelmet;
+			case ArmorSlot::kGauntlets:
+				return ModPool::kGauntlets;
+			case ArmorSlot::kBoots:
+				return ModPool::kBoots;
+			case ArmorSlot::kShield:
+				return ModPool::kShield;
+			case ArmorSlot::kNone:
+			default:
+				return std::nullopt;
+			}
+		case ItemClass::kJewellery:
+			switch (a_class.jewellery) {
+			case JewelleryKind::kRing:
+				return ModPool::kRing;
+			case JewelleryKind::kAmulet:
+				return ModPool::kAmulet;
+			case JewelleryKind::kCirclet:
+				return ModPool::kCirclet;
+			case JewelleryKind::kNone:
+			default:
+				return std::nullopt;
+			}
+		case ItemClass::kUnknown:
+		default:
+			return std::nullopt;
 		}
-		if (a_class.itemClass == ItemClass::kArmor && a_class.armorSlot == ArmorSlot::kBody) {
-			return ModPool::kBodyArmour;
+	}
+
+	// The item's armour class as ModDefinition::classes bits (0 when none).
+	[[nodiscard]] constexpr std::uint8_t ModClassBit(const ItemClassification& a_class) noexcept
+	{
+		switch (a_class.armorClass) {
+		case ArmorClass::kHeavy:
+			return 1u;
+		case ArmorClass::kLight:
+			return 2u;
+		case ArmorClass::kClothes:
+			return 4u;
+		case ArmorClass::kRobes:
+			return 8u;
+		case ArmorClass::kNone:
+		default:
+			return 0u;
 		}
-		return std::nullopt;
+	}
+
+	// Whether a mod can roll on an item of this pool and armour class.
+	[[nodiscard]] constexpr bool ModFitsItem(const ModDefinition& a_mod, ModPool a_pool, std::uint8_t a_classBit) noexcept
+	{
+		if ((a_mod.pools & (1u << static_cast<std::uint32_t>(a_pool))) == 0u) {
+			return false;
+		}
+		return a_mod.classes == 0u || (a_mod.classes & a_classBit) != 0u;
 	}
 
 	[[nodiscard]] constexpr const ModDefinition* FindModDefinition(ModKey a_key) noexcept
@@ -168,6 +239,7 @@ namespace CalamityAffixes
 	// six, at most three of each. Normal: none. A mod never appears twice.
 	[[nodiscard]] constexpr RolledMods RollItemMods(
 		ModPool a_pool,
+		std::uint8_t a_classBit,
 		ItemRarity a_rarity,
 		const ModTierRange& a_allowed,
 		ModRng& a_rng) noexcept
@@ -202,7 +274,7 @@ namespace CalamityAffixes
 		auto available = [&](bool a_prefix) {
 			std::uint32_t n = 0u;
 			for (const auto& mod : kModDefinitions) {
-				if (mod.pool == a_pool && mod.prefix == a_prefix && !taken(mod.key)) {
+				if (ModFitsItem(mod, a_pool, a_classBit) && mod.prefix == a_prefix && !taken(mod.key)) {
 					++n;
 				}
 			}
@@ -218,7 +290,7 @@ namespace CalamityAffixes
 			const bool prefix = prefixOpen && (!suffixOpen || a_rng.Below(2u) == 0u);
 			std::uint32_t pick = a_rng.Below(available(prefix));
 			for (const auto& mod : kModDefinitions) {
-				if (mod.pool != a_pool || mod.prefix != prefix || taken(mod.key)) {
+				if (!ModFitsItem(mod, a_pool, a_classBit) || mod.prefix != prefix || taken(mod.key)) {
 					continue;
 				}
 				if (pick == 0u) {
@@ -298,6 +370,8 @@ namespace CalamityAffixes
 	{
 		float healthRegenPerSecond{ 0.0f };
 		float sprintStaminaReductionPct{ 0.0f };
+		float physicalTakenReductionPct{ 0.0f };
+		float bashStaggerChancePct{ 0.0f };
 		bool attackSpeed{ false };
 
 		[[nodiscard]] constexpr bool WantsTick() const noexcept
@@ -348,6 +422,12 @@ namespace CalamityAffixes
 			break;
 		case ModEffect::kAttackSpeed:
 			a_player.attackSpeed = true;
+			break;
+		case ModEffect::kPhysicalTaken:
+			a_player.physicalTakenReductionPct += value;
+			break;
+		case ModEffect::kBashStagger:
+			a_player.bashStaggerChancePct += value;
 			break;
 		case ModEffect::kStat:
 		case ModEffect::kShoutCooldown:
