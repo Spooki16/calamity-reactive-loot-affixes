@@ -57,12 +57,13 @@ namespace CalamityAffixes
 		return kModTierCount;
 	}
 
-	// Phase 3e: each material has a target tier it rolls most often, and a
-	// wider range: four tiers better and two worse than the target. Weights
-	// halve for each step away from the target (16, 8, 4, 2, 1), so iron
-	// (target T8) can reach T4 but rarely does, and only daedric (target T1)
-	// makes T1 and T2 common. The target comes from the material's window:
-	// iron 8, steel 7, orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
+	// Each material has a target tier it rolls most often. It can roll up to
+	// four tiers better than the target and every tier worse, down to T10.
+	// Weights halve for each step away from the target (64, 32, 16, 8, 4, 2,
+	// then 1), so iron (target T8) reaches T4 only rarely, daedric (target T1)
+	// can still roll T8 but rarely does, and only daedric makes T1 and T2
+	// common. The target comes from the material's window: iron 8, steel 7,
+	// orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
 	struct ModTierRange
 	{
 		std::uint8_t best{ 1u };
@@ -71,7 +72,6 @@ namespace CalamityAffixes
 	};
 
 	inline constexpr std::uint8_t kModTierRangeBetter = 4u;
-	inline constexpr std::uint8_t kModTierRangeWorse = 2u;
 
 	[[nodiscard]] constexpr std::uint8_t ModTargetTier(TierWindow a_material) noexcept
 	{
@@ -81,18 +81,14 @@ namespace CalamityAffixes
 	}
 
 	// The tiers an item may roll: the material's range, with tiers better than
-	// the player's level allows cut off. When the level allows nothing in the
-	// range, the range's worst tier is the floor (a daedric drop at level 1
-	// still rolls T3).
+	// the player's level allows cut off. The worst tier is always T10, so the
+	// level always leaves something to roll.
 	[[nodiscard]] constexpr ModTierRange ModAllowedTiers(TierWindow a_material, std::uint16_t a_level) noexcept
 	{
 		ModTierRange range{};
 		range.target = ModTargetTier(a_material);
 		range.best = range.target > kModTierRangeBetter ? static_cast<std::uint8_t>(range.target - kModTierRangeBetter) : 1u;
-		range.worst = static_cast<std::uint8_t>(range.target + kModTierRangeWorse);
-		if (range.worst > kModTierCount) {
-			range.worst = kModTierCount;
-		}
+		range.worst = kModTierCount;
 		const auto levelBest = ModBestTierForLevel(a_level);
 		if (levelBest > range.worst) {
 			range.best = range.worst;
@@ -107,7 +103,7 @@ namespace CalamityAffixes
 		const std::uint32_t distance = a_tier > a_range.target ?
 			static_cast<std::uint32_t>(a_tier - a_range.target) :
 			static_cast<std::uint32_t>(a_range.target - a_tier);
-		return distance >= 4u ? 1u : (16u >> distance);
+		return distance >= 6u ? 1u : (64u >> distance);
 	}
 
 	// Deterministic generator (SplitMix64): the runtime seeds it, tests fix it.

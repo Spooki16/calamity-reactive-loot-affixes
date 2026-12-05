@@ -39,19 +39,21 @@ static_assert(ModTargetTier(kTiersElven) == 4u);
 static_assert(ModTargetTier(kTiersGlass) == 3u);
 static_assert(ModTargetTier(kTiersEbony) == 2u);
 static_assert(ModTargetTier(kTiersDaedric) == 1u);
-// Ranges at a high level: four better, two worse than the target.
+// Ranges at a high level: up to four better than the target, and every worse tier.
 static_assert(ModAllowedTiers(kTiersIron, 60u).best == 4u && ModAllowedTiers(kTiersIron, 60u).worst == 10u);
-static_assert(ModAllowedTiers(kTiersDwarven, 60u).best == 1u && ModAllowedTiers(kTiersDwarven, 60u).worst == 7u);
-static_assert(ModAllowedTiers(kTiersDaedric, 60u).best == 1u && ModAllowedTiers(kTiersDaedric, 60u).worst == 3u);
-// Level cuts the best tiers; with nothing left, the range's worst tier is the floor.
+static_assert(ModAllowedTiers(kTiersDwarven, 60u).best == 1u && ModAllowedTiers(kTiersDwarven, 60u).worst == 10u);
+static_assert(ModAllowedTiers(kTiersDaedric, 60u).best == 1u && ModAllowedTiers(kTiersDaedric, 60u).worst == 10u);
+// Level cuts the best tiers; T10 is always left.
 static_assert(ModAllowedTiers(kTiersIron, 1u).best == 8u && ModAllowedTiers(kTiersIron, 1u).worst == 10u);
-static_assert(ModAllowedTiers(kTiersDaedric, 1u).best == 3u && ModAllowedTiers(kTiersDaedric, 1u).worst == 3u);
-static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 3u && ModAllowedTiers(kTiersSteel, 20u).worst == 9u);
-static_assert(ModAllowedTiers(kTiersSteel, 10u).best == 6u && ModAllowedTiers(kTiersSteel, 10u).worst == 9u);
+static_assert(ModAllowedTiers(kTiersDaedric, 1u).best == 8u && ModAllowedTiers(kTiersDaedric, 1u).worst == 10u);
+static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 3u && ModAllowedTiers(kTiersSteel, 20u).worst == 10u);
+static_assert(ModAllowedTiers(kTiersSteel, 10u).best == 6u && ModAllowedTiers(kTiersSteel, 10u).worst == 10u);
 // Weights halve per step from the target.
-static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 8u) == 16u);
-static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 4u) == 1u);
-static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 10u) == 4u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 8u) == 64u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 4u) == 4u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 10u) == 16u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 8u) == 1u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 1u) == 64u);
 
 namespace
 {
