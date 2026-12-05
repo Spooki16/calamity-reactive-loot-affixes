@@ -108,20 +108,34 @@ namespace
 		// RepoSpecRegressionTests pins 846 records and these tail FormIDs.
 		// Itemization phase 3a appends generated implicit records (editor IDs
 		// containing "_IMPLICIT_") after all of them; the 846 stay where they were.
+		// Phase 3d appends tiered mod records ("_MOD_") after the implicits.
 		std::size_t implicitRecords = 0;
+		std::size_t modRecords = 0;
 		std::uint32_t firstImplicitFormId = 0xFFFFFFFFu;
+		std::uint32_t lastImplicitFormId = 0u;
+		std::uint32_t firstModFormId = 0xFFFFFFFFu;
 		std::uint32_t lastStableFormId = 0u;
+		std::uint32_t highestFormId = 0u;
 		for (const auto& entry : parsed.entries) {
+			highestFormId = std::max(highestFormId, entry.localFormId);
 			if (entry.editorId.find("_IMPLICIT_") != std::string::npos) {
 				++implicitRecords;
 				firstImplicitFormId = std::min(firstImplicitFormId, entry.localFormId);
+				lastImplicitFormId = std::max(lastImplicitFormId, entry.localFormId);
+			} else if (entry.editorId.starts_with("CAFF_MGEF_MOD_") || entry.editorId.starts_with("CAFF_SPEL_MOD_")) {
+				++modRecords;
+				firstModFormId = std::min(firstModFormId, entry.localFormId);
 			} else {
 				lastStableFormId = std::max(lastStableFormId, entry.localFormId);
 			}
 		}
-		Expect(parsed.entries.size() - implicitRecords == 846, "all 846 stable records are indexed");
+		Expect(parsed.entries.size() - implicitRecords - modRecords == 846, "all 846 stable records are indexed");
 		Expect(implicitRecords == 0 || firstImplicitFormId > lastStableFormId,
 			"implicit records are allocated after every stable record");
+		Expect(modRecords == 0 || firstModFormId > std::max(lastStableFormId, lastImplicitFormId),
+			"mod records are allocated after the implicits");
+		// CalamityAffixes.esp is a light plugin: every FormID must fit 0x800-0xFFF.
+		Expect(highestFormId <= 0xFFFu, "every record fits the light plugin's FormID range");
 		const std::map<std::string, std::uint32_t> pinned{
 			{ "CAFF_ARTO_VFX_SHADOW_ECHO_HIT", 0x000B17 },
 			{ "CAFF_SNDR_RW_SHADOW_PUNCH", 0x000B18 },
