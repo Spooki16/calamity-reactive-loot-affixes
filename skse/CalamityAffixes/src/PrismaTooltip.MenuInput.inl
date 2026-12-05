@@ -172,6 +172,16 @@
 			if (!outcome.message.empty()) {
 				RE::DebugNotification(outcome.message.c_str());
 			}
+			if (!outcome.success) {
+				return;
+			}
+			// The item list is rebuilt by a task the orb queued; redraw the
+			// tooltip, the orb strip and the panel after it.
+			QueueTask([]() {
+				PushSelectedTooltipSnapshot(true);
+				SyncInventoryCurrencyBar(true, std::chrono::steady_clock::now(), true);
+				RequestRunewordPanelRefresh(false);
+			});
 		});
 	}
 

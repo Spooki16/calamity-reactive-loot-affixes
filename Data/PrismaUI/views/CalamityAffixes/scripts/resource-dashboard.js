@@ -249,7 +249,7 @@ function renderResourceDashboard() {
   if (resourceCraftingTitle) {
     resourceCraftingTitle.textContent = t("Crafting Resources", "제작 재료");
   }
-  resourceReforgeOrbsLabel.textContent = t("Reforge Orbs", "재련 오브");
+  resourceReforgeOrbsLabel.textContent = t("Chaos Orbs", "혼돈 오브");
   if (resourceIdentifyScrollsLabel) {
     resourceIdentifyScrollsLabel.textContent = t("Identify Scrolls", "확인 스크롤");
   }

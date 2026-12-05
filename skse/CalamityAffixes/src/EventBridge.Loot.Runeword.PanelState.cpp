@@ -347,6 +347,12 @@ namespace CalamityAffixes
                 if (ResolvePlayerInventoryInstance(key, selectedEntry, selectedXList) && selectedEntry && selectedEntry->object) {
                     panelState.selectedCanTakeMods = ModPoolFor(ClassifyItemForm(selectedEntry->object)).has_value();
                     panelState.selectedQualityPct = ResolveInstanceModQuality(key, selectedXList);
+                } else if ((key & 0xFFFFu) == 0u) {
+                    // A plain stack row (unique ID 0) names its object; the orb
+                    // splits one copy off when used. Plain copies have no quality.
+                    if (auto* object = RE::TESForm::LookupByID<RE::TESBoundObject>(static_cast<RE::FormID>(key >> 16))) {
+                        panelState.selectedCanTakeMods = ModPoolFor(ClassifyItemForm(object)).has_value();
+                    }
                 }
             }
             for (std::uint8_t orb = 0u; orb < kCurrencyOrbCount; ++orb) {

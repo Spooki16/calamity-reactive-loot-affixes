@@ -1,0 +1,57 @@
+/* Phase 5: orb counts and hotkeys above the inventory stats bar. Read-only,
+   so it never takes the mouse. */
+#inventoryCurrencyBar {
+  position: fixed;
+  left: 50%;
+  bottom: 7.5vh;
+  transform: translateX(-50%) scale(var(--scale));
+  transform-origin: bottom center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  border-radius: var(--radius-box);
+  background: rgba(var(--base-rgb), 0.72);
+  color: rgba(var(--text-rgb), 0.92);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#inventoryCurrencyBar[hidden] {
+  display: none;
+}
+
+.icbChip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.icbChip.icbEmpty {
+  opacity: 0.45;
+}
+
+.icbKey {
+  min-width: 14px;
+  padding: 0 3px;
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  border-radius: 2px;
+  color: rgba(var(--accent-light-rgb), 0.95);
+  font-size: 11px;
+  text-align: center;
+}
+
+.icbCount {
+  color: rgba(var(--accent-light-rgb), 0.95);
+  font-weight: 600;
+}
+
+.icbHint {
+  padding-left: 10px;
+  border-left: 1px solid rgba(var(--accent-rgb), 0.28);
+  color: rgba(var(--text-rgb), 0.62);
+  font-size: 12px;
+}

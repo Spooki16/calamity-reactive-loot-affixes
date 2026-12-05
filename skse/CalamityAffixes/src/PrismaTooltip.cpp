@@ -22,6 +22,7 @@
 #include <SKSE/SKSE.h>
 
 #include "CalamityAffixes/EventBridge.h"
+#include "CalamityAffixes/PluginEditorIds.h"
 #include "CalamityAffixes/EventNames.h"
 #include "CalamityAffixes/HotkeyNames.h"
 #include "CalamityAffixes/LootUiGuards.h"
@@ -64,6 +65,7 @@ namespace CalamityAffixes::PrismaTooltip
 		void QueueTask(std::function<void()> a_task);
 		void ClearSelectedTooltipFromView(bool a_force, bool a_selectionChanged);
 		bool PushSelectedTooltipSnapshot(bool a_force = false);
+		void SyncInventoryCurrencyBar(bool a_show, std::chrono::steady_clock::time_point a_now, bool a_force = false);
 		void ClearTooltipViewState(bool a_clearRunewordPanelData);
 		void RequestRunewordPanelRefresh(bool a_includeRecipes) noexcept;
 		void RefreshRunewordPanelBindings(CalamityAffixes::EventBridge& a_bridge, bool a_includeRecipes);

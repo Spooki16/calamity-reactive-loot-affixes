@@ -132,10 +132,54 @@
 			}
 		}
 
+		// Phase 5: the orb strip above the inventory stats bar. Counts are read
+		// at most twice a second; the view is only called when they change.
+		void SyncInventoryCurrencyBar(bool a_show, std::chrono::steady_clock::time_point a_now, bool a_force /*= false*/)
+		{
+			if (!IsViewReady()) {
+				return;
+			}
+			std::string next = R"({"visible":false})";
+			if (a_show) {
+				const bool shown = g_lastInventoryCurrencyJson.starts_with(R"({"visible":true)");
+				if (!a_force && shown && a_now < g_nextInventoryCurrencyReadAt) {
+					return;
+				}
+				g_nextInventoryCurrencyReadAt = a_now + std::chrono::milliseconds(500);
+				auto* player = RE::PlayerCharacter::GetSingleton();
+				if (!player) {
+					return;
+				}
+				std::string orbs;
+				for (std::uint8_t orb = 0u; orb < CalamityAffixes::kCurrencyOrbCount; ++orb) {
+					auto* item = CalamityAffixes::PluginEditorIds::Lookup<RE::TESObjectMISC>(
+						CalamityAffixes::CurrencyOrbEditorId(static_cast<CalamityAffixes::CurrencyOrb>(orb)));
+					const auto count = item ? std::max(0, player->GetItemCount(item)) : -1;
+					if (!orbs.empty()) {
+						orbs.push_back(',');
+					}
+					orbs.append(std::to_string(count));
+				}
+				next = R"({"visible":true,"orbs":[)" + orbs + "]}";
+			}
+			if (next == g_lastInventoryCurrencyJson) {
+				return;
+			}
+			g_lastInventoryCurrencyJson = std::move(next);
+			g_api->InteropCall(g_view, kInteropSetInventoryCurrency, g_lastInventoryCurrencyJson.c_str());
+		}
+
+		[[nodiscard]] bool IsInventoryMenuOpenForCurrencyBar()
+		{
+			auto* ui = RE::UI::GetSingleton();
+			return ui && ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME);
+		}
+
 		void FinalizeTickTooltipPresentation(
 			bool a_panelRequested,
 			std::chrono::steady_clock::time_point now)
 		{
+			SyncInventoryCurrencyBar(!a_panelRequested && IsInventoryMenuOpenForCurrencyBar(), now);
 			const bool hasTooltip = PushSelectedTooltipSnapshot(false);
 			if (!hasTooltip) {
 				if (!a_panelRequested && g_api->HasFocus(g_view)) {
@@ -198,6 +242,7 @@
 			const bool panelRequested = g_controlPanelOpen.load();
 			SyncTickControlPanelState(panelRequested);
 			if (HandleTickWhenNoRelevantMenusRemain(panelRequested, now)) {
+				SyncInventoryCurrencyBar(false, now);
 				return;
 			}
 

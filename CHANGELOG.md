@@ -7,6 +7,14 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 5b: orb fixes, inventory currency strip, drop rates
+
+- The panel's orb row now appears: the view's state normaliser dropped the new fields (and `selectedUnidentified` since phase 4b). The resource card says Chaos Orbs.
+- After a Shift+number orb, the tooltip, the item list, the orb strip and the panel redraw at once.
+- Inventory currency strip: orbs owned with their Shift+1–6 keys, centred above the stats bar while the inventory is open (`scripts/currency-bar.js`, `setInventoryCurrency`).
+- Drop rates: Regal 6% (was 4), Exalted 1.5% (was 1), Chaos 9% (was 12), Scroll of Identification 25% (was 20).
+- Tooltip: enchantment effects flagged Hide in UI (other mods' "Dummy" helper effects) are no longer listed.
+
 ### Itemization rework, phase 5: currency orbs, quality, level resistance penalty
 
 - New currency: Orb of Transmutation (Normal → Magic, 1–2 mods), Regal Orb (Magic → Rare, keeps its mods and adds 1–4, at least 3 in all), Exalted Orb (adds a mod to a Rare with fewer than 6). The Reforge Orb is now the Chaos Orb: on tiered mods it replaces one random mod with a different one. The Scouring Orb removes every mod (and older Calamity affixes, never a runeword) and makes the item Normal. Orbs refuse unidentified and corrupted items and are only spent when they change the item. Rules in `ApplyModOrb` (`ModPolicy.h`); runtime in `src/EventBridge.Currency.cpp`.

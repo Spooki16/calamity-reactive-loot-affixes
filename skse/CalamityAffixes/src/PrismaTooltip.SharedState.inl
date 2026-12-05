@@ -24,6 +24,7 @@
 		constexpr auto kInteropSetRunewordAffixPreview = "setRunewordAffixPreview";
 		constexpr auto kInteropSetPanelLayout = "setPanelLayout";
 		constexpr auto kInteropSetTooltipLayout = "setTooltipLayout";
+		constexpr auto kInteropSetInventoryCurrency = "setInventoryCurrency";
 
 		constexpr std::string_view kMenuInventory = RE::InventoryMenu::MENU_NAME;
 		constexpr std::string_view kMenuBarter = RE::BarterMenu::MENU_NAME;
@@ -91,6 +92,10 @@
 		std::chrono::steady_clock::time_point g_prismaViewCreatedAt{};
 
 		std::string g_lastTooltip;
+		// Phase 5: the inventory currency strip's last pushed JSON, and when the
+		// orb counts were last read.
+		std::string g_lastInventoryCurrencyJson;
+		std::chrono::steady_clock::time_point g_nextInventoryCurrencyReadAt{};
 		std::jthread g_worker;
 
 		bool g_lastPanelStateKnown = false;

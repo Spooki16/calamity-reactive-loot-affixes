@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="styles/build-summary.css" />
     <link rel="stylesheet" href="styles/runeword.css" />
     <link rel="stylesheet" href="styles/resource-dashboard.css" />
+    <link rel="stylesheet" href="styles/currency-bar.css" />
     <link rel="stylesheet" href="styles/responsive.css" />
   </head>
   <body>
@@ -24,6 +25,9 @@
         Runeword / 룬워드 (F11)
       </button>
     </div>
+
+    <!-- Phase 5: orbs owned and their hotkeys, shown in the inventory above the stats bar. -->
+    <div id="inventoryCurrencyBar" hidden></div>
 
     <div id="tooltipPanel" aria-live="polite" data-wheel-scroll-mode="smooth">
       <div id="tooltipTitle">Affix / 어픽스</div>
@@ -453,7 +457,7 @@
                       <div id="resourceIdentifyScrollsMeta" class="rdMetricMeta">First affixes / 최초 부여</div>
                     </div>
                     <div class="rdMetric">
-                      <div id="resourceReforgeOrbsLabel" class="rdMetricLabel">Reforge Orbs / 재련 오브</div>
+                      <div id="resourceReforgeOrbsLabel" class="rdMetricLabel">Chaos Orbs / 혼돈 오브</div>
                       <div id="resourceReforgeOrbs" class="rdMetricValue">—</div>
                       <div id="resourceReforgeOrbsMeta" class="rdMetricMeta">Reforge · expand / 재련·확장</div>
                     </div>
@@ -699,6 +703,7 @@
     <script src="scripts/build-summary.js"></script>
     <script src="scripts/resource-dashboard.js"></script>
     <script src="scripts/interop.js"></script>
+    <script src="scripts/currency-bar.js"></script>
     <script src="scripts/commands.js"></script>
     <script src="scripts/bootstrap.js"></script>
     <script src="scripts/scroll.js"></script>

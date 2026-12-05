@@ -275,6 +275,16 @@ function setRunewordPanelState(raw) {
     ),
     identifyScrollsKnown: data.identifyScrollsKnown === true && Number.isSafeInteger(data.identifyScrollsOwned) && data.identifyScrollsOwned >= 0,
     identifyScrollsOwned: data.identifyScrollsOwned,
+    // Phase 4b/5: the selected item's identification, rarity and orb gates.
+    selectedUnidentified: data.selectedUnidentified === true,
+    orbsOwned: Array.isArray(data.orbsOwned)
+      ? data.orbsOwned.slice(0, 6).map((value) => (Number.isSafeInteger(value) ? value : -1))
+      : [],
+    selectedRarity: Number.isSafeInteger(data.selectedRarity) ? data.selectedRarity : 0,
+    selectedModCount: Number.isSafeInteger(data.selectedModCount) ? data.selectedModCount : 0,
+    selectedQualityPct: Number.isSafeInteger(data.selectedQualityPct) ? data.selectedQualityPct : 0,
+    selectedCorrupted: data.selectedCorrupted === true,
+    selectedCanTakeMods: data.selectedCanTakeMods === true,
     scouringOrbsKnown: data.scouringOrbsKnown === true && Number.isSafeInteger(data.scouringOrbsOwned) && data.scouringOrbsOwned >= 0,
     scouringOrbsOwned: data.scouringOrbsOwned,
     exchangeReforgeScrollCost: Number.isSafeInteger(data.exchangeReforgeScrollCost) && data.exchangeReforgeScrollCost > 0
