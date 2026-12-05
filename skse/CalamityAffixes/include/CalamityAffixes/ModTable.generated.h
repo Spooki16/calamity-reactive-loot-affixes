@@ -65,7 +65,7 @@ namespace CalamityAffixes
 	inline constexpr std::uint8_t kModTierCount = 10u;
 
 	// Minimum player level for each tier; index 0 is T1.
-	inline constexpr std::array<std::uint8_t, 10> kModTierLevelRequirement{ 45u, 38u, 31u, 25u, 19u, 14u, 9u, 5u, 2u, 1u };
+	inline constexpr std::array<std::uint8_t, 10> kModTierLevelRequirement{ 30u, 25u, 20u, 16u, 12u, 8u, 5u, 1u, 1u, 1u };
 
 	struct ModDefinition
 	{

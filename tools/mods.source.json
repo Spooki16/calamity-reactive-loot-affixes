@@ -4,15 +4,15 @@
   "tierLevelRequirement": {
     "$comment": "minimum player level for each tier, T1..T10",
     "levels": [
-      45,
-      38,
-      31,
+      30,
       25,
-      19,
-      14,
-      9,
+      20,
+      16,
+      12,
+      8,
       5,
-      2,
+      1,
+      1,
       1
     ]
   },

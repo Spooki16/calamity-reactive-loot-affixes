@@ -27,9 +27,9 @@ static_assert(Near(ModValue(*FindModDefinition(ModKey::k_weapon_stagger_chance),
 static_assert(Near(ModValue(*FindModDefinition(ModKey::k_body_life), 0u), 0.0f));
 
 // Level gating.
-static_assert(ModBestTierForLevel(1u) == 10u);
-static_assert(ModBestTierForLevel(45u) == 1u);
-static_assert(ModBestTierForLevel(20u) == 5u);
+static_assert(ModBestTierForLevel(1u) == 8u);
+static_assert(ModBestTierForLevel(30u) == 1u);
+static_assert(ModBestTierForLevel(20u) == 3u);
 // Targets: iron 8, steel 7, orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
 static_assert(ModTargetTier(kTiersIron) == 8u);
 static_assert(ModTargetTier(kTiersSteel) == 7u);
@@ -44,9 +44,10 @@ static_assert(ModAllowedTiers(kTiersIron, 60u).best == 4u && ModAllowedTiers(kTi
 static_assert(ModAllowedTiers(kTiersDwarven, 60u).best == 1u && ModAllowedTiers(kTiersDwarven, 60u).worst == 7u);
 static_assert(ModAllowedTiers(kTiersDaedric, 60u).best == 1u && ModAllowedTiers(kTiersDaedric, 60u).worst == 3u);
 // Level cuts the best tiers; with nothing left, the range's worst tier is the floor.
-static_assert(ModAllowedTiers(kTiersIron, 1u).best == 10u && ModAllowedTiers(kTiersIron, 1u).worst == 10u);
+static_assert(ModAllowedTiers(kTiersIron, 1u).best == 8u && ModAllowedTiers(kTiersIron, 1u).worst == 10u);
 static_assert(ModAllowedTiers(kTiersDaedric, 1u).best == 3u && ModAllowedTiers(kTiersDaedric, 1u).worst == 3u);
-static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 5u && ModAllowedTiers(kTiersSteel, 20u).worst == 9u);
+static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 3u && ModAllowedTiers(kTiersSteel, 20u).worst == 9u);
+static_assert(ModAllowedTiers(kTiersSteel, 10u).best == 6u && ModAllowedTiers(kTiersSteel, 10u).worst == 9u);
 // Weights halve per step from the target.
 static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 8u) == 16u);
 static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 4u) == 1u);
