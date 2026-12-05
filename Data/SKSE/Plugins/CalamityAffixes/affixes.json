@@ -35404,6 +35404,31 @@
             }
           ]
         }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_IMPLICIT_ONHIT_BLEED",
+          "name": "Calamity Implicit: Bleed / \uCD9C\uD608",
+          "actorValue": "Health",
+          "magicSkill": "Destruction",
+          "hostile": true,
+          "recover": false
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_IMPLICIT_ONHIT_BLEED",
+          "name": "Calamity Implicit: Bleed / \uCD9C\uD608",
+          "delivery": "TargetActor",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_ONHIT_BLEED",
+            "magnitude": 1,
+            "duration": 5,
+            "area": 0
+          }
+        }
       }
     ]
   }
