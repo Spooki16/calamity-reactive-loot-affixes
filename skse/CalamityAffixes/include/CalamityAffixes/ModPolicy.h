@@ -233,6 +233,8 @@ namespace CalamityAffixes
 		float healthRegenPerSecond{ 0.0f };
 		float sprintStaminaReductionPct{ 0.0f };
 		bool attackSpeed{ false };
+		// Summed value of each mod cast as one spell (kModDefinitions order).
+		std::array<float, kModDefinitions.size()> dynamic{};
 
 		[[nodiscard]] constexpr bool WantsTick() const noexcept
 		{
@@ -243,6 +245,13 @@ namespace CalamityAffixes
 	constexpr void AccumulateMod(const ModDefinition& a_mod, std::uint8_t a_tier, WeaponModTotals& a_weapon, PlayerModTotals& a_player) noexcept
 	{
 		const float value = ModValue(a_mod, a_tier);
+		if (!a_mod.dynamicSpell.empty()) {
+			for (std::size_t i = 0; i < kModDefinitions.size(); ++i) {
+				if (kModDefinitions[i].key == a_mod.key) {
+					a_player.dynamic[i] += value;
+				}
+			}
+		}
 		switch (a_mod.effect) {
 		case ModEffect::kFlatPhysical:
 			a_weapon.flatPhysical += value;
@@ -277,7 +286,7 @@ namespace CalamityAffixes
 		case ModEffect::kStat:
 		case ModEffect::kShoutCooldown:
 		default:
-			break;  // always-on abilities
+			break;  // a spell: dynamic (above) or one ability per tier
 		}
 	}
 

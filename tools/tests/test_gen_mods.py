@@ -33,32 +33,36 @@ class GenModsTests(unittest.TestCase):
     def test_every_tier_has_an_entry_that_stays_out_of_loot(self) -> None:
         entries = {entry["id"]: entry for entry in gen_mods.build_module(self.source)}
         appended = gen_mods.build_appended(self.source)
-        keywords = {r["keyword"]["editorId"] for r in appended if r["type"] == "Keyword"}
+        self.assertFalse([r for r in appended if r["type"] == "Keyword"], "mod entries are noKeyword")
         spells = {r["spell"]["editorId"]: r["spell"] for r in appended if r["type"] == "Spell"}
         for mod in self.source["mods"]:
             for tier in range(1, 11):
                 entry = entries[gen_mods.affix_id(mod["key"], tier)]
                 self.assertEqual(entry["kid"]["type"], "None")
-                self.assertIn(entry["editorId"], keywords)
+                self.assertTrue(entry["noKeyword"])
                 self.assertIn(f"(T{tier})", entry["nameEn"])
                 passive = entry["runtime"]["action"].get("passiveSpellEditorId")
                 if mod["effect"] in gen_mods.PASSIVE_EFFECTS:
                     self.assertIn(passive, spells)
                 else:
                     self.assertIsNone(passive)
+            if mod["effect"] in gen_mods.DYNAMIC_EFFECTS:
+                spell = spells[gen_mods.dynamic_spell_id(mod["key"])]
+                self.assertEqual(spell["delivery"], "Self")
+                self.assertGreater(spell["effect"]["duration"], 86400 * 30)
 
-    def test_multiplier_magnitudes_are_fractions(self) -> None:
+    def test_mods_cost_few_records(self) -> None:
+        # CalamityAffixes.esp is a light plugin; mods must not fill it.
         appended = gen_mods.build_appended(self.source)
-        for record in appended:
-            if record["type"] != "Spell":
-                continue
-            for effect in record["spell"]["effects"]:
-                if "SHOUT_COOLDOWN" in record["spell"]["editorId"]:
-                    self.assertLess(effect["magnitude"], 0.0)
-                    self.assertGreater(effect["magnitude"], -1.0)
-                if "ATTACK_SPEED" in record["spell"]["editorId"]:
-                    self.assertGreater(effect["magnitude"], 0.0)
-                    self.assertLess(effect["magnitude"], 1.0)
+        self.assertLessEqual(len(appended), 2 * len(self.source["mods"]) + 10)
+
+    def test_shout_cooldown_magnitudes_are_negative_fractions(self) -> None:
+        appended = gen_mods.build_appended(self.source)
+        shout = [r["spell"] for r in appended if r["type"] == "Spell" and "SHOUT_COOLDOWN_T" in r["spell"]["editorId"]]
+        self.assertEqual(len(shout), 10)
+        for spell in shout:
+            self.assertLess(spell["effect"]["magnitude"], 0.0)
+            self.assertGreater(spell["effect"]["magnitude"], -1.0)
 
     def test_mod_records_come_after_the_implicits(self) -> None:
         manifest = json.loads((gen_mods.REPO / "affixes" / "affixes.modules.json").read_text(encoding="utf-8"))

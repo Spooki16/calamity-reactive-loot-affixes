@@ -1,8 +1,11 @@
 #include "CalamityAffixes/EventBridge.h"
 #include "CalamityAffixes/ImplicitHitPolicy.h"
 #include "CalamityAffixes/PluginEditorIds.h"
+#include "CalamityAffixes/PointerSafety.h"
 
 #include <chrono>
+#include <cmath>
+#include <vector>
 #include <mutex>
 #include <random>
 #include <string>
@@ -153,6 +156,68 @@ namespace CalamityAffixes
 				out.elementalMagnitudes[2]);
 		}
 		return out;
+	}
+
+	void EventBridge::ReconcileDynamicModSpells()
+	{
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* magicTarget = player ? player->AsMagicTarget() : nullptr;
+		auto* caster = player ? player->GetMagicCaster(RE::MagicSystem::CastingSource::kInstant) : nullptr;
+		if (!magicTarget || !caster) {
+			return;
+		}
+
+		std::array<float, kModDefinitions.size()> desired{};
+		std::array<RE::SpellItem*, kModDefinitions.size()> spells{};
+		{
+			const std::scoped_lock lock(_stateMutex);
+			for (std::size_t i = 0; i < kModDefinitions.size(); ++i) {
+				const auto& mod = kModDefinitions[i];
+				if (mod.dynamicSpell.empty()) {
+					continue;
+				}
+				if (!_modDynamicSpells[i]) {
+					_modDynamicSpells[i] = PluginEditorIds::Lookup<RE::SpellItem>(std::string(mod.dynamicSpell));
+				}
+				spells[i] = _modDynamicSpells[i];
+				desired[i] = _playerModTotals.dynamic[i] * mod.dynamicScale;
+			}
+		}
+
+		auto* effects = magicTarget->GetActiveEffectList();
+		for (std::size_t i = 0; i < kModDefinitions.size(); ++i) {
+			auto* spell = spells[i];
+			if (!spell) {
+				continue;
+			}
+			float current = 0.0f;
+			std::vector<RE::ActiveEffect*> ours;
+			if (effects) {
+				for (auto* activeEffect : *effects) {
+					activeEffect = SanitizeObjectPointer(activeEffect);
+					if (!activeEffect || activeEffect->spell != spell ||
+						activeEffect->flags.any(RE::ActiveEffect::Flag::kDispelled)) {
+						continue;
+					}
+					current += activeEffect->magnitude;
+					ours.push_back(activeEffect);
+				}
+			}
+			if (std::abs(current - desired[i]) < 0.0005f && ours.size() <= 1u) {
+				continue;
+			}
+			for (auto* activeEffect : ours) {
+				activeEffect->Dispel(true);
+			}
+			if (desired[i] > 0.0f) {
+				caster->CastSpellImmediate(spell, true, player, 1.0f, false, desired[i], player);
+			}
+			SKSE::log::info(
+				"CalamityAffixes: mod {} total {:.3f} -> {:.3f}.",
+				kModDefinitions[i].id,
+				current,
+				desired[i]);
+		}
 	}
 
 	void EventBridge::TickMods()

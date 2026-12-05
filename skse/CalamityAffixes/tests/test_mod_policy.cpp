@@ -121,5 +121,27 @@ namespace
 }
 static_assert(Near(WeaponTotals().flatFire, 24.0f) && Near(WeaponTotals().bleedChancePct, 5.0f));
 static_assert(Near(PlayerTotals().healthRegenPerSecond, 5.0f) && PlayerTotals().WantsTick());
+
+// Stat mods sum into their mod's dynamic total.
+namespace
+{
+	constexpr float LifeTotal()
+	{
+		WeaponModTotals w{};
+		PlayerModTotals p{};
+		AccumulateMod(*FindModDefinition(ModKey::k_body_life), 1u, w, p);
+		AccumulateMod(*FindModDefinition(ModKey::k_body_life), 10u, w, p);
+		for (std::size_t i = 0; i < kModDefinitions.size(); ++i) {
+			if (kModDefinitions[i].key == ModKey::k_body_life) {
+				return p.dynamic[i];
+			}
+		}
+		return -1.0f;
+	}
+}
+static_assert(Near(LifeTotal(), 55.0f));
+static_assert(!FindModDefinition(ModKey::k_body_life)->dynamicSpell.empty());
+static_assert(FindModDefinition(ModKey::k_body_shout_cooldown)->dynamicSpell.empty());
+static_assert(Near(FindModDefinition(ModKey::k_weapon_attack_speed)->dynamicScale, 0.01f));
 static_assert(Near(SprintStaminaRefund(10.0f, 30.0f), 3.0f));
 static_assert(Near(SprintStaminaRefund(-1.0f, 30.0f), 0.0f));

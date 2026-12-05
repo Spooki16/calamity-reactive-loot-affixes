@@ -36,6 +36,14 @@ namespace CalamityAffixes
 		Hooks::ClearRuntimeState(/*a_keepSummonRegistry=*/true);
 		_bowDrawSpeed.wanted.store(false, std::memory_order_relaxed);
 		RemoveBowDrawSpeed();
+		// Phase 3d: take the stat mod spells off and stop the mod tick.
+		{
+			const std::scoped_lock lock(_stateMutex);
+			_playerModTotals = {};
+			_wornWeaponImplicits = {};
+			_modTickWanted.store(false, std::memory_order_relaxed);
+		}
+		ReconcileDynamicModSpells();
 		_equipResync.nextAtMs = 0u;
 		for (auto& affix : _affixRuntimeState.affixes) {
 			affix.nextAllowed = {};
@@ -526,6 +534,7 @@ namespace CalamityAffixes
 			}
 		}
 
+		ReconcileDynamicModSpells();
 		{
 			const std::scoped_lock lock(_stateMutex);
 			_modTickWanted.store(_playerModTotals.WantsTick(), std::memory_order_relaxed);

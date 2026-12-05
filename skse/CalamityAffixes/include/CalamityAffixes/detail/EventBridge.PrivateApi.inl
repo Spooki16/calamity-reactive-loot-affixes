@@ -78,6 +78,9 @@
 		void HarvestSharedRecordDisplayNames(const nlohmann::json& a_configRoot, RE::TESDataHandler* a_handler);
 		void GrantTrapAffixToSelectedBase();
 		void DebugAdjustSelectedItemState(int a_operation);
+		// Phase 3d: cast each stat mod's spell with the summed worn value as its
+		// magnitude; recast only when the total changed.
+		void ReconcileDynamicModSpells();
 		// Phase 3d: the worn item's tiered mods the plugin applies itself.
 		void AccumulateWornMods(
 			RE::InventoryEntryData* a_entry,

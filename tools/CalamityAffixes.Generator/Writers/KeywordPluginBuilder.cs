@@ -146,7 +146,7 @@ public static class KeywordPluginBuilder
 
         foreach (var affix in spec.Keywords.Affixes)
         {
-            if (!relocatedAffixKeywords.Contains(affix.EditorId))
+            if (affix.NoKeyword != true && !relocatedAffixKeywords.Contains(affix.EditorId))
             {
                 AddKeyword(mod, affix.EditorId);
             }

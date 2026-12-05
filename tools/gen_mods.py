@@ -4,12 +4,17 @@
 Itemization rework, phase 3d. Every mod has ten tiers (T1 best, T10 worst); a
 tier's value interpolates linearly from the source's t10 to t1. Each tier is
 one internal affix entry, "mod_<key>_t<tier>", so an item stores a mod as an
-ordinary affix token. Stat mods carry an always-on ability (passive spell);
-the other effects are applied by the plugin (hit hook or the 250 ms tick) from
-ModTable.generated.h.
+ordinary affix token.
 
-Like the implicits, the records go in an appendedRecords module so they are
-allocated after every existing record (FormIDs are append-only).
+CalamityAffixes.esp is a light plugin (FormIDs 0x800-0xFFF) and the implicits
+nearly filled it, so mods cost as few records as possible:
+  - entries are "noKeyword": the generator makes no KYWD for them;
+  - stat and attack speed mods share one MGEF and one SPEL per mod: the plugin
+    casts that spell on the player with the summed value as its magnitude, and
+    recasts it when the total changes (active effects live in the save);
+  - shout cooldown needs a negative magnitude, so it keeps one ability per tier;
+  - every other effect is applied by the plugin (hit hook or the 250 ms tick).
+The records go in an appendedRecords module, after every existing record.
 
 Outputs:
   affixes/modules/keywords.affixes.mods.json   (the affix entries, no records)
@@ -34,8 +39,12 @@ MODULE = REPO / "affixes" / "modules" / "keywords.affixes.mods.json"
 APPENDED = REPO / "affixes" / "modules" / "keywords.appended.mods.json"
 HEADER = REPO / "skse" / "CalamityAffixes" / "include" / "CalamityAffixes" / "ModTable.generated.h"
 
-# Effects the plugin applies through an always-on ability.
-PASSIVE_EFFECTS = {"stat", "shoutCooldown", "attackSpeed"}
+# One always-on ability per tier (the entry's passive spell).
+PASSIVE_EFFECTS = {"shoutCooldown"}
+# One spell per mod, cast by the plugin with the summed value as its magnitude.
+DYNAMIC_EFFECTS = {"stat", "attackSpeed"}
+# Effectively permanent; the plugin dispels and recasts on changes.
+DYNAMIC_DURATION_SECONDS = 31536000
 
 EFFECT_ENUM = {
     "stat": "kStat",
@@ -85,26 +94,24 @@ def spell_id(key: str, tier: int) -> str:
     return f"CAFF_SPEL_MOD_{editor_suffix(key, tier)}"
 
 
-def mgef_id(key: str, index: int) -> str:
-    return f"CAFF_MGEF_MOD_{key.upper()}" + ("" if index == 0 else f"_{index + 1}")
+def mgef_id(key: str) -> str:
+    return f"CAFF_MGEF_MOD_{key.upper()}"
 
 
-def actor_values(mod: dict) -> list[str]:
-    values = [mod["actorValue"]]
-    if mod.get("actorValue2"):
-        values.append(mod["actorValue2"])
-    return values
+def dynamic_spell_id(key: str) -> str:
+    return f"CAFF_SPEL_MOD_{key.upper()}"
+
+
+def dynamic_scale(mod: dict) -> float:
+    """Spell magnitude per point of the mod's value."""
+    # WeaponSpeedMult is based at 1 (the plugin makes a base of 0 into 1).
+    return 0.01 if mod["effect"] == "attackSpeed" else 1.0
 
 
 def spell_magnitude(mod: dict, value: float) -> float:
-    effect = mod["effect"]
-    if effect == "shoutCooldown":
-        # ShoutRecoveryMult is a multiplier based at 1: -0.20 is 20% shorter.
-        return -round(value / 100.0, 4)
-    if effect == "attackSpeed":
-        # Based at 1 (0 read as 1; the plugin sets the base to 1): +0.20 is 20% faster.
-        return round(value / 100.0, 4)
-    return value
+    # Only shout cooldown has per-tier spells. ShoutRecoveryMult is a
+    # multiplier based at 1: -0.20 is 20% shorter.
+    return -round(value / 100.0, 4)
 
 
 def build_module(source: dict) -> list[dict]:
@@ -125,6 +132,7 @@ def build_module(source: dict) -> list[dict]:
                 "name": f"{text_ko} (T{tier})",
                 "nameEn": f"{text_en} (T{tier})",
                 "nameKo": f"{text_ko} (T{tier})",
+                "noKeyword": True,
                 "kid": {
                     "type": "None",
                     "strings": "NONE",
@@ -143,33 +151,47 @@ def build_module(source: dict) -> list[dict]:
 
 
 def build_appended(source: dict) -> list[dict]:
-    """A KYWD per entry; for passive mods, the mod's MGEF(s) once, then a SPEL per tier.
+    """For each mod with a spell: its MGEF, then its SPEL (dynamic) or one SPEL per tier.
 
-    Mods are emitted in source order, so appending a mod never moves a record.
+    No KYWD: the entries are noKeyword. Mods are emitted in source order, so
+    appending a mod never moves a record.
     """
     tiers = source["tiers"]
     out: list[dict] = []
     for mod in source["mods"]:
         key = mod["key"]
-        passive = mod["effect"] in PASSIVE_EFFECTS
-        if passive:
-            for index, actor_value in enumerate(actor_values(mod)):
-                out.append({
-                    "type": "MagicEffect",
-                    "magicEffect": {
-                        "editorId": mgef_id(key, index),
-                        "name": f"Calamity Mod: {mod['textEn'].replace('{v}', '#')} / {mod['textKo'].replace('{v}', '#')}",
-                        "actorValue": actor_value,
-                        "hostile": False,
-                        "recover": True,
+        effect = mod["effect"]
+        if effect not in PASSIVE_EFFECTS and effect not in DYNAMIC_EFFECTS:
+            continue
+        label = f"{mod['textEn'].replace('{v}', '#')} / {mod['textKo'].replace('{v}', '#')}"
+        out.append({
+            "type": "MagicEffect",
+            "magicEffect": {
+                "editorId": mgef_id(key),
+                "name": f"Calamity Mod: {label}",
+                "actorValue": mod["actorValue"],
+                "hostile": False,
+                "recover": True,
+            },
+        })
+        if effect in DYNAMIC_EFFECTS:
+            out.append({
+                "type": "Spell",
+                "spell": {
+                    "editorId": dynamic_spell_id(key),
+                    "name": f"Calamity Mod: {label}",
+                    "delivery": "Self",
+                    "effect": {
+                        "magicEffectEditorId": mgef_id(key),
+                        "magnitude": 1,
+                        "duration": DYNAMIC_DURATION_SECONDS,
+                        "area": 0,
                     },
-                })
+                },
+            })
+            continue
         for tier in range(1, tiers + 1):
             value = tier_value(mod, tier, tiers)
-            out.append({"type": "Keyword", "keyword": {"editorId": f"CAFF_INTERNAL_MOD_{editor_suffix(key, tier)}"}})
-            if not passive:
-                continue
-            magnitude = spell_magnitude(mod, value)
             out.append({
                 "type": "Spell",
                 "spell": {
@@ -178,10 +200,12 @@ def build_appended(source: dict) -> list[dict]:
                     "delivery": "Self",
                     "spellType": "Ability",
                     "castType": "ConstantEffect",
-                    "effects": [
-                        {"magicEffectEditorId": mgef_id(key, index), "magnitude": magnitude, "duration": 0, "area": 0}
-                        for index in range(len(actor_values(mod)))
-                    ],
+                    "effect": {
+                        "magicEffectEditorId": mgef_id(key),
+                        "magnitude": spell_magnitude(mod, value),
+                        "duration": 0,
+                        "area": 0,
+                    },
                 },
             })
     return out
@@ -253,6 +277,8 @@ def build_header(source: dict) -> str:
         "\t\tbool prefix;",
         "\t\tModEffect effect;",
         f"\t\tstd::array<float, {tiers}> values;  // index 0 is T1",
+        "\t\tstd::string_view dynamicSpell;  // cast with the summed value; empty when none",
+        "\t\tfloat dynamicScale;  // spell magnitude per point of value",
         "\t};",
         "",
         f"\tinline constexpr std::array<ModDefinition, {len(source['mods'])}> kModDefinitions{{",
@@ -263,7 +289,9 @@ def build_header(source: dict) -> str:
             "\t\tModDefinition{ "
             f"ModKey::k_{mod['key']}, {cpp_string(mod['key'])}, ModPool::{POOL_ENUM[mod['pool']]}, "
             f"{'true' if mod['slot'] == 'prefix' else 'false'}, ModEffect::{EFFECT_ENUM[mod['effect']]}, "
-            f"{{ {values} }} }},"
+            f"{{ {values} }}, "
+            f"{cpp_string(dynamic_spell_id(mod['key']) if mod['effect'] in DYNAMIC_EFFECTS else '')}, "
+            f"{cpp_float(dynamic_scale(mod))} }},"
         )
     lines += ["\t};", "}", ""]
     return "\n".join(lines)
@@ -286,7 +314,7 @@ def main() -> int:
     for mod in source["mods"]:
         if mod["effect"] not in EFFECT_ENUM or mod["pool"] not in POOL_ENUM or mod["slot"] not in ("prefix", "suffix"):
             raise SystemExit(f"gen_mods: bad effect, pool or slot on {mod['key']}")
-        if mod["effect"] in PASSIVE_EFFECTS and not mod.get("actorValue"):
+        if (mod["effect"] in PASSIVE_EFFECTS or mod["effect"] in DYNAMIC_EFFECTS) and not mod.get("actorValue"):
             raise SystemExit(f"gen_mods: {mod['key']} needs an actorValue")
     wanted = {MODULE: module_text(source), APPENDED: appended_text(source), HEADER: build_header(source)}
 
