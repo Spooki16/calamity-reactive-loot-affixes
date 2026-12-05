@@ -59,11 +59,13 @@ namespace CalamityAffixes
 
 	// Each material has a target tier it rolls most often. It can roll up to
 	// four tiers better than the target and every tier worse, down to T10.
-	// Weights halve for each step away from the target (64, 32, 16, 8, 4, 2,
-	// then 1), so iron (target T8) reaches T4 only rarely, daedric (target T1)
-	// can still roll T8 but rarely does, and only daedric makes T1 and T2
-	// common. The target comes from the material's window: iron 8, steel 7,
-	// orcish 6, dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
+	// The weights are the user's daedric curve (target T1): T1 20, T2 20,
+	// T3 16, T4 14, T5 10, then T6-T10 together 20% (8, 5, 3, 2, 2). Every
+	// material uses the same curve by distance from its target, plus a steep
+	// better side (one tier better 10, then 5, 2, 1). Weights are relative:
+	// they are normalised over the tiers the range and the level allow.
+	// The target comes from the material's window: iron 8, steel 7, orcish 6,
+	// dwarven 5, elven 4, glass 3, ebony 2, daedric 1.
 	struct ModTierRange
 	{
 		std::uint8_t best{ 1u };
@@ -98,12 +100,19 @@ namespace CalamityAffixes
 		return range;
 	}
 
+	// Weight by how many tiers worse than the target (index 0 is the target).
+	inline constexpr std::array<std::uint32_t, 10> kModTierWeightWorse{ 20u, 20u, 16u, 14u, 10u, 8u, 5u, 3u, 2u, 2u };
+	// Weight by how many tiers better than the target (index 0 is one better).
+	inline constexpr std::array<std::uint32_t, kModTierRangeBetter> kModTierWeightBetter{ 10u, 5u, 2u, 1u };
+
 	[[nodiscard]] constexpr std::uint32_t ModTierWeight(const ModTierRange& a_range, std::uint8_t a_tier) noexcept
 	{
-		const std::uint32_t distance = a_tier > a_range.target ?
-			static_cast<std::uint32_t>(a_tier - a_range.target) :
-			static_cast<std::uint32_t>(a_range.target - a_tier);
-		return distance >= 6u ? 1u : (64u >> distance);
+		if (a_tier >= a_range.target) {
+			const std::size_t worse = static_cast<std::size_t>(a_tier - a_range.target);
+			return worse < kModTierWeightWorse.size() ? kModTierWeightWorse[worse] : kModTierWeightWorse.back();
+		}
+		const std::size_t better = static_cast<std::size_t>(a_range.target - a_tier) - 1u;
+		return better < kModTierWeightBetter.size() ? kModTierWeightBetter[better] : 0u;
 	}
 
 	// Deterministic generator (SplitMix64): the runtime seeds it, tests fix it.

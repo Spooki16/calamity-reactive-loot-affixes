@@ -316,10 +316,17 @@ function handleTooltipUiCommand(command) {
 }
 
 
-// Phase 3e: the plugin marks a weapon's damage line as
-// "\u0001DMG|physical|fire|frost|shock". It is drawn as one line with a
-// colour per damage type; every other line stays plain text.
+// Phase 3e: the plugin marks some tooltip lines with "\u0001TAG|text":
+// SEP (separator), DMG (weapon damage "physical|fire|frost|shock"), ENC
+// (enchantment), RUNE (runeword) and CORR (corrupted). Every other line stays
+// plain text.
+const tooltipMarkPrefix = "\u0001";
 const tooltipDamageMarker = "\u0001DMG|";
+const tooltipLineClasses = {
+  ENC: "ttEnchant",
+  RUNE: "ttRune",
+  CORR: "ttCorrupted"
+};
 
 function buildTooltipDamageLine(line) {
   const values = line
@@ -355,24 +362,50 @@ function buildTooltipDamageLine(line) {
   return lineNode;
 }
 
+function buildTooltipLine(line) {
+  if (!line.startsWith(tooltipMarkPrefix)) {
+    return document.createTextNode(line);
+  }
+  if (line.startsWith(tooltipDamageMarker)) {
+    return buildTooltipDamageLine(line);
+  }
+  const bar = line.indexOf("|");
+  const tag = bar > 0 ? line.slice(1, bar) : "";
+  const text = bar > 0 ? line.slice(bar + 1) : line.slice(1);
+  const className = tooltipLineClasses[tag];
+  if (!className) {
+    return document.createTextNode(text);
+  }
+  const node = document.createElement("span");
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
 function renderTooltipContent(element, text) {
   if (!element) {
     return;
   }
   const value = typeof text === "string" ? text : "";
-  if (!value.includes(tooltipDamageMarker)) {
+  if (!value.includes(tooltipMarkPrefix)) {
     element.textContent = value;
     return;
   }
   element.textContent = "";
-  value.split("\n").forEach((line, index) => {
-    if (index > 0) {
+  // Separators are blocks, so no line break is written next to them.
+  let pendingBreak = false;
+  for (const line of value.split("\n")) {
+    if (line.startsWith(`${tooltipMarkPrefix}SEP|`)) {
+      const separator = document.createElement("span");
+      separator.className = "ttSeparator";
+      element.appendChild(separator);
+      pendingBreak = false;
+      continue;
+    }
+    if (pendingBreak) {
       element.appendChild(document.createTextNode("\n"));
     }
-    if (line.startsWith(tooltipDamageMarker)) {
-      element.appendChild(buildTooltipDamageLine(line));
-    } else {
-      element.appendChild(document.createTextNode(line));
-    }
-  });
+    element.appendChild(buildTooltipLine(line));
+    pendingBreak = true;
+  }
 }

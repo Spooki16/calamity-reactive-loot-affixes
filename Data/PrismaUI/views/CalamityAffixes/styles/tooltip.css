@@ -126,8 +126,8 @@
 }
 
 
-/* Phase 3e: weapon damage by type. Physical in the text colour; fire, frost
-   and shock in muted element colours from the palette. */
+/* Phase 3e: weapon damage by type, enchantments, runes, corruption, and
+   the separators between the tooltip's blocks. */
 .ttDamageLine {
   color: rgba(var(--text-rgb), 0.92);
 }
@@ -137,7 +137,7 @@
 }
 
 .ttDmgFire {
-  color: rgba(var(--danger-rgb), 1);
+  color: rgba(var(--fire-rgb), 1);
 }
 
 .ttDmgFrost {
@@ -146,4 +146,24 @@
 
 .ttDmgShock {
   color: rgba(var(--shock-rgb), 1);
+}
+
+.ttEnchant {
+  color: rgba(var(--enchant-rgb), 1);
+}
+
+.ttRune {
+  color: rgba(var(--rune-rgb), 1);
+}
+
+.ttCorrupted {
+  color: rgba(var(--corrupted-rgb), 1);
+  font-weight: 600;
+}
+
+.ttSeparator {
+  display: block;
+  height: 1px;
+  margin: calc(5px * var(--tooltip-font-scale, 1)) 0;
+  background: rgba(var(--text-rgb), 0.16);
 }

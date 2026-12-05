@@ -199,17 +199,20 @@ namespace CalamityAffixes
 
 	// One tooltip line describing the item's state, e.g. "Rare · Unidentified ·
 	// 2 sockets". a_languageMode follows the panel: 0 English, 1 Korean, 2 both.
+	// a_includeCorrupted: the tooltip shows Corrupted on its own red line at
+	// the bottom (phase 3e) and passes false.
 	[[nodiscard]] inline std::string BuildItemStateHeader(
 		const ItemState& a_state,
 		std::uint8_t a_resolvedSockets,
-		int a_languageMode)
+		int a_languageMode,
+		bool a_includeCorrupted = true)
 	{
 		auto build = [&](bool a_korean) {
 			std::string text(a_korean ? ItemRarityNameKo(a_state.rarity) : ItemRarityNameEn(a_state.rarity));
 			if (!a_state.IsIdentified()) {
 				text.append(a_korean ? " · 미확인" : " · Unidentified");
 			}
-			if (a_state.IsCorrupted()) {
+			if (a_includeCorrupted && a_state.IsCorrupted()) {
 				text.append(a_korean ? " · 타락" : " · Corrupted");
 			}
 			text.append(" · ");

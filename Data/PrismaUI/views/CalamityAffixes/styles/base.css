@@ -17,9 +17,14 @@
   --danger-light-rgb: 240, 214, 206;
   --warn-rgb: 214, 180, 128;
   --warn-light-rgb: 236, 222, 196;
-  /* Phase 3e: frost and shock damage (muted like the rest of the palette). */
-  --shock-rgb: 196, 178, 226;
-  --frost-rgb: 150, 188, 226;
+  /* Phase 3e: damage types, enchantments, runes and corruption. Muted like
+     the rest of the palette, but each clearly its own hue. */
+  --fire-rgb: 228, 132, 92;
+  --frost-rgb: 142, 200, 228;
+  --shock-rgb: 226, 212, 138;
+  --enchant-rgb: 176, 150, 232;
+  --rune-rgb: 220, 160, 98;
+  --corrupted-rgb: 214, 86, 76;
 
   --bg: rgba(0, 0, 0, 0.65);
   --panel: rgba(var(--base-rgb), 0.9);

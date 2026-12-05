@@ -36,6 +36,94 @@ namespace CalamityAffixes
 		}
 	}
 
+	namespace
+	{
+		// Phase 3e: tooltip lines the view draws specially start with \x01, a
+		// tag and '|': SEP (a separator), DMG (weapon damage), ENC
+		// (enchantment), RUNE (runeword) and CORR (corrupted). tooltip.js.
+		[[nodiscard]] std::string MarkedTooltipLine(std::string_view a_tag, std::string_view a_text)
+		{
+			std::string line("\x01");
+			line.append(a_tag);
+			line.push_back('|');
+			line.append(a_text);
+			return line;
+		}
+
+		// The item's enchantment, one line per effect ("Fire Damage 10").
+		[[nodiscard]] std::vector<std::string> TooltipEnchantmentLines(
+			const RE::TESBoundObject* a_object,
+			const RE::ExtraDataList* a_xList)
+		{
+			std::vector<std::string> lines;
+			const RE::EnchantmentItem* enchantment = nullptr;
+			if (a_xList) {
+				if (const auto* extra = a_xList->GetByType<RE::ExtraEnchantment>()) {
+					enchantment = extra->enchantment;
+				}
+			}
+			if (!enchantment && a_object) {
+				if (const auto* enchantable = a_object->As<RE::TESEnchantableForm>()) {
+					enchantment = enchantable->formEnchanting;
+				}
+			}
+			if (!enchantment) {
+				return lines;
+			}
+			for (const auto* effect : enchantment->effects) {
+				if (!effect || !effect->baseEffect) {
+					continue;
+				}
+				const char* name = effect->baseEffect->GetFullName();
+				if (!name || !*name) {
+					continue;
+				}
+				std::string text(name);
+				const float magnitude = effect->effectItem.magnitude;
+				if (magnitude > 0.0f) {
+					text.push_back(' ');
+					text.append(std::to_string(static_cast<long>(magnitude + 0.5f)));
+				}
+				lines.push_back(MarkedTooltipLine("ENC", text));
+			}
+			if (lines.empty()) {
+				if (const char* name = enchantment->GetFullName(); name && *name) {
+					lines.push_back(MarkedTooltipLine("ENC", name));
+				}
+			}
+			return lines;
+		}
+
+		// Joins non-empty blocks with a separator line between them.
+		[[nodiscard]] std::string JoinTooltipBlocks(const std::vector<std::string>& a_blocks)
+		{
+			std::string out;
+			for (const auto& block : a_blocks) {
+				if (block.empty()) {
+					continue;
+				}
+				if (!out.empty()) {
+					out.push_back('\n');
+					out.append(MarkedTooltipLine("SEP", ""));
+					out.push_back('\n');
+				}
+				out.append(block);
+			}
+			return out;
+		}
+
+		void AppendTooltipLine(std::string& a_block, std::string_view a_line)
+		{
+			if (a_line.empty()) {
+				return;
+			}
+			if (!a_block.empty()) {
+				a_block.push_back('\n');
+			}
+			a_block.append(a_line);
+		}
+	}
+
 	std::optional<std::string> EventBridge::GetInstanceAffixTooltip(
 		const RE::InventoryEntryData* a_item,
 		std::string_view a_selectedDisplayName,
@@ -65,7 +153,11 @@ namespace CalamityAffixes
 				line.append(std::to_string(implicit->qualityPct));
 				line.append("%)");
 			}
-			return line;
+			std::string enchantments;
+			for (const auto& enchantmentLine : TooltipEnchantmentLines(a_item->object, a_xList)) {
+				AppendTooltipLine(enchantments, enchantmentLine);
+			}
+			return JoinTooltipBlocks({ enchantments, line });
 		};
 
 		if (!a_item->extraLists) {
@@ -97,6 +189,7 @@ namespace CalamityAffixes
 			bool hasItemState{ false };
 			std::string implicitLine{};
 			std::string damageLine{};
+			std::vector<std::string> enchantmentLines{};
 			bool preview{ false };
 			bool worn{ false };
 		};
@@ -162,6 +255,8 @@ namespace CalamityAffixes
 				}
 			}
 
+			candidate.enchantmentLines = TooltipEnchantmentLines(a_item->object, xList);
+
 			// Phase 3e: a weapon's damage with its local mods, as a marked line
 			// the view draws with a colour per damage type (tooltip.js).
 			if (candidate.slots.count > 0 && a_item->object->As<RE::TESObjectWEAP>()) {
@@ -200,7 +295,8 @@ namespace CalamityAffixes
 			// For normal runtime candidates, skip items without mapped slots.
 			// For preview mode, keep zero-slot candidates so users can see "no affix" before pickup.
 			// Items with a rarity state (e.g. an unidentified Rare) are kept too.
-			if (candidate.slots.count == 0 && !candidate.preview && !candidate.hasItemState && candidate.implicitLine.empty()) {
+			if (candidate.slots.count == 0 && !candidate.preview && !candidate.hasItemState && candidate.implicitLine.empty() &&
+				candidate.enchantmentLines.empty()) {
 				continue;
 			}
 
@@ -659,47 +755,63 @@ namespace CalamityAffixes
 			}
 		};
 
+		// Phase 3e layout: the rarity line; enchantments and runeword; the
+		// implicit; weapon damage; the rolled mods; separators between the
+		// blocks, and Corrupted in red at the bottom.
 		auto formatTooltip = [&](const TooltipCandidate& a_candidate) -> std::string {
 			std::string stateHeader;
 			if (a_candidate.hasItemState) {
 				stateHeader = BuildItemStateHeader(
 					a_candidate.itemState,
 					ResolveSocketCount(a_candidate.itemState, largeSocketBase),
-					a_uiLanguageMode);
+					a_uiLanguageMode,
+					false);
 			}
-			// The implicit shows on every rarity, identified or not.
-			if (!a_candidate.implicitLine.empty()) {
-				if (!stateHeader.empty()) {
-					stateHeader.push_back('\n');
+			std::string corruptedLine;
+			if (a_candidate.hasItemState && a_candidate.itemState.IsCorrupted()) {
+				corruptedLine = MarkedTooltipLine("CORR", a_uiLanguageMode == 1 ? "타락" : "Corrupted");
+			}
+			auto finish = [&](std::vector<std::string> a_blocks) {
+				std::string out = stateHeader;
+				const std::string body = JoinTooltipBlocks(a_blocks);
+				if (!body.empty()) {
+					if (!out.empty()) {
+						out.push_back('\n');
+					}
+					out.append(body);
 				}
-				stateHeader.append(a_candidate.implicitLine);
+				if (!corruptedLine.empty()) {
+					if (!out.empty()) {
+						out.push_back('\n');
+					}
+					out.append(corruptedLine);
+				}
+				return out;
+			};
+
+			std::string topBlock;
+			for (const auto& enchantmentLine : a_candidate.enchantmentLines) {
+				AppendTooltipLine(topBlock, enchantmentLine);
 			}
+
+			// The implicit shows on every rarity, identified or not.
 			if (a_candidate.hasItemState) {
 				// An unidentified item shows its rarity only; its mods stay hidden.
 				if (!a_candidate.itemState.IsIdentified()) {
-					return stateHeader;
+					return finish({ topBlock, a_candidate.implicitLine });
 				}
-			}
-			if (!a_candidate.damageLine.empty()) {
-				if (!stateHeader.empty()) {
-					stateHeader.push_back('\n');
-				}
-				stateHeader.append(a_candidate.damageLine);
 			}
 
 			if (a_candidate.slots.count == 0) {
 				if (a_candidate.preview) {
 					return "Preview: No affix";
 				}
-				return stateHeader;
+				return finish({ topBlock, a_candidate.implicitLine, a_candidate.damageLine });
 			}
 
-			std::string tooltip = stateHeader;
+			std::string modsBlock;
 			if (a_candidate.preview) {
-				if (!tooltip.empty()) {
-					tooltip.push_back('\n');
-				}
-				tooltip.append("Preview\n");
+				modsBlock.append("Preview");
 			}
 
 			for (std::uint8_t s = 0; s < a_candidate.slots.count; ++s) {
@@ -715,36 +827,39 @@ namespace CalamityAffixes
 					continue;
 				}
 
-				if (!tooltip.empty() && tooltip.back() != '\n') {
-					tooltip.push_back('\n');
-				}
-
-				if (a_candidate.slots.count > 1) {
-					tooltip.push_back('[');
-					// Runeword result affixes are slotted as prefixes but hold the head slot themselves.
-					if (_runewordState.recipeIndexByResultAffixToken.contains(affix.token)) {
-						tooltip.push_back('R');
-					} else if (affix.slot == AffixSlot::kPrefix) {
-						tooltip.push_back('P');
+				// Runeword result affixes are slotted as prefixes but hold the head
+				// slot themselves; they go up top, in the rune colour.
+				const bool runeword = _runewordState.recipeIndexByResultAffixToken.contains(affix.token);
+				std::string line;
+				if (a_candidate.slots.count > 1 && !runeword) {
+					line.push_back('[');
+					if (affix.slot == AffixSlot::kPrefix) {
+						line.push_back('P');
 					} else if (affix.slot == AffixSlot::kSuffix) {
-						tooltip.push_back('S');
+						line.push_back('S');
 					}
-					tooltip.append(std::to_string(s + 1));
-					tooltip.push_back('/');
-					tooltip.append(std::to_string(a_candidate.slots.count));
-					tooltip.append("] ");
+					line.append(std::to_string(s + 1));
+					line.push_back('/');
+					line.append(std::to_string(a_candidate.slots.count));
+					line.append("] ");
 				}
-
-				tooltip.append(resolvedName);
+				line.append(resolvedName);
 
 				const auto detail = formatAffixDetail(affix, idxIt->second, a_candidate);
+				if (runeword) {
+					AppendTooltipLine(topBlock, MarkedTooltipLine("RUNE", line));
+					if (!detail.empty()) {
+						AppendTooltipLine(topBlock, detail);
+					}
+					continue;
+				}
+				AppendTooltipLine(modsBlock, line);
 				if (!detail.empty()) {
-					tooltip.push_back('\n');
-					tooltip.append(detail);
+					AppendTooltipLine(modsBlock, detail);
 				}
 			}
 
-			return tooltip;
+			return finish({ topBlock, a_candidate.implicitLine, a_candidate.damageLine, modsBlock });
 		};
 
 		std::vector<TooltipResolutionCandidate> resolutionCandidates;

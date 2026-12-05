@@ -48,13 +48,27 @@ static_assert(ModAllowedTiers(kTiersIron, 1u).best == 8u && ModAllowedTiers(kTie
 static_assert(ModAllowedTiers(kTiersDaedric, 1u).best == 8u && ModAllowedTiers(kTiersDaedric, 1u).worst == 10u);
 static_assert(ModAllowedTiers(kTiersSteel, 20u).best == 3u && ModAllowedTiers(kTiersSteel, 20u).worst == 10u);
 static_assert(ModAllowedTiers(kTiersSteel, 10u).best == 6u && ModAllowedTiers(kTiersSteel, 10u).worst == 10u);
-// Weights halve per step from the target.
-static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 8u) == 64u);
-static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 4u) == 4u);
-static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 10u) == 16u);
-static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 8u) == 1u);
-static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 1u) == 64u);
-
+// Weights: the daedric curve by distance worse than the target, steep better side.
+static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 1u) == 20u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 6u) == 8u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersDaedric, 60u), 10u) == 2u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 8u) == 20u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 7u) == 10u);
+static_assert(ModTierWeight(ModAllowedTiers(kTiersIron, 60u), 4u) == 1u);
+// The daedric curve sums to 100, so its weights are its percentages.
+namespace
+{
+	constexpr std::uint32_t DaedricTotal()
+	{
+		const auto range = ModAllowedTiers(kTiersDaedric, 60u);
+		std::uint32_t total = 0u;
+		for (std::uint8_t tier = range.best; tier <= range.worst; ++tier) {
+			total += ModTierWeight(range, tier);
+		}
+		return total;
+	}
+}
+static_assert(DaedricTotal() == 100u);
 namespace
 {
 	constexpr bool TiersStayInWindow()
@@ -78,12 +92,8 @@ namespace
 		for (int i = 0; i < 400; ++i) {
 			counts[RollModTier(range, rng)] += 1;
 		}
-		for (std::uint8_t tier = 1u; tier <= 10u; ++tier) {
-			if (tier != 8u && counts[tier] >= counts[8]) {
-				return false;
-			}
-		}
-		return counts[4] < counts[8] / 4;
+		// T8 (target) and T9 share the top weight; better tiers fall off fast.
+		return counts[8] + counts[9] > counts[4] + counts[5] + counts[6] + counts[7] && counts[4] < counts[8] / 4;
 	}
 
 	constexpr bool RollsRespectRarity(ItemRarity a_rarity, std::uint32_t a_min, std::uint32_t a_max, std::uint32_t a_maxPerSide)

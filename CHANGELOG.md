@@ -7,6 +7,12 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 3f: tier curve, level gates, tooltip layout
+
+- Tier chances: the user's daedric curve (T1 20, T2 20, T3 16, T4 14, T5 10, T6 8, T7 5, T8 3, T9 2, T10 2 %), applied to every material by distance worse than its target tier, plus a steep better side (10, 5, 2, 1). Every material can roll down to T10; the better side still stops four tiers above the target (iron's best is T4).
+- Level gates: T1 30, T2 25, T3 20, T4 16, T5 12, T6 8, T7 5, T8–T10 1.
+- Tooltip layout: rarity line; enchantments (violet, one line per effect with its magnitude) and the runeword (copper); separators between the implicit, the weapon damage line and the rolled mods; "Corrupted" in red at the bottom. Marked lines use `\x01TAG|text` (SEP, DMG, ENC, RUNE, CORR); new colour tokens for fire, frost, shock, enchantments, runes and corruption.
+
 ### Itemization rework, phase 3e: tier targets, weapon damage line, fixes
 
 - Fix: selecting a stacked plain item could freeze the game. The hand-built extra data list used `RE::calloc`, which in CommonLibSSE-NG does not zero memory, so a stale lock word made its BSReadWriteLock spin forever (and stale presence bits could misreport extra data). The list and its presence bitfield are now zeroed.
