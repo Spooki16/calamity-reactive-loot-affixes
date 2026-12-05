@@ -353,7 +353,7 @@ namespace CalamityAffixes
 			}
 		}
 
-		std::string baseName = StripKnownLootAffixTags(StripLootStarMarkers(storedCustomName));
+		std::string baseName = StripKnownLootAffixTags(StripLootStarMarkers(StripItemRarityNameTag(storedCustomName)));
 		if (baseName.empty()) {
 			const char* objectNameRaw = a_entry->object->GetName();
 			baseName = objectNameRaw ? objectNameRaw : "";
@@ -582,6 +582,14 @@ namespace CalamityAffixes
 			} else {
 				_instanceTrackingState.itemStates[instanceKey] = state;
 			}
+			{
+				InstanceAffixSlots slots{};
+				if (const auto slotsIt = _instanceTrackingState.instanceAffixes.find(instanceKey);
+					slotsIt != _instanceTrackingState.instanceAffixes.end()) {
+					slots = slotsIt->second;
+				}
+				EnsureMultiAffixDisplayName(entry, xList, slots);
+			}
 
 			std::string note = "Calamity: ";
 			note.append(ItemRarityNameEn(state.rarity));
@@ -756,28 +764,48 @@ namespace CalamityAffixes
 			return;
 		}
 
-		if (a_slots.count == 0) {
-			return;
+		// Phase 4c: the item's rarity, for the name tag; an unidentified item
+		// hides its affix count (no stars).
+		ItemState state{};
+		bool hasState = false;
+		if (const auto* uid = a_xList->GetByType<RE::ExtraUniqueID>()) {
+			if (const auto it = _instanceTrackingState.itemStates.find(MakeInstanceKey(uid->baseID, uid->uniqueID));
+				it != _instanceTrackingState.itemStates.end()) {
+				state = it->second;
+				hasState = true;
+			}
 		}
+		const auto rarityTag = hasState ? ItemRarityNameTag(state.rarity) : std::string_view{};
+		const bool showStars = a_slots.count > 0 && (!hasState || state.IsIdentified());
 
 		auto* text = a_xList->GetExtraTextDisplayData();
+		if (!showStars && rarityTag.empty() && !text) {
+			return;
+		}
 		std::string storedCustomName;
 		const std::string baseName = ResolveStoredLootDisplayBaseName(a_entry, a_xList, &storedCustomName);
 
 		if (baseName.empty()) {
 			return;
 		}
+		// Nothing to show: only take an old rarity tag off (back to Normal).
+		if (!showStars && rarityTag.empty() && StripItemRarityNameTag(storedCustomName) == storedCustomName) {
+			return;
+		}
 
 		// Build name marker based on affix count.
-		const std::string marker = BuildLootNameMarker(a_slots.count);
+		const std::string marker = showStars ? BuildLootNameMarker(a_slots.count) : std::string{};
 
 		std::string newName;
-		if (_loot.nameMarkerPosition == LootNameMarkerPosition::kTrailing) {
+		if (marker.empty()) {
+			newName = baseName;
+		} else if (_loot.nameMarkerPosition == LootNameMarkerPosition::kTrailing) {
 			// Requested UX default: "철검*" (no delimiter space) for stable name sorting.
 			newName = baseName + marker;
 		} else {
 			newName = marker + " " + baseName;
 		}
+		newName.append(rarityTag);
 		if (newName.empty()) {
 			return;
 		}

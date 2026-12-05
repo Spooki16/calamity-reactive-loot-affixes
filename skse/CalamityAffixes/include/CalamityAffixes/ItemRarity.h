@@ -233,4 +233,34 @@ namespace CalamityAffixes
 			return build(true) + " / " + build(false);
 		}
 	}
+
+	// Phase 4c: the rarity tag Calamity puts at the end of an item's name, so
+	// the rarity shows in every menu ("Iron Sword** [Rare]"). Empty for Normal.
+	[[nodiscard]] constexpr std::string_view ItemRarityNameTag(ItemRarity a_rarity) noexcept
+	{
+		switch (a_rarity) {
+		case ItemRarity::kMagic:
+			return " [Magic]";
+		case ItemRarity::kRare:
+			return " [Rare]";
+		case ItemRarity::kNormal:
+		default:
+			return {};
+		}
+	}
+
+	// The name without a trailing rarity tag (and the spaces before it).
+	[[nodiscard]] constexpr std::string_view StripItemRarityNameTag(std::string_view a_name) noexcept
+	{
+		for (const auto tag : { std::string_view(" [Magic]"), std::string_view(" [Rare]") }) {
+			if (a_name.size() >= tag.size() && a_name.substr(a_name.size() - tag.size()) == tag) {
+				auto stripped = a_name.substr(0, a_name.size() - tag.size());
+				while (!stripped.empty() && stripped.back() == ' ') {
+					stripped.remove_suffix(1);
+				}
+				return stripped;
+			}
+		}
+		return a_name;
+	}
 }

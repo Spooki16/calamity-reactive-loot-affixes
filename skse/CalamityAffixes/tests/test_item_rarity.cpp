@@ -70,3 +70,11 @@ static_assert(CalamityAffixes::ItemRarityNameEn(static_cast<ItemRarity>(9u)) == 
 static_assert(CalamityAffixes::IsLargeSocketWeaponType(5u) && CalamityAffixes::IsLargeSocketWeaponType(6u), "Two-handed melee");
 static_assert(CalamityAffixes::IsLargeSocketWeaponType(7u) && CalamityAffixes::IsLargeSocketWeaponType(9u), "Bow and crossbow");
 static_assert(!CalamityAffixes::IsLargeSocketWeaponType(1u) && !CalamityAffixes::IsLargeSocketWeaponType(8u), "One-handed and staff");
+
+// Phase 4c: rarity name tags.
+static_assert(CalamityAffixes::ItemRarityNameTag(CalamityAffixes::ItemRarity::kNormal).empty());
+static_assert(CalamityAffixes::ItemRarityNameTag(CalamityAffixes::ItemRarity::kRare) == " [Rare]");
+static_assert(CalamityAffixes::StripItemRarityNameTag("Iron Sword** [Rare]") == "Iron Sword**");
+static_assert(CalamityAffixes::StripItemRarityNameTag("Iron Sword [Magic]") == "Iron Sword");
+static_assert(CalamityAffixes::StripItemRarityNameTag("Iron Sword") == "Iron Sword");
+static_assert(CalamityAffixes::StripItemRarityNameTag("[Rare]") == "[Rare]", "a name that is only the tag keeps it");

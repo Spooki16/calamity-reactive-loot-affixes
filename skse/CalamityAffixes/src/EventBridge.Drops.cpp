@@ -167,10 +167,14 @@ namespace CalamityAffixes
 				}
 				_instanceTrackingState.itemStates[key] =
 					SanitizeItemState(static_cast<std::uint8_t>(state.rarity), state.flags, state.socketCount);
+				InstanceAffixSlots rolledSlots{};
 				if (const auto slots = RollModsForItem(object, rarity, nullptr); slots && slots->count > 0u) {
-					_instanceTrackingState.instanceAffixes[key] = *slots;
+					rolledSlots = *slots;
+					_instanceTrackingState.instanceAffixes[key] = rolledSlots;
 				}
 				MarkLootEvaluatedInstance(key);
+				// The rarity tag in the name (stars stay hidden until identified).
+				EnsureMultiAffixDisplayName(entry, xList, rolledSlots);
 				(rarity == ItemRarity::kRare ? rare : magic) += 1u;
 			}
 			// What stays plain is now evaluated: Normal rolls and earlier copies.
@@ -243,10 +247,12 @@ namespace CalamityAffixes
 		} else {
 			it->second = state;
 		}
+		InstanceAffixSlots slots{};
 		if (const auto slotsIt = _instanceTrackingState.instanceAffixes.find(a_instanceKey);
 			slotsIt != _instanceTrackingState.instanceAffixes.end()) {
-			EnsureMultiAffixDisplayName(a_entry, a_xList, slotsIt->second);
+			slots = slotsIt->second;
 		}
+		EnsureMultiAffixDisplayName(a_entry, a_xList, slots);
 	}
 
 	EventBridge::OperationResult EventBridge::IdentifyDropWithScroll(

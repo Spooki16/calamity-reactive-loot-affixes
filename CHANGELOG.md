@@ -7,6 +7,10 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 4c: rarity in item names
+
+- Magic and Rare items carry a rarity tag at the end of their name ("Iron Sword** [Rare]"), so the rarity shows in every menu, including the vanilla and SkyUI inventory. Unidentified items show the tag but not the affix-count stars. The tag is added when the item drops and refreshed on identify and debug rarity changes; returning an item to Normal takes it off. Inventory Interface Information Injector cannot colour item names per instance, hence the tag.
+
 ### Itemization rework, phase 4b: identification fixes, rarity colours
 
 - Vendor identification is free.
