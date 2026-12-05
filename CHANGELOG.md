@@ -12,7 +12,7 @@
 - The panel's orb row now appears: the view's state normaliser dropped the new fields (and `selectedUnidentified` since phase 4b). The resource card says Chaos Orbs.
 - After a Shift+number orb, the tooltip, the item list, the orb strip and the panel redraw at once.
 - Inventory currency strip: orbs owned with their Shift+1–6 keys, centred above the stats bar while the inventory is open (`scripts/currency-bar.js`, `setInventoryCurrency`).
-- Drop rates: Regal 6% (was 4), Exalted 1.5% (was 1), Chaos 9% (was 12), Scroll of Identification 25% (was 20).
+- Drop rates: Regal 6% (was 4), Exalted 1.5% (was 1). Chaos (Reforge Orb) and Scroll of Identification chances are MCM settings whose defaults are pinned to the Papyrus fallbacks, so they stay 12% and 20% by default; this install sets them to 9% and 25% in its saved settings.
 - Tooltip: enchantment effects flagged Hide in UI (other mods' "Dummy" helper effects) are no longer listed.
 
 ### Itemization rework, phase 5: currency orbs, quality, level resistance penalty
