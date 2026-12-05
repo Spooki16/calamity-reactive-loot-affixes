@@ -39,6 +39,42 @@ namespace CalamityAffixes
 		};
 
 		StatusPauseMenuSink g_statusPauseMenuSink;
+
+		// Phase 4: opening a container rolls its loot's rarity; opening trade
+		// has the merchant identify what the player carries. Both run as a
+		// game task, after the menu's open event returns.
+		class ItemizationMenuSink final : public RE::BSTEventSink<RE::MenuOpenCloseEvent>
+		{
+		public:
+			RE::BSEventNotifyControl ProcessEvent(
+				const RE::MenuOpenCloseEvent* a_event,
+				RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
+			{
+				if (!a_event || !a_event->opening) {
+					return RE::BSEventNotifyControl::kContinue;
+				}
+				auto* tasks = SKSE::GetTaskInterface();
+				if (!tasks) {
+					return RE::BSEventNotifyControl::kContinue;
+				}
+				if (a_event->menuName == RE::ContainerMenu::MENU_NAME) {
+					tasks->AddTask([]() {
+						const auto handle = RE::ContainerMenu::GetTargetRefHandle();
+						RE::NiPointer<RE::TESObjectREFR> container;
+						if (handle != 0u && RE::TESObjectREFR::LookupByHandle(handle, container) && container) {
+							EventBridge::GetSingleton()->RollContainerLoot(container.get());
+						}
+					});
+				} else if (a_event->menuName == RE::BarterMenu::MENU_NAME) {
+					tasks->AddTask([]() {
+						EventBridge::GetSingleton()->VendorIdentifyAll();
+					});
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		};
+
+		ItemizationMenuSink g_itemizationMenuSink;
 	}
 
 	EventBridge* EventBridge::GetSingleton()
@@ -70,6 +106,7 @@ namespace CalamityAffixes
 
 		if (auto* ui = RE::UI::GetSingleton()) {
 			ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_statusPauseMenuSink);
+			ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_itemizationMenuSink);
 		}
 		SKSE::log::info("CalamityAffixes: event ingress uses nonblocking state admission and generation-scoped FIFO deferral (combat-lock test).");
 	}

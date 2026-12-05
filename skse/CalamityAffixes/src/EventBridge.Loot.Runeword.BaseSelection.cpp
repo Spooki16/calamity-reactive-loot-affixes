@@ -1,6 +1,7 @@
 #include "CalamityAffixes/EventBridge.h"
 #include "CalamityAffixes/LootUiGuards.h"
 #include "EventBridge.Loot.Runeword.Detail.h"
+#include "InventoryExtraLists.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -82,47 +83,9 @@ namespace CalamityAffixes
 			return a_xList ? std::max<std::int32_t>(a_xList->GetCount(), 1) : 0;
 		}
 
-		// CommonLibSSE-NG declares ExtraDataList() but does not define it, and
-		// on 1.6.629+ the list starts with a vtable pointer. Build an empty
-		// list on the game heap the way the game lays it out: zeroed, the
-		// vtable copied from a live list, and a presence bitfield.
-		RE::ExtraDataList* CreateEmptyExtraDataList(const RE::ExtraDataList& a_liveTemplate)
-		{
-			const bool virtualList =
-				REL::Module::get().version().compare(SKSE::RUNTIME_SSE_1_6_629) != std::strong_ordering::less;
-			const std::size_t size = virtualList ? 0x20u : 0x18u;
-			// RE::calloc is plain malloc (CommonLibSSE-NG does not zero it). A
-			// stale lock word made the list's BSReadWriteLock spin forever: the
-			// phase 3d freeze when selecting a stacked item. Zero everything.
-			void* raw = RE::malloc(size);
-			if (!raw) {
-				return nullptr;
-			}
-			std::memset(raw, 0, size);
-			if (virtualList) {
-				std::memcpy(raw, &a_liveTemplate, sizeof(void*));
-			}
-			auto* presence = RE::malloc<RE::BaseExtraList::PresenceBitfield>(sizeof(RE::BaseExtraList::PresenceBitfield));
-			if (!presence) {
-				RE::free(raw);
-				return nullptr;
-			}
-			std::memset(presence, 0, sizeof(RE::BaseExtraList::PresenceBitfield));
-			reinterpret_cast<RE::BaseExtraList*>(raw)->GetPresence() = presence;
-			return static_cast<RE::ExtraDataList*>(raw);
-		}
-
 		RE::ExtraUniqueID* EnsureUniqueId(RE::ExtraDataList* a_xList, RE::PlayerCharacter* a_player, RE::InventoryChanges* a_changes)
 		{
-			auto* uid = a_xList->GetByType<RE::ExtraUniqueID>();
-			if (!uid) {
-				auto* created = RE::BSExtraData::Create<RE::ExtraUniqueID>();
-				created->baseID = a_player->GetFormID();
-				created->uniqueID = a_changes->GetNextUniqueID();
-				a_xList->Add(created);
-				uid = created;
-			}
-			return uid;
+			return EnsureInventoryUniqueId(a_xList, a_player->GetFormID(), a_changes);
 		}
 	}
 

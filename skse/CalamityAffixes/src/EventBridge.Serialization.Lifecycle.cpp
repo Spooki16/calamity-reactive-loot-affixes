@@ -29,6 +29,7 @@ namespace CalamityAffixes
 		_instanceTrackingState.instanceAffixes.clear();
 		_instanceTrackingState.selectedReforgeCounts.clear();
 		_instanceTrackingState.itemStates.clear();
+		_containerPlainLedger.clear();
 		_instanceTrackingState.equippedInstanceKeysByToken.clear();
 		_instanceTrackingState.equippedTokenCacheReady = false;
 		_lootState.ResetForLoadOrRevert();

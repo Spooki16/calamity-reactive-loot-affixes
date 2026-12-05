@@ -34,6 +34,11 @@ namespace CalamityAffixes
 			return RE::BSEventNotifyControl::kContinue;
 		}
 
+		// Phase 4: unidentified gear cannot be worn; take it off again.
+		if (a_event->equipped && BlockUnidentifiedEquip(a_event->baseObject, a_event->uniqueID)) {
+			return RE::BSEventNotifyControl::kContinue;
+		}
+
 		RebuildActiveCounts();
 		return RE::BSEventNotifyControl::kContinue;
 	}

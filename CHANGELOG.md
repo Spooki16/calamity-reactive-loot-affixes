@@ -7,6 +7,15 @@
 
 ## [Unreleased]
 
+### Itemization rework, phase 4: drops and identification
+
+- Opening a container or corpse (not a vendor) rolls rarity once for every weapon, armour piece and piece of jewellery in it: Normal 50%, Magic 35%, Rare 15% (`DropPolicy.h`). Crafted, bought and world-pickup items stay Normal.
+- Magic and Rare drops get their mods at once, at the player's level then, and drop unidentified; the tooltip shows rarity and implicit only. The rolled copies get their own extra data list (plain stacks split), and the container's item list is redrawn.
+- A per-container ledger keeps reopening a container from re-rolling plain copies; items the player puts in a container are recorded so they are never rolled. The ledger is per session (a reload rolls again, as reloading before opening would).
+- Unidentified gear cannot be equipped: it is taken off again with a HUD note.
+- Identify: the panel's Identify action (one Scroll of Identification) reveals an unidentified drop's mods; opening trade with any vendor identifies everything the player carries, 10 gold per Magic and 25 per Rare, Rares first when gold runs short.
+- Shared helpers for hand-built extra data lists moved to `src/InventoryExtraLists.h`.
+
 ### Itemization rework, phase 3g: mod pools for every slot
 
 - Pools: weapon; heavy, light, clothes and robes body armour; helmet; circlet; gauntlets; boots; shield; ring; amulet. A mod lists the pools it rolls in (`pools`) and may be limited to armour classes (`classes`); staves still have no pool.

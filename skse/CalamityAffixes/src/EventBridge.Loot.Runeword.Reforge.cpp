@@ -36,6 +36,11 @@ namespace CalamityAffixes
 			instanceKey != a_expectedInstanceKey) {
 			return fail("Crafting failed: selected base changed; select it again.");
 		}
+		// Itemization phase 4: an unidentified drop already has its mods; a
+		// Scroll of Identification reveals them.
+		if (a_action == AffixCraftAction::kIdentify && IsInstanceUnidentified(instanceKey)) {
+			return IdentifyDropWithScroll(instanceKey, entry, xList);
+		}
 		InstanceAffixSlots previous{};
 		if (const auto it = _instanceTrackingState.instanceAffixes.find(instanceKey);
 			it != _instanceTrackingState.instanceAffixes.end()) previous = it->second;

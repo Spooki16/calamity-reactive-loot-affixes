@@ -146,6 +146,8 @@ namespace CalamityAffixes
 		std::uint32_t reforgeOrbsOwned{ 0 };
         bool identifyScrollsKnown{ false };
         std::uint32_t identifyScrollsOwned{ 0 };
+        // Itemization phase 4: the selected item is an unidentified drop.
+        bool selectedUnidentified{ false };
         bool scouringOrbsKnown{ false };
         std::uint32_t scouringOrbsOwned{ 0 };
         // Identify Scrolls spent per exchanged orb; 0 means exchange is unavailable.

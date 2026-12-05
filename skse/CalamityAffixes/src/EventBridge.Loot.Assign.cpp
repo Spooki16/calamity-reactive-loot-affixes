@@ -527,31 +527,9 @@ namespace CalamityAffixes
 						state.rarity = ItemRarity::kRare;
 					}
 					state.flags &= static_cast<std::uint8_t>(~kItemStateFlagUnidentified);
-					auto* player = RE::PlayerCharacter::GetSingleton();
-					const std::uint16_t level = player ? player->GetLevel() : 1u;
-					const auto allowed = ModAllowedTiers(classification.tiers, level);
-					ModRng rng{};
-					{
-						std::lock_guard<std::mutex> rngLock(_rngMutex);
-						rng.state = (static_cast<std::uint64_t>(_rng()) << 32) ^ _rng();
+					if (const auto rolled = RollModsForItem(object, state.rarity, &note)) {
+						slots = *rolled;
 					}
-					const auto rolled = RollItemMods(*pool, ModClassBit(classification), state.rarity, allowed, rng);
-					for (std::uint8_t i = 0; i < rolled.count; ++i) {
-						if (const auto* mod = FindModDefinition(rolled.mods[i].key)) {
-							slots.AddToken(MakeAffixToken(ModAffixId(*mod, rolled.mods[i].tier)));
-						}
-					}
-					note.append("rolled ");
-					note.append(std::to_string(rolled.count));
-					note.append(" mods (tiers T");
-					note.append(std::to_string(allowed.best));
-					note.append("-T");
-					note.append(std::to_string(allowed.worst));
-					note.append(", mostly T");
-					note.append(std::to_string(allowed.target));
-					note.append(", level ");
-					note.append(std::to_string(level));
-					note.append(")");
 				} else {
 					note.append("mods cleared");
 				}

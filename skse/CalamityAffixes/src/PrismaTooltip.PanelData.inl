@@ -222,6 +222,7 @@
 				{ "reforgeOrbsOwned", a_state.reforgeOrbsOwned },
                 { "identifyScrollsKnown", a_state.identifyScrollsKnown },
                 { "identifyScrollsOwned", a_state.identifyScrollsOwned },
+                { "selectedUnidentified", a_state.selectedUnidentified },
                 { "scouringOrbsKnown", a_state.scouringOrbsKnown },
                 { "scouringOrbsOwned", a_state.scouringOrbsOwned },
                 { "exchangeReforgeScrollCost", a_state.exchangeReforgeScrollCost },

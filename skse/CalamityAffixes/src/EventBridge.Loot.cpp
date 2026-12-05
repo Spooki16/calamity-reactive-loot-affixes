@@ -406,6 +406,15 @@ namespace CalamityAffixes
 			return RE::BSEventNotifyControl::kContinue;
 		}
 
+		// Phase 4: a plain item the player puts in a container is not loot; the
+		// container's rarity roll must leave that copy Normal.
+		if (a_event->oldContainer == playerId &&
+			a_event->newContainer != LootRerollGuard::kWorldContainer &&
+			a_event->newContainer != playerId &&
+			a_event->uniqueID == 0u) {
+			NoteContainerDeposit(a_event->newContainer, a_event->baseObj, a_event->itemCount);
+		}
+
 		// 1a) Record player-dropped world references so re-picking them up can't "reroll" loot affixes.
 		if (a_event->oldContainer == playerId &&
 			a_event->newContainer == LootRerollGuard::kWorldContainer) {

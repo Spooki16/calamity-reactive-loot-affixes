@@ -78,6 +78,20 @@
 		void HarvestSharedRecordDisplayNames(const nlohmann::json& a_configRoot, RE::TESDataHandler* a_handler);
 		void GrantTrapAffixToSelectedBase();
 		void DebugAdjustSelectedItemState(int a_operation);
+		// Phase 4: drops and identification (EventBridge.Drops.cpp).
+		[[nodiscard]] std::optional<InstanceAffixSlots> RollModsForItem(
+			const RE::TESBoundObject* a_object,
+			ItemRarity a_rarity,
+			std::string* a_outNote);
+		void NoteContainerDeposit(RE::FormID a_container, RE::FormID a_baseObject, std::int32_t a_count);
+		static void RequestContainerMenuRefresh();
+		[[nodiscard]] bool IsInstanceUnidentified(std::uint64_t a_instanceKey) const;
+		void MarkInstanceIdentified(std::uint64_t a_instanceKey, RE::InventoryEntryData* a_entry, RE::ExtraDataList* a_xList);
+		bool BlockUnidentifiedEquip(RE::FormID a_baseObject, std::uint16_t a_uniqueID);
+		[[nodiscard]] OperationResult IdentifyDropWithScroll(
+			std::uint64_t a_instanceKey,
+			RE::InventoryEntryData* a_entry,
+			RE::ExtraDataList* a_xList);
 		// Phase 3e: redraw the open inventory's numbers after stat changes.
 		static void RequestInventoryMenuRefresh();
 		// Phase 3d: the worn item's tiered mods the plugin applies itself.

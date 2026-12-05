@@ -219,6 +219,10 @@ namespace CalamityAffixes
 		float _modTickLastStamina{ 0.0f };
 		bool _modTickPrimed{ false };
 		std::array<RE::SpellItem*, 3> _modElementalSpells{};
+		// Phase 4: per container and object, how many plain copies have had
+		// their rarity rolled (as Normal) or were put there by the player.
+		// Session only: a reload rolls again, as reloading before opening would.
+		std::unordered_map<RE::FormID, std::unordered_map<RE::FormID, std::int32_t>> _containerPlainLedger;
 		std::chrono::steady_clock::time_point _lastImplicitStaminaRefund{};
 		RE::SpellItem* _implicitBleedSpell{ nullptr };
 		static std::mt19937::result_type MakeRngSeed() noexcept

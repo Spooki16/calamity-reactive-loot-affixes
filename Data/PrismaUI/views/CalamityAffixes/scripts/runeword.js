@@ -500,7 +500,9 @@ function resolveRunewordPanelActionState(state) {
   const ready = hasBase && Boolean(baseKey) && state.regularAffixCountKnown === true && !affixSlotState.expandPending;
   const reforgeEnabled = ready && Boolean(lockedReforgeCandidate) && reforgeOrbsOwned !== null &&
     reforgeOrbsOwned >= reforgeCost && !reforgesSpent;
-  const identifyEnabled = ready && regularAffixCount === 0 && state.identifyScrollsKnown === true && state.identifyScrollsOwned >= 1;
+  // Phase 4: an unidentified drop already has its mods; identifying reveals them.
+  const identifyEnabled = ready && (regularAffixCount === 0 || state.selectedUnidentified === true) &&
+    state.identifyScrollsKnown === true && state.identifyScrollsOwned >= 1;
   const scourEnabled = ready && regularAffixCount > 0 && state.scouringOrbsKnown === true && state.scouringOrbsOwned >= 1;
   const identifyCommand = baseKey ? `affix.identify:${baseKey}` : "";
   const scourCommand = baseKey ? `affix.scour:${baseKey}` : "";

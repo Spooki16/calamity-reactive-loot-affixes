@@ -324,6 +324,9 @@ namespace CalamityAffixes
                 panelState.identifyScrollsKnown = true;
                 panelState.identifyScrollsOwned = static_cast<std::uint32_t>(std::max(0, player->GetItemCount(item)));
             }
+            if (_runewordState.selectedBaseKey) {
+                panelState.selectedUnidentified = IsInstanceUnidentified(*_runewordState.selectedBaseKey);
+            }
             if (auto* item = PluginEditorIds::Lookup<RE::TESObjectMISC>("CAFF_Misc_ScouringOrb")) {
                 panelState.scouringOrbsKnown = true;
                 panelState.scouringOrbsOwned = static_cast<std::uint32_t>(std::max(0, player->GetItemCount(item)));
