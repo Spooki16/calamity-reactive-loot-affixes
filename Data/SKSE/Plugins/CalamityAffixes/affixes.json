@@ -21850,6 +21850,4616 @@
             "passiveSpellEditorId": "CAFF_SPEL_IMPLICIT_BOW_DRAW_SPEED_18"
           }
         }
+      },
+      {
+        "id": "mod_body_life_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T1",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B50 (T1)",
+        "nameEn": "\u002B50 to maximum Health (T1)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B50 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T2",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B45 (T2)",
+        "nameEn": "\u002B45 to maximum Health (T2)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B45 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T3",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B40 (T3)",
+        "nameEn": "\u002B40 to maximum Health (T3)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B40 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T4",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B35 (T4)",
+        "nameEn": "\u002B35 to maximum Health (T4)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B35 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T5",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B30 (T5)",
+        "nameEn": "\u002B30 to maximum Health (T5)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B30 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T6",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B25 (T6)",
+        "nameEn": "\u002B25 to maximum Health (T6)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B25 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T7",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B20 (T7)",
+        "nameEn": "\u002B20 to maximum Health (T7)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B20 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T8",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B15 (T8)",
+        "nameEn": "\u002B15 to maximum Health (T8)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B15 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T9",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B10 (T9)",
+        "nameEn": "\u002B10 to maximum Health (T9)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B10 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_T10",
+        "name": "\uCD5C\uB300 \uCCB4\uB825 \u002B5 (T10)",
+        "nameEn": "\u002B5 to maximum Health (T10)",
+        "nameKo": "\uCD5C\uB300 \uCCB4\uB825 \u002B5 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T1",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B50 (T1)",
+        "nameEn": "\u002B50 to maximum Magicka (T1)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B50 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T2",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B45 (T2)",
+        "nameEn": "\u002B45 to maximum Magicka (T2)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B45 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T3",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B40 (T3)",
+        "nameEn": "\u002B40 to maximum Magicka (T3)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B40 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T4",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B35 (T4)",
+        "nameEn": "\u002B35 to maximum Magicka (T4)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B35 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T5",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B30 (T5)",
+        "nameEn": "\u002B30 to maximum Magicka (T5)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B30 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T6",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B25 (T6)",
+        "nameEn": "\u002B25 to maximum Magicka (T6)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B25 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T7",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B20 (T7)",
+        "nameEn": "\u002B20 to maximum Magicka (T7)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B20 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T8",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B15 (T8)",
+        "nameEn": "\u002B15 to maximum Magicka (T8)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B15 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T9",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B10 (T9)",
+        "nameEn": "\u002B10 to maximum Magicka (T9)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B10 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_magicka_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_MAGICKA_T10",
+        "name": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B5 (T10)",
+        "nameEn": "\u002B5 to maximum Magicka (T10)",
+        "nameKo": "\uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B5 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T1",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B50 (T1)",
+        "nameEn": "\u002B50 to maximum Stamina (T1)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B50 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T2",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B45 (T2)",
+        "nameEn": "\u002B45 to maximum Stamina (T2)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B45 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T3",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B40 (T3)",
+        "nameEn": "\u002B40 to maximum Stamina (T3)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B40 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T4",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B35 (T4)",
+        "nameEn": "\u002B35 to maximum Stamina (T4)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B35 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T5",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B30 (T5)",
+        "nameEn": "\u002B30 to maximum Stamina (T5)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B30 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T6",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B25 (T6)",
+        "nameEn": "\u002B25 to maximum Stamina (T6)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B25 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T7",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B20 (T7)",
+        "nameEn": "\u002B20 to maximum Stamina (T7)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B20 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T8",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B15 (T8)",
+        "nameEn": "\u002B15 to maximum Stamina (T8)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B15 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T9",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B10 (T9)",
+        "nameEn": "\u002B10 to maximum Stamina (T9)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B10 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_stamina_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_STAMINA_T10",
+        "name": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B5 (T10)",
+        "nameEn": "\u002B5 to maximum Stamina (T10)",
+        "nameKo": "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B5 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T1",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 5.0 \uC7AC\uC0DD (T1)",
+        "nameEn": "Regenerate 5.0 Health per second (T1)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 5.0 \uC7AC\uC0DD (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T2",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 4.5 \uC7AC\uC0DD (T2)",
+        "nameEn": "Regenerate 4.5 Health per second (T2)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 4.5 \uC7AC\uC0DD (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T3",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 4.0 \uC7AC\uC0DD (T3)",
+        "nameEn": "Regenerate 4.0 Health per second (T3)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 4.0 \uC7AC\uC0DD (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T4",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 3.5 \uC7AC\uC0DD (T4)",
+        "nameEn": "Regenerate 3.5 Health per second (T4)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 3.5 \uC7AC\uC0DD (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T5",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 3.0 \uC7AC\uC0DD (T5)",
+        "nameEn": "Regenerate 3.0 Health per second (T5)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 3.0 \uC7AC\uC0DD (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T6",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 2.5 \uC7AC\uC0DD (T6)",
+        "nameEn": "Regenerate 2.5 Health per second (T6)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 2.5 \uC7AC\uC0DD (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T7",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 2.0 \uC7AC\uC0DD (T7)",
+        "nameEn": "Regenerate 2.0 Health per second (T7)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 2.0 \uC7AC\uC0DD (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T8",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 1.5 \uC7AC\uC0DD (T8)",
+        "nameEn": "Regenerate 1.5 Health per second (T8)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 1.5 \uC7AC\uC0DD (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T9",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 1.0 \uC7AC\uC0DD (T9)",
+        "nameEn": "Regenerate 1.0 Health per second (T9)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 1.0 \uC7AC\uC0DD (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_life_regen_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_LIFE_REGEN_T10",
+        "name": "\uCD08\uB2F9 \uCCB4\uB825 0.5 \uC7AC\uC0DD (T10)",
+        "nameEn": "Regenerate 0.5 Health per second (T10)",
+        "nameKo": "\uCD08\uB2F9 \uCCB4\uB825 0.5 \uC7AC\uC0DD (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T1",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B65 (T1)",
+        "nameEn": "\u002B65 to Armor (T1)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B65 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T2",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B58 (T2)",
+        "nameEn": "\u002B58 to Armor (T2)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B58 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T3",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B52 (T3)",
+        "nameEn": "\u002B52 to Armor (T3)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B52 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T4",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B45 (T4)",
+        "nameEn": "\u002B45 to Armor (T4)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B45 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T5",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B38 (T5)",
+        "nameEn": "\u002B38 to Armor (T5)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B38 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T6",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B32 (T6)",
+        "nameEn": "\u002B32 to Armor (T6)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B32 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T7",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B25 (T7)",
+        "nameEn": "\u002B25 to Armor (T7)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B25 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T8",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B18 (T8)",
+        "nameEn": "\u002B18 to Armor (T8)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B18 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T9",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B12 (T9)",
+        "nameEn": "\u002B12 to Armor (T9)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B12 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_armour_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_ARMOUR_T10",
+        "name": "\uBC29\uC5B4\uB3C4 \u002B5 (T10)",
+        "nameEn": "\u002B5 to Armor (T10)",
+        "nameKo": "\uBC29\uC5B4\uB3C4 \u002B5 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T1",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B30% (T1)",
+        "nameEn": "\u002B30% Fire Resistance (T1)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B30% (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T2",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B27% (T2)",
+        "nameEn": "\u002B27% Fire Resistance (T2)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B27% (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T3",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B24% (T3)",
+        "nameEn": "\u002B24% Fire Resistance (T3)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B24% (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T4",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B21% (T4)",
+        "nameEn": "\u002B21% Fire Resistance (T4)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B21% (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T5",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B18% (T5)",
+        "nameEn": "\u002B18% Fire Resistance (T5)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B18% (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T6",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B14% (T6)",
+        "nameEn": "\u002B14% Fire Resistance (T6)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B14% (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T7",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B11% (T7)",
+        "nameEn": "\u002B11% Fire Resistance (T7)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B11% (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T8",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B8% (T8)",
+        "nameEn": "\u002B8% Fire Resistance (T8)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B8% (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T9",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B5% (T9)",
+        "nameEn": "\u002B5% Fire Resistance (T9)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B5% (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_fire_res_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_FIRE_RES_T10",
+        "name": "\uD654\uC5FC \uC800\uD56D \u002B2% (T10)",
+        "nameEn": "\u002B2% Fire Resistance (T10)",
+        "nameKo": "\uD654\uC5FC \uC800\uD56D \u002B2% (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T1",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B30% (T1)",
+        "nameEn": "\u002B30% Frost Resistance (T1)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B30% (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T2",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B27% (T2)",
+        "nameEn": "\u002B27% Frost Resistance (T2)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B27% (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T3",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B24% (T3)",
+        "nameEn": "\u002B24% Frost Resistance (T3)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B24% (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T4",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B21% (T4)",
+        "nameEn": "\u002B21% Frost Resistance (T4)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B21% (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T5",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B18% (T5)",
+        "nameEn": "\u002B18% Frost Resistance (T5)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B18% (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T6",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B14% (T6)",
+        "nameEn": "\u002B14% Frost Resistance (T6)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B14% (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T7",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B11% (T7)",
+        "nameEn": "\u002B11% Frost Resistance (T7)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B11% (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T8",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B8% (T8)",
+        "nameEn": "\u002B8% Frost Resistance (T8)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B8% (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T9",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B5% (T9)",
+        "nameEn": "\u002B5% Frost Resistance (T9)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B5% (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_cold_res_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_COLD_RES_T10",
+        "name": "\uB0C9\uAE30 \uC800\uD56D \u002B2% (T10)",
+        "nameEn": "\u002B2% Frost Resistance (T10)",
+        "nameKo": "\uB0C9\uAE30 \uC800\uD56D \u002B2% (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T1",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B30% (T1)",
+        "nameEn": "\u002B30% Shock Resistance (T1)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B30% (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T2",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B27% (T2)",
+        "nameEn": "\u002B27% Shock Resistance (T2)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B27% (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T3",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B24% (T3)",
+        "nameEn": "\u002B24% Shock Resistance (T3)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B24% (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T4",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B21% (T4)",
+        "nameEn": "\u002B21% Shock Resistance (T4)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B21% (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T5",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B18% (T5)",
+        "nameEn": "\u002B18% Shock Resistance (T5)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B18% (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T6",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B14% (T6)",
+        "nameEn": "\u002B14% Shock Resistance (T6)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B14% (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T7",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B11% (T7)",
+        "nameEn": "\u002B11% Shock Resistance (T7)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B11% (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T8",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B8% (T8)",
+        "nameEn": "\u002B8% Shock Resistance (T8)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B8% (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T9",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B5% (T9)",
+        "nameEn": "\u002B5% Shock Resistance (T9)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B5% (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shock_res_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOCK_RES_T10",
+        "name": "\uC804\uAE30 \uC800\uD56D \u002B2% (T10)",
+        "nameEn": "\u002B2% Shock Resistance (T10)",
+        "nameKo": "\uC804\uAE30 \uC800\uD56D \u002B2% (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T1",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 20% \uAC10\uC18C (T1)",
+        "nameEn": "20% reduced Shout Cooldown (T1)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 20% \uAC10\uC18C (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T1"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T2",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 18% \uAC10\uC18C (T2)",
+        "nameEn": "18% reduced Shout Cooldown (T2)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 18% \uAC10\uC18C (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T2"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T3",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 16% \uAC10\uC18C (T3)",
+        "nameEn": "16% reduced Shout Cooldown (T3)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 16% \uAC10\uC18C (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T3"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T4",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 14% \uAC10\uC18C (T4)",
+        "nameEn": "14% reduced Shout Cooldown (T4)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 14% \uAC10\uC18C (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T4"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T5",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 12% \uAC10\uC18C (T5)",
+        "nameEn": "12% reduced Shout Cooldown (T5)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 12% \uAC10\uC18C (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T5"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T6",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 10% \uAC10\uC18C (T6)",
+        "nameEn": "10% reduced Shout Cooldown (T6)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 10% \uAC10\uC18C (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T6"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T7",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 8% \uAC10\uC18C (T7)",
+        "nameEn": "8% reduced Shout Cooldown (T7)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 8% \uAC10\uC18C (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T7"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T8",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 6% \uAC10\uC18C (T8)",
+        "nameEn": "6% reduced Shout Cooldown (T8)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 6% \uAC10\uC18C (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T8"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T9",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 4% \uAC10\uC18C (T9)",
+        "nameEn": "4% reduced Shout Cooldown (T9)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 4% \uAC10\uC18C (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T9"
+          }
+        }
+      },
+      {
+        "id": "mod_body_shout_cooldown_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SHOUT_COOLDOWN_T10",
+        "name": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 2% \uAC10\uC18C (T10)",
+        "nameEn": "2% reduced Shout Cooldown (T10)",
+        "nameKo": "\uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 2% \uAC10\uC18C (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify",
+            "passiveSpellEditorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T10"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t1",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T1",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 30% \uAC10\uC18C (T1)",
+        "nameEn": "30% reduced Stamina cost of Sprinting (T1)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 30% \uAC10\uC18C (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t2",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T2",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 27% \uAC10\uC18C (T2)",
+        "nameEn": "27% reduced Stamina cost of Sprinting (T2)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 27% \uAC10\uC18C (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t3",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T3",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 24% \uAC10\uC18C (T3)",
+        "nameEn": "24% reduced Stamina cost of Sprinting (T3)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 24% \uAC10\uC18C (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t4",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T4",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 21% \uAC10\uC18C (T4)",
+        "nameEn": "21% reduced Stamina cost of Sprinting (T4)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 21% \uAC10\uC18C (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t5",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T5",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 18% \uAC10\uC18C (T5)",
+        "nameEn": "18% reduced Stamina cost of Sprinting (T5)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 18% \uAC10\uC18C (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t6",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T6",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 15% \uAC10\uC18C (T6)",
+        "nameEn": "15% reduced Stamina cost of Sprinting (T6)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 15% \uAC10\uC18C (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t7",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T7",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 12% \uAC10\uC18C (T7)",
+        "nameEn": "12% reduced Stamina cost of Sprinting (T7)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 12% \uAC10\uC18C (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t8",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T8",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 9% \uAC10\uC18C (T8)",
+        "nameEn": "9% reduced Stamina cost of Sprinting (T8)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 9% \uAC10\uC18C (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t9",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T9",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 6% \uAC10\uC18C (T9)",
+        "nameEn": "6% reduced Stamina cost of Sprinting (T9)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 6% \uAC10\uC18C (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_body_sprint_stamina_t10",
+        "editorId": "CAFF_INTERNAL_MOD_BODY_SPRINT_STAMINA_T10",
+        "name": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 3% \uAC10\uC18C (T10)",
+        "nameEn": "3% reduced Stamina cost of Sprinting (T10)",
+        "nameKo": "\uC9C8\uC8FC \uC2A4\uD0DC\uBBF8\uB098 \uC18C\uBAA8 3% \uAC10\uC18C (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T1",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 12 \uCD94\uAC00 (T1)",
+        "nameEn": "Adds 12 Physical Damage (T1)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 12 \uCD94\uAC00 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T2",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 11 \uCD94\uAC00 (T2)",
+        "nameEn": "Adds 11 Physical Damage (T2)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 11 \uCD94\uAC00 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T3",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 10 \uCD94\uAC00 (T3)",
+        "nameEn": "Adds 10 Physical Damage (T3)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 10 \uCD94\uAC00 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T4",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 8 \uCD94\uAC00 (T4)",
+        "nameEn": "Adds 8 Physical Damage (T4)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 8 \uCD94\uAC00 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T5",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 7 \uCD94\uAC00 (T5)",
+        "nameEn": "Adds 7 Physical Damage (T5)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 7 \uCD94\uAC00 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T6",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 6 \uCD94\uAC00 (T6)",
+        "nameEn": "Adds 6 Physical Damage (T6)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 6 \uCD94\uAC00 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T7",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 5 \uCD94\uAC00 (T7)",
+        "nameEn": "Adds 5 Physical Damage (T7)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 5 \uCD94\uAC00 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T8",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 3 \uCD94\uAC00 (T8)",
+        "nameEn": "Adds 3 Physical Damage (T8)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 3 \uCD94\uAC00 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T9",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 2 \uCD94\uAC00 (T9)",
+        "nameEn": "Adds 2 Physical Damage (T9)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 2 \uCD94\uAC00 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_physical_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_PHYSICAL_T10",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 1 \uCD94\uAC00 (T10)",
+        "nameEn": "Adds 1 Physical Damage (T10)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 1 \uCD94\uAC00 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T1",
+        "name": "\uD654\uC5FC \uD53C\uD574 24 \uCD94\uAC00 (T1)",
+        "nameEn": "Adds 24 Fire Damage (T1)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 24 \uCD94\uAC00 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T2",
+        "name": "\uD654\uC5FC \uD53C\uD574 22 \uCD94\uAC00 (T2)",
+        "nameEn": "Adds 22 Fire Damage (T2)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 22 \uCD94\uAC00 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T3",
+        "name": "\uD654\uC5FC \uD53C\uD574 19 \uCD94\uAC00 (T3)",
+        "nameEn": "Adds 19 Fire Damage (T3)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 19 \uCD94\uAC00 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T4",
+        "name": "\uD654\uC5FC \uD53C\uD574 17 \uCD94\uAC00 (T4)",
+        "nameEn": "Adds 17 Fire Damage (T4)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 17 \uCD94\uAC00 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T5",
+        "name": "\uD654\uC5FC \uD53C\uD574 14 \uCD94\uAC00 (T5)",
+        "nameEn": "Adds 14 Fire Damage (T5)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 14 \uCD94\uAC00 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T6",
+        "name": "\uD654\uC5FC \uD53C\uD574 12 \uCD94\uAC00 (T6)",
+        "nameEn": "Adds 12 Fire Damage (T6)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 12 \uCD94\uAC00 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T7",
+        "name": "\uD654\uC5FC \uD53C\uD574 9 \uCD94\uAC00 (T7)",
+        "nameEn": "Adds 9 Fire Damage (T7)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 9 \uCD94\uAC00 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T8",
+        "name": "\uD654\uC5FC \uD53C\uD574 7 \uCD94\uAC00 (T8)",
+        "nameEn": "Adds 7 Fire Damage (T8)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 7 \uCD94\uAC00 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T9",
+        "name": "\uD654\uC5FC \uD53C\uD574 4 \uCD94\uAC00 (T9)",
+        "nameEn": "Adds 4 Fire Damage (T9)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 4 \uCD94\uAC00 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_fire_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_FIRE_T10",
+        "name": "\uD654\uC5FC \uD53C\uD574 2 \uCD94\uAC00 (T10)",
+        "nameEn": "Adds 2 Fire Damage (T10)",
+        "nameKo": "\uD654\uC5FC \uD53C\uD574 2 \uCD94\uAC00 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T1",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 24 \uCD94\uAC00 (T1)",
+        "nameEn": "Adds 24 Frost Damage (T1)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 24 \uCD94\uAC00 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T2",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 22 \uCD94\uAC00 (T2)",
+        "nameEn": "Adds 22 Frost Damage (T2)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 22 \uCD94\uAC00 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T3",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 19 \uCD94\uAC00 (T3)",
+        "nameEn": "Adds 19 Frost Damage (T3)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 19 \uCD94\uAC00 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T4",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 17 \uCD94\uAC00 (T4)",
+        "nameEn": "Adds 17 Frost Damage (T4)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 17 \uCD94\uAC00 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T5",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 14 \uCD94\uAC00 (T5)",
+        "nameEn": "Adds 14 Frost Damage (T5)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 14 \uCD94\uAC00 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T6",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 12 \uCD94\uAC00 (T6)",
+        "nameEn": "Adds 12 Frost Damage (T6)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 12 \uCD94\uAC00 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T7",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 9 \uCD94\uAC00 (T7)",
+        "nameEn": "Adds 9 Frost Damage (T7)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 9 \uCD94\uAC00 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T8",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 7 \uCD94\uAC00 (T8)",
+        "nameEn": "Adds 7 Frost Damage (T8)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 7 \uCD94\uAC00 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T9",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 4 \uCD94\uAC00 (T9)",
+        "nameEn": "Adds 4 Frost Damage (T9)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 4 \uCD94\uAC00 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_cold_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_COLD_T10",
+        "name": "\uB0C9\uAE30 \uD53C\uD574 2 \uCD94\uAC00 (T10)",
+        "nameEn": "Adds 2 Frost Damage (T10)",
+        "nameKo": "\uB0C9\uAE30 \uD53C\uD574 2 \uCD94\uAC00 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T1",
+        "name": "\uC804\uAE30 \uD53C\uD574 24 \uCD94\uAC00 (T1)",
+        "nameEn": "Adds 24 Shock Damage (T1)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 24 \uCD94\uAC00 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T2",
+        "name": "\uC804\uAE30 \uD53C\uD574 22 \uCD94\uAC00 (T2)",
+        "nameEn": "Adds 22 Shock Damage (T2)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 22 \uCD94\uAC00 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T3",
+        "name": "\uC804\uAE30 \uD53C\uD574 19 \uCD94\uAC00 (T3)",
+        "nameEn": "Adds 19 Shock Damage (T3)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 19 \uCD94\uAC00 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T4",
+        "name": "\uC804\uAE30 \uD53C\uD574 17 \uCD94\uAC00 (T4)",
+        "nameEn": "Adds 17 Shock Damage (T4)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 17 \uCD94\uAC00 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T5",
+        "name": "\uC804\uAE30 \uD53C\uD574 14 \uCD94\uAC00 (T5)",
+        "nameEn": "Adds 14 Shock Damage (T5)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 14 \uCD94\uAC00 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T6",
+        "name": "\uC804\uAE30 \uD53C\uD574 12 \uCD94\uAC00 (T6)",
+        "nameEn": "Adds 12 Shock Damage (T6)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 12 \uCD94\uAC00 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T7",
+        "name": "\uC804\uAE30 \uD53C\uD574 9 \uCD94\uAC00 (T7)",
+        "nameEn": "Adds 9 Shock Damage (T7)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 9 \uCD94\uAC00 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T8",
+        "name": "\uC804\uAE30 \uD53C\uD574 7 \uCD94\uAC00 (T8)",
+        "nameEn": "Adds 7 Shock Damage (T8)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 7 \uCD94\uAC00 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T9",
+        "name": "\uC804\uAE30 \uD53C\uD574 4 \uCD94\uAC00 (T9)",
+        "nameEn": "Adds 4 Shock Damage (T9)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 4 \uCD94\uAC00 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_flat_shock_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_FLAT_SHOCK_T10",
+        "name": "\uC804\uAE30 \uD53C\uD574 2 \uCD94\uAC00 (T10)",
+        "nameEn": "Adds 2 Shock Damage (T10)",
+        "nameKo": "\uC804\uAE30 \uD53C\uD574 2 \uCD94\uAC00 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T1",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "nameEn": "50% increased Physical Damage (T1)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 50% \uC99D\uAC00 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T2",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "nameEn": "45% increased Physical Damage (T2)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 45% \uC99D\uAC00 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T3",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "nameEn": "40% increased Physical Damage (T3)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 40% \uC99D\uAC00 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T4",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "nameEn": "35% increased Physical Damage (T4)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 35% \uC99D\uAC00 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T5",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "nameEn": "30% increased Physical Damage (T5)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 30% \uC99D\uAC00 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T6",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "nameEn": "25% increased Physical Damage (T6)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 25% \uC99D\uAC00 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T7",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "nameEn": "20% increased Physical Damage (T7)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 20% \uC99D\uAC00 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T8",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "nameEn": "15% increased Physical Damage (T8)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 15% \uC99D\uAC00 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T9",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "nameEn": "10% increased Physical Damage (T9)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 10% \uC99D\uAC00 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_increased_physical_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_INCREASED_PHYSICAL_T10",
+        "name": "\uBB3C\uB9AC \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "nameEn": "5% increased Physical Damage (T10)",
+        "nameKo": "\uBB3C\uB9AC \uD53C\uD574 5% \uC99D\uAC00 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "prefix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T1",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 45% \uC99D\uAC00 (T1)",
+        "nameEn": "45% increased Attack Speed (T1)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 45% \uC99D\uAC00 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T2",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 41% \uC99D\uAC00 (T2)",
+        "nameEn": "41% increased Attack Speed (T2)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 41% \uC99D\uAC00 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T3",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 36% \uC99D\uAC00 (T3)",
+        "nameEn": "36% increased Attack Speed (T3)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 36% \uC99D\uAC00 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T4",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 32% \uC99D\uAC00 (T4)",
+        "nameEn": "32% increased Attack Speed (T4)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 32% \uC99D\uAC00 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T5",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 27% \uC99D\uAC00 (T5)",
+        "nameEn": "27% increased Attack Speed (T5)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 27% \uC99D\uAC00 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T6",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 23% \uC99D\uAC00 (T6)",
+        "nameEn": "23% increased Attack Speed (T6)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 23% \uC99D\uAC00 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T7",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 18% \uC99D\uAC00 (T7)",
+        "nameEn": "18% increased Attack Speed (T7)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 18% \uC99D\uAC00 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T8",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 14% \uC99D\uAC00 (T8)",
+        "nameEn": "14% increased Attack Speed (T8)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 14% \uC99D\uAC00 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T9",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 9% \uC99D\uAC00 (T9)",
+        "nameEn": "9% increased Attack Speed (T9)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 9% \uC99D\uAC00 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_attack_speed_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_ATTACK_SPEED_T10",
+        "name": "\uACF5\uACA9 \uC18D\uB3C4 5% \uC99D\uAC00 (T10)",
+        "nameEn": "5% increased Attack Speed (T10)",
+        "nameKo": "\uACF5\uACA9 \uC18D\uB3C4 5% \uC99D\uAC00 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T1",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B10% (T1)",
+        "nameEn": "\u002B10% Critical Strike Chance (T1)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B10% (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T2",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B9% (T2)",
+        "nameEn": "\u002B9% Critical Strike Chance (T2)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B9% (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T3",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B8% (T3)",
+        "nameEn": "\u002B8% Critical Strike Chance (T3)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B8% (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T4",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B7% (T4)",
+        "nameEn": "\u002B7% Critical Strike Chance (T4)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B7% (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T5",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B6% (T5)",
+        "nameEn": "\u002B6% Critical Strike Chance (T5)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B6% (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T6",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B5% (T6)",
+        "nameEn": "\u002B5% Critical Strike Chance (T6)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B5% (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T7",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B4% (T7)",
+        "nameEn": "\u002B4% Critical Strike Chance (T7)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B4% (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T8",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B3% (T8)",
+        "nameEn": "\u002B3% Critical Strike Chance (T8)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B3% (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T9",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B2% (T9)",
+        "nameEn": "\u002B2% Critical Strike Chance (T9)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B2% (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_crit_chance_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_CRIT_CHANCE_T10",
+        "name": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B1% (T10)",
+        "nameEn": "\u002B1% Critical Strike Chance (T10)",
+        "nameKo": "\uCE58\uBA85\uD0C0 \uD655\uB960 \u002B1% (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T1",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B45% (T1)",
+        "nameEn": "\u002B45% Block Effectiveness (T1)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B45% (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T2",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B41% (T2)",
+        "nameEn": "\u002B41% Block Effectiveness (T2)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B41% (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T3",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B36% (T3)",
+        "nameEn": "\u002B36% Block Effectiveness (T3)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B36% (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T4",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B32% (T4)",
+        "nameEn": "\u002B32% Block Effectiveness (T4)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B32% (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T5",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B27% (T5)",
+        "nameEn": "\u002B27% Block Effectiveness (T5)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B27% (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T6",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B23% (T6)",
+        "nameEn": "\u002B23% Block Effectiveness (T6)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B23% (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T7",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B18% (T7)",
+        "nameEn": "\u002B18% Block Effectiveness (T7)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B18% (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T8",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B14% (T8)",
+        "nameEn": "\u002B14% Block Effectiveness (T8)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B14% (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T9",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B9% (T9)",
+        "nameEn": "\u002B9% Block Effectiveness (T9)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B9% (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_block_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLOCK_T10",
+        "name": "\uB9C9\uAE30 \uD6A8\uC728 \u002B5% (T10)",
+        "nameEn": "\u002B5% Block Effectiveness (T10)",
+        "nameKo": "\uB9C9\uAE30 \uD6A8\uC728 \u002B5% (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T1",
+        "name": "\uC801\uC911 \uC2DC 45% \uD655\uB960\uB85C \uCD9C\uD608 (T1)",
+        "nameEn": "45% chance to cause Bleeding on Hit (T1)",
+        "nameKo": "\uC801\uC911 \uC2DC 45% \uD655\uB960\uB85C \uCD9C\uD608 (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T2",
+        "name": "\uC801\uC911 \uC2DC 41% \uD655\uB960\uB85C \uCD9C\uD608 (T2)",
+        "nameEn": "41% chance to cause Bleeding on Hit (T2)",
+        "nameKo": "\uC801\uC911 \uC2DC 41% \uD655\uB960\uB85C \uCD9C\uD608 (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T3",
+        "name": "\uC801\uC911 \uC2DC 36% \uD655\uB960\uB85C \uCD9C\uD608 (T3)",
+        "nameEn": "36% chance to cause Bleeding on Hit (T3)",
+        "nameKo": "\uC801\uC911 \uC2DC 36% \uD655\uB960\uB85C \uCD9C\uD608 (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T4",
+        "name": "\uC801\uC911 \uC2DC 32% \uD655\uB960\uB85C \uCD9C\uD608 (T4)",
+        "nameEn": "32% chance to cause Bleeding on Hit (T4)",
+        "nameKo": "\uC801\uC911 \uC2DC 32% \uD655\uB960\uB85C \uCD9C\uD608 (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T5",
+        "name": "\uC801\uC911 \uC2DC 27% \uD655\uB960\uB85C \uCD9C\uD608 (T5)",
+        "nameEn": "27% chance to cause Bleeding on Hit (T5)",
+        "nameKo": "\uC801\uC911 \uC2DC 27% \uD655\uB960\uB85C \uCD9C\uD608 (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T6",
+        "name": "\uC801\uC911 \uC2DC 23% \uD655\uB960\uB85C \uCD9C\uD608 (T6)",
+        "nameEn": "23% chance to cause Bleeding on Hit (T6)",
+        "nameKo": "\uC801\uC911 \uC2DC 23% \uD655\uB960\uB85C \uCD9C\uD608 (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T7",
+        "name": "\uC801\uC911 \uC2DC 18% \uD655\uB960\uB85C \uCD9C\uD608 (T7)",
+        "nameEn": "18% chance to cause Bleeding on Hit (T7)",
+        "nameKo": "\uC801\uC911 \uC2DC 18% \uD655\uB960\uB85C \uCD9C\uD608 (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T8",
+        "name": "\uC801\uC911 \uC2DC 14% \uD655\uB960\uB85C \uCD9C\uD608 (T8)",
+        "nameEn": "14% chance to cause Bleeding on Hit (T8)",
+        "nameKo": "\uC801\uC911 \uC2DC 14% \uD655\uB960\uB85C \uCD9C\uD608 (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T9",
+        "name": "\uC801\uC911 \uC2DC 9% \uD655\uB960\uB85C \uCD9C\uD608 (T9)",
+        "nameEn": "9% chance to cause Bleeding on Hit (T9)",
+        "nameKo": "\uC801\uC911 \uC2DC 9% \uD655\uB960\uB85C \uCD9C\uD608 (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_bleed_chance_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_BLEED_CHANCE_T10",
+        "name": "\uC801\uC911 \uC2DC 5% \uD655\uB960\uB85C \uCD9C\uD608 (T10)",
+        "nameEn": "5% chance to cause Bleeding on Hit (T10)",
+        "nameKo": "\uC801\uC911 \uC2DC 5% \uD655\uB960\uB85C \uCD9C\uD608 (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t1",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T1",
+        "name": "\uC801\uC911 \uC2DC 30% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T1)",
+        "nameEn": "30% chance to Stagger on Hit (T1)",
+        "nameKo": "\uC801\uC911 \uC2DC 30% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T1)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t2",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T2",
+        "name": "\uC801\uC911 \uC2DC 27% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T2)",
+        "nameEn": "27% chance to Stagger on Hit (T2)",
+        "nameKo": "\uC801\uC911 \uC2DC 27% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T2)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t3",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T3",
+        "name": "\uC801\uC911 \uC2DC 24% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T3)",
+        "nameEn": "24% chance to Stagger on Hit (T3)",
+        "nameKo": "\uC801\uC911 \uC2DC 24% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T3)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t4",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T4",
+        "name": "\uC801\uC911 \uC2DC 22% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T4)",
+        "nameEn": "22% chance to Stagger on Hit (T4)",
+        "nameKo": "\uC801\uC911 \uC2DC 22% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T4)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t5",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T5",
+        "name": "\uC801\uC911 \uC2DC 19% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T5)",
+        "nameEn": "19% chance to Stagger on Hit (T5)",
+        "nameKo": "\uC801\uC911 \uC2DC 19% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T5)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t6",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T6",
+        "name": "\uC801\uC911 \uC2DC 16% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T6)",
+        "nameEn": "16% chance to Stagger on Hit (T6)",
+        "nameKo": "\uC801\uC911 \uC2DC 16% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T6)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t7",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T7",
+        "name": "\uC801\uC911 \uC2DC 13% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T7)",
+        "nameEn": "13% chance to Stagger on Hit (T7)",
+        "nameKo": "\uC801\uC911 \uC2DC 13% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T7)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t8",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T8",
+        "name": "\uC801\uC911 \uC2DC 11% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T8)",
+        "nameEn": "11% chance to Stagger on Hit (T8)",
+        "nameKo": "\uC801\uC911 \uC2DC 11% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T8)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t9",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T9",
+        "name": "\uC801\uC911 \uC2DC 8% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T9)",
+        "nameEn": "8% chance to Stagger on Hit (T9)",
+        "nameKo": "\uC801\uC911 \uC2DC 8% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T9)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
+      },
+      {
+        "id": "mod_weapon_stagger_chance_t10",
+        "editorId": "CAFF_INTERNAL_MOD_WEAPON_STAGGER_CHANCE_T10",
+        "name": "\uC801\uC911 \uC2DC 5% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T10)",
+        "nameEn": "5% chance to Stagger on Hit (T10)",
+        "nameKo": "\uC801\uC911 \uC2DC 5% \uD655\uB960\uB85C \uBE44\uD2C0\uAC70\uB9BC (T10)",
+        "noKeyword": true,
+        "kid": {
+          "type": "None",
+          "strings": "NONE",
+          "formFilters": "NONE",
+          "traits": "-E",
+          "chance": 0
+        },
+        "slot": "suffix",
+        "runtime": {
+          "trigger": "Hit",
+          "procChancePercent": 0,
+          "action": {
+            "type": "DebugNotify"
+          }
+        }
       }
     ],
     "kidRules": [
@@ -35426,6 +40036,416 @@
             "magicEffectEditorId": "CAFF_MGEF_IMPLICIT_ONHIT_BLEED",
             "magnitude": 1,
             "duration": 5,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_LIFE",
+          "name": "Calamity Mod: \u002B# to maximum Health / \uCD5C\uB300 \uCCB4\uB825 \u002B#",
+          "actorValue": "Health",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_LIFE",
+          "name": "Calamity Mod: \u002B# to maximum Health / \uCD5C\uB300 \uCCB4\uB825 \u002B#",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_LIFE",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+          "name": "Calamity Mod: \u002B# to maximum Magicka / \uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B#",
+          "actorValue": "Magicka",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_MAGICKA",
+          "name": "Calamity Mod: \u002B# to maximum Magicka / \uCD5C\uB300 \uB9E4\uC9C0\uCE74 \u002B#",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_MAGICKA",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+          "name": "Calamity Mod: \u002B# to maximum Stamina / \uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B#",
+          "actorValue": "Stamina",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_STAMINA",
+          "name": "Calamity Mod: \u002B# to maximum Stamina / \uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098 \u002B#",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_STAMINA",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+          "name": "Calamity Mod: \u002B# to Armor / \uBC29\uC5B4\uB3C4 \u002B#",
+          "actorValue": "DamageResist",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_ARMOUR",
+          "name": "Calamity Mod: \u002B# to Armor / \uBC29\uC5B4\uB3C4 \u002B#",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_ARMOUR",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+          "name": "Calamity Mod: \u002B#% Fire Resistance / \uD654\uC5FC \uC800\uD56D \u002B#%",
+          "actorValue": "ResistFire",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_FIRE_RES",
+          "name": "Calamity Mod: \u002B#% Fire Resistance / \uD654\uC5FC \uC800\uD56D \u002B#%",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_FIRE_RES",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+          "name": "Calamity Mod: \u002B#% Frost Resistance / \uB0C9\uAE30 \uC800\uD56D \u002B#%",
+          "actorValue": "ResistFrost",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_COLD_RES",
+          "name": "Calamity Mod: \u002B#% Frost Resistance / \uB0C9\uAE30 \uC800\uD56D \u002B#%",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_COLD_RES",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+          "name": "Calamity Mod: \u002B#% Shock Resistance / \uC804\uAE30 \uC800\uD56D \u002B#%",
+          "actorValue": "ResistShock",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOCK_RES",
+          "name": "Calamity Mod: \u002B#% Shock Resistance / \uC804\uAE30 \uC800\uD56D \u002B#%",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOCK_RES",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+          "name": "Calamity Mod: #% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 #% \uAC10\uC18C",
+          "actorValue": "ShoutRecoveryMult",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T1",
+          "name": "Calamity Mod: 20% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 20% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.2,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T2",
+          "name": "Calamity Mod: 18% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 18% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.18,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T3",
+          "name": "Calamity Mod: 16% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 16% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.16,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T4",
+          "name": "Calamity Mod: 14% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 14% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.14,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T5",
+          "name": "Calamity Mod: 12% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 12% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.12,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T6",
+          "name": "Calamity Mod: 10% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 10% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.1,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T7",
+          "name": "Calamity Mod: 8% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 8% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.08,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T8",
+          "name": "Calamity Mod: 6% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 6% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.06,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T9",
+          "name": "Calamity Mod: 4% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 4% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.04,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_BODY_SHOUT_COOLDOWN_T10",
+          "name": "Calamity Mod: 2% reduced Shout Cooldown / \uC6A9\uC5B8 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04 2% \uAC10\uC18C",
+          "delivery": "Self",
+          "spellType": "Ability",
+          "castType": "ConstantEffect",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_BODY_SHOUT_COOLDOWN",
+            "magnitude": -0.02,
+            "duration": 0,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+          "name": "Calamity Mod: #% increased Attack Speed / \uACF5\uACA9 \uC18D\uB3C4 #% \uC99D\uAC00",
+          "actorValue": "WeaponSpeedMult",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_WEAPON_ATTACK_SPEED",
+          "name": "Calamity Mod: #% increased Attack Speed / \uACF5\uACA9 \uC18D\uB3C4 #% \uC99D\uAC00",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_ATTACK_SPEED",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+          "name": "Calamity Mod: \u002B#% Critical Strike Chance / \uCE58\uBA85\uD0C0 \uD655\uB960 \u002B#%",
+          "actorValue": "CriticalChance",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_WEAPON_CRIT_CHANCE",
+          "name": "Calamity Mod: \u002B#% Critical Strike Chance / \uCE58\uBA85\uD0C0 \uD655\uB960 \u002B#%",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_CRIT_CHANCE",
+            "magnitude": 1,
+            "duration": 31536000,
+            "area": 0
+          }
+        }
+      },
+      {
+        "type": "MagicEffect",
+        "magicEffect": {
+          "editorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+          "name": "Calamity Mod: \u002B#% Block Effectiveness / \uB9C9\uAE30 \uD6A8\uC728 \u002B#%",
+          "actorValue": "BlockModifier",
+          "hostile": false,
+          "recover": true
+        }
+      },
+      {
+        "type": "Spell",
+        "spell": {
+          "editorId": "CAFF_SPEL_MOD_WEAPON_BLOCK",
+          "name": "Calamity Mod: \u002B#% Block Effectiveness / \uB9C9\uAE30 \uD6A8\uC728 \u002B#%",
+          "delivery": "Self",
+          "effect": {
+            "magicEffectEditorId": "CAFF_MGEF_MOD_WEAPON_BLOCK",
+            "magnitude": 1,
+            "duration": 31536000,
             "area": 0
           }
         }
